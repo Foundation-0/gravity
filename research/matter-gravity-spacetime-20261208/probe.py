@@ -28,6 +28,9 @@ WAVE11_CERT_SHA256 = 'fed7d58b8959cc68073bbf2020c7dca895fb4bac0b07adb9d95c3bee56
 WAVE11_OMEGA_M = (0.02237 + 0.1200 + 0.00064) / 0.6736 ** 2      # as in wave11_machian_pairing_unification.py
 WAVE11_W0, WAVE11_WA = -0.75, -0.85                              # the inputs of C-29, not a fit
 HBAR = 6.62607015e-34 / (2 * math.pi)                            # exact in the SI since 2019
+# DESI DR2 (arXiv:2503.14738, Table V): posterior means and 68% errors of w0 for four data combinations
+DESI_DR2_W0 = (('DESI+CMB', -0.42, 0.21), ('DESI+CMB+Pantheon+', -0.838, 0.055),
+               ('DESI+CMB+Union3', -0.667, 0.088), ('DESI+CMB+DESY5', -0.752, 0.057))
 SCALE_DIVISORS = (('c H0 / (2 pi)', 2 * math.pi),    # Milgrom's relation (C-07, C-18)
                   ('c H0 / 6', 6.0))                 # Verlinde (2017), Eq. 7.43
 REL_TOL = 1e-9
@@ -739,6 +742,10 @@ def numerical_cosmic_time_imprint(pressure_weight=3.0):
             'wave11_certificate_slow_down_scale_factor': stored['future_deceleration_onset_scale_factor_a_slow'],
             'dark_component_alone_changes_sign_at_scale_factor': 1.0 + (WAVE11_W0 + 1.0 / pressure_weight) / WAVE11_WA,
         },
+        'published_dark_sector_time_imprint_today': {
+            label: {'w0': w0, 'w0_error': err, 'one_plus_3_w0': 1.0 + pressure_weight * w0,
+                    'error': pressure_weight * err}
+            for label, w0, err in DESI_DR2_W0},
     }
 
 
@@ -992,6 +999,8 @@ def verdicts(exact, numerical):
             abs(cosmic['c29_inputs']['slow_down_resumes_at_scale_factor']
                 - cosmic['c29_inputs']['wave11_certificate_slow_down_scale_factor']) < 5e-5
             and cosmic['constant_vacuum']['net_imprint_today'] < cosmic['c29_inputs']['net_imprint_today'] < 0
+            and all(-2.0 < v['one_plus_3_w0'] < 0.5 for v in cosmic['published_dark_sector_time_imprint_today'].values())
+            and len(cosmic['published_dark_sector_time_imprint_today']) == 4
             and abs(cosmic['time_imprint_per_unit_space_imprint']['radiation'] - 2.0) < 1e-12
             and abs(cosmic['time_imprint_per_unit_space_imprint']['vacuum energy'] + 2.0) < 1e-12),
         'N1_medium_and_geodesic_bending_agree': ok(

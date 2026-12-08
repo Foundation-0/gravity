@@ -173,6 +173,32 @@
         "speed_up_began_at_scale_factor": 0.6128005667487544
       },
       "omega_matter": 0.3151826115289352,
+      "published_dark_sector_time_imprint_today": {
+        "DESI+CMB": {
+          "error": 0.63,
+          "one_plus_3_w0": -0.26,
+          "w0": -0.42,
+          "w0_error": 0.21
+        },
+        "DESI+CMB+DESY5": {
+          "error": 0.171,
+          "one_plus_3_w0": -1.2560000000000002,
+          "w0": -0.752,
+          "w0_error": 0.057
+        },
+        "DESI+CMB+Pantheon+": {
+          "error": 0.165,
+          "one_plus_3_w0": -1.5139999999999998,
+          "w0": -0.838,
+          "w0_error": 0.055
+        },
+        "DESI+CMB+Union3": {
+          "error": 0.264,
+          "one_plus_3_w0": -1.0010000000000003,
+          "w0": -0.667,
+          "w0_error": 0.088
+        }
+      },
       "time_imprint_per_unit_space_imprint": {
         "cold matter": 1.0,
         "radiation": 2.0,

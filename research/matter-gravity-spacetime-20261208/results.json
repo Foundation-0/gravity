@@ -92,6 +92,41 @@
   },
   "note": "Textbook general relativity evaluated two ways, plus one one-parameter offset between published bin tables already in this repository. No new physical claim.",
   "numerical": {
+    "clock_rate_field_equation": {
+      "compactness_2m_over_R": 0.3,
+      "rows": [
+        {
+          "finite_difference_laplacian_agrees_to_1e-5": true,
+          "inside_matter": true,
+          "matter_source_term": 0.44729185103241026,
+          "r_over_R": 0.2
+        },
+        {
+          "finite_difference_laplacian_agrees_to_1e-5": true,
+          "inside_matter": true,
+          "matter_source_term": 0.4327961413876052,
+          "r_over_R": 0.5
+        },
+        {
+          "finite_difference_laplacian_agrees_to_1e-5": true,
+          "inside_matter": true,
+          "matter_source_term": 0.4044996909763961,
+          "r_over_R": 0.8
+        },
+        {
+          "finite_difference_laplacian_agrees_to_1e-5": true,
+          "inside_matter": false,
+          "matter_source_term": 0.0,
+          "r_over_R": 1.5
+        },
+        {
+          "finite_difference_laplacian_agrees_to_1e-5": true,
+          "inside_matter": false,
+          "matter_source_term": 0.0,
+          "r_over_R": 3.0
+        }
+      ]
+    },
     "critical_impact_parameter": {
       "exponential_index_closed_form_2e": 5.43656365691809,
       "exponential_index_critical_b_over_m": 5.436563656918092,
@@ -102,6 +137,15 @@
       "full_index_critical_b_over_m": 5.196152422706632,
       "full_index_photon_sphere_found_within_1e-6": true,
       "full_index_photon_sphere_rho_over_m_closed_form": 1.8660254037844386
+    },
+    "force_free_numbers": {
+      "a0_as_clock_rate_slope_per_metre": 1.3351800672643421e-27,
+      "earth_surface_clock_rate_slope_per_metre": 1.0902188232663002e-16,
+      "earth_surface_gravity_share_1_minus_N2": 1.3907049353349578e-09,
+      "earth_surface_newton_GM_over_R2_m_s2": 9.798398133669465,
+      "earth_surface_pull_from_gradient_of_share_m_s2": 9.798398133669465,
+      "galaxy_share_gained_per_e_fold_of_radius": 6.878871891351795e-07,
+      "one_over_2pi_hubble_radius_per_metre": 1.1596015308745026e-27
     },
     "galactic_half_test_wave3_bins": {
       "beta_fixed": 4.0,
@@ -206,6 +250,68 @@
       "ruler_only_over_full": 0.4999981246056282,
       "second_order_full_arcsec": 1.751201272751684
     },
+    "time_gravity_circle": {
+      "clock_rate_where_fall_began": 0.9969954864491614,
+      "compactness_2m_over_R": 0.3,
+      "rows": [
+        {
+          "clock_rate": 0.9848857801796105,
+          "clock_rate_times_radial_ruler": 1.0,
+          "fall_speed_over_c_from_clock_rate": 0.15538619377310098,
+          "inside_matter": false,
+          "integrated_fall_speed_agrees_to_1e-9": true,
+          "r_over_R": 10.0
+        },
+        {
+          "clock_rate": 0.9486832980505138,
+          "clock_rate_times_radial_ruler": 1.0,
+          "fall_speed_over_c_from_clock_rate": 0.30751813674409423,
+          "inside_matter": false,
+          "integrated_fall_speed_agrees_to_1e-9": true,
+          "r_over_R": 3.0
+        },
+        {
+          "clock_rate": 0.8944271909999159,
+          "clock_rate_times_radial_ruler": 1.0,
+          "fall_speed_over_c_from_clock_rate": 0.4417816498644344,
+          "inside_matter": false,
+          "integrated_fall_speed_agrees_to_1e-9": true,
+          "r_over_R": 1.5
+        },
+        {
+          "clock_rate": 0.8366600265340756,
+          "clock_rate_times_radial_ruler": 1.0,
+          "fall_speed_over_c_from_clock_rate": 0.543851678205854,
+          "inside_matter": false,
+          "integrated_fall_speed_agrees_to_1e-9": true,
+          "r_over_R": 1.0
+        },
+        {
+          "clock_rate": 0.7932000442403606,
+          "clock_rate_times_radial_ruler": 0.858831992751571,
+          "fall_speed_over_c_from_clock_rate": 0.6058348828258253,
+          "inside_matter": true,
+          "integrated_fall_speed_agrees_to_1e-9": true,
+          "r_over_R": 0.7
+        },
+        {
+          "clock_rate": 0.7671376030950947,
+          "clock_rate_times_radial_ruler": 0.7862393885688165,
+          "fall_speed_over_c_from_clock_rate": 0.6387077449178309,
+          "inside_matter": true,
+          "integrated_fall_speed_agrees_to_1e-9": true,
+          "r_over_R": 0.4
+        },
+        {
+          "clock_rate": 0.7557406031464486,
+          "clock_rate_times_radial_ruler": 0.7568767710690492,
+          "fall_speed_over_c_from_clock_rate": 0.6522335412332765,
+          "inside_matter": true,
+          "integrated_fall_speed_agrees_to_1e-9": true,
+          "r_over_R": 0.1
+        }
+      ]
+    },
     "two_charts_one_bending_angle": [
       {
         "bending_geodesic_rad": 1.014875432217571,
@@ -275,6 +381,8 @@
     "N4_critical_impact_parameters_match_closed_forms": "PASS",
     "N5_radius_excess_is_GM_over_3c2_to_leading_order": "PASS",
     "N6_flat_speed_reproduces_wave10_anchor": "PASS",
-    "N7_reciprocity_defect_equals_matter_term": "PASS"
+    "N7_reciprocity_defect_equals_matter_term": "PASS",
+    "N8_clock_rate_and_fall_speed_lie_on_a_unit_circle": "PASS",
+    "N9_matter_is_the_source_of_the_clock_rate_field": "PASS"
   }
 }

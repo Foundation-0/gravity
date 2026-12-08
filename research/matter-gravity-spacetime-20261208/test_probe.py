@@ -16,9 +16,9 @@ import probe  # noqa: E402
 
 
 class Baseline(unittest.TestCase):
-    def test_ten_checks_pass(self):
+    def test_twelve_checks_pass(self):
         status = probe.build()['status']
-        self.assertEqual(len(status), 10)
+        self.assertEqual(len(status), 12)
         self.assertEqual(set(status.values()), {'PASS'})
 
     def test_saved_results_match(self):
@@ -31,7 +31,7 @@ class Baseline(unittest.TestCase):
         out = io.StringIO()
         with contextlib.redirect_stdout(out):
             self.assertEqual(probe.main(['--check']), 0)
-        self.assertEqual(out.getvalue(), 'PASS 10 checks; results.json matches\n')
+        self.assertEqual(out.getvalue(), 'PASS 12 checks; results.json matches\n')
 
 
 class Tampering(unittest.TestCase):
@@ -154,6 +154,27 @@ class BrokenPremises(unittest.TestCase):
         status = probe.build()['status']
         self.assertEqual(status['N2_weak_field_series_matches_through_fourth_order'], 'FAIL')
         self.assertEqual(status['N1_medium_and_geodesic_bending_agree'], 'FAIL')
+
+    def test_fall_speed_needs_the_ruler_term_of_the_geodesic(self):
+        original = probe.numerical_time_gravity_circle
+        self.swap('numerical_time_gravity_circle', lambda: original(include_ruler_term=False))
+        self.assertEqual(probe.build()['status']['N8_clock_rate_and_fall_speed_lie_on_a_unit_circle'], 'FAIL')
+
+    def test_circle_holds_where_reciprocity_fails(self):
+        rows = probe.numerical_time_gravity_circle()['rows']
+        inside = [r for r in rows if r['inside_matter']]
+        self.assertEqual(len(inside), 3)
+        for row in inside:
+            self.assertLess(row['clock_rate_times_radial_ruler'], 0.9)
+            self.assertTrue(row['integrated_fall_speed_agrees_to_1e-9'])
+        for row in rows:
+            if not row['inside_matter']:
+                self.assertAlmostEqual(row['clock_rate_times_radial_ruler'], 1.0, places=12)
+
+    def test_clock_rate_field_needs_three_times_the_pressure(self):
+        original = probe.numerical_clock_rate_field_equation
+        self.swap('numerical_clock_rate_field_equation', lambda: original(pressure_weight=1.0))
+        self.assertEqual(probe.build()['status']['N9_matter_is_the_source_of_the_clock_rate_field'], 'FAIL')
 
     def test_wrong_flat_speed_anchor_fails(self):
         self.swap('A0_WAVE10', 1.0e-10)

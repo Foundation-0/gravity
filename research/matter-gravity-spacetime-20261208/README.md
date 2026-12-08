@@ -1,6 +1,6 @@
 # Matter–gravity as the counterpart of space–time: a refraction map of gravitational lensing
 
-**Status:** research map. Not a new theory and not an observational result. Written by an AI agent (Claude Code) at the project owner's request, 8 December 2026. Not yet reviewed by a person. Every mechanism used below is already in the published literature ([§10](#10-novelty-and-sources)); what this note adds is the arrangement, two obstructions, one bin-level comparison on data already in this repository, and an executable probe.
+**Status:** research map. Not a new theory and not an observational result. Written by an AI agent (Claude Code) at the project owner's request, 8 December 2026. Not yet reviewed by a person. Every mechanism used below is already in the published literature ([§11](#11-novelty-and-sources)); what this note adds is the arrangement, two obstructions, one bin-level comparison on data already in this repository, and an executable probe. The owner's thesis as a whole is a different matter: it is not how current physics treats gravity, and it is left ungraded (§6, §11).
 
 ## 1. The idea in its own terms
 
@@ -11,6 +11,7 @@ Recorded first, before any literature matching (aletheia's Own-Terms-First rule)
 - **P3.** Mass displaces space, making the fabric of space-time around it denser.
 - **P4.** Light refracts when the density of its medium changes.
 - **P5.** This causes the phenomenon identified as gravitational lensing.
+- **P6.** (Added in reply to the first version.) Formulaically, gravitational force should not be represented as its own entity but on the same spectrum as space-time. Current physics treats it quite differently.
 
 ## 2. Result in brief
 
@@ -20,7 +21,8 @@ Recorded first, before any literature matching (aletheia's Own-Terms-First rule)
 | P3 | Holds once "space-time" is read literally as both halves. Denser space alone, or slower time alone, bends light by `0.876″` at the Sun's limb. The observed `1.751″` needs both, and they contribute equally. | `COMPUTED`, checks `E1`, `N3` |
 | P1 | Has an exact meaning: matter pairs with space, gravity pairs with time, and the two pairings have equal strength. That equality is the measured parameter `γ = 1`, known to about 2 parts in `10^5`. | `KNOWN-LITERATURE-VALUE` |
 | P2 | Has three exact readings (deficits, reciprocity, elimination), each a known result ([§5](#5-three-exact-readings-of-p2)). | `COMPUTED`, checks `E2`, `N5`, `N7` |
-| P3 as a mechanism | Open. The index is kinematics. A literal displacement of volume gives the wrong field ([§6](#6-two-obstructions)); what survives is a flux law, which is Poisson's equation. | `CONJECTURE` |
+| P6 | Can be carried out exactly for any static field: `N² + β² = 1`, clock rate and fall speed on one unit circle, and every force-language quantity a function of the clock rate alone ([§6](#6-one-spectrum-gravity-without-a-force-term)). These are identities of general relativity. The two-pole reading of the circle is not. | `COMPUTED`, checks `N8`, `N9`; thesis ungraded |
+| P3 as a mechanism | Open. The index is kinematics. A literal displacement of volume gives the wrong field ([§7](#7-two-obstructions)); what survives is a flux law, which is Poisson's equation. | `CONJECTURE` |
 | Galaxy scale | The lensing bins already in this repository sit on its kinematic relation (offset `−0.004 ± 0.107 dex`); a medium reaching light through only one half would put them `+0.60 dex` off. | `EMPIRICAL-FIT`, `k = 1`, check `F1` |
 
 ## 3. The map
@@ -105,7 +107,49 @@ The vacuum case is Jacobson's (2007) criterion; the formula follows from adding 
 
 So "counterpart" has a signature meaning: gravitational binding is the negative-signature partner of the positive field block. `probe.py --aletheia-root` replays both results with `aletheia.calculus` (`op_schur_pushforward`, `op_krein_inertia`) and gets the same matrices. This is textbook Green's-function elimination. Aletheia's own outside audit notes that block elimination applies to any block system, so this is an identity, not a unification.
 
-## 6. Two obstructions
+## 6. One spectrum: gravity without a force term
+
+P6 says two things: gravity should carry no force term of its own, and current physics does not treat it that way.
+
+**What current physics does.** Three practices, and they differ.
+
+| Practice | How gravity is written | Its own entity? |
+|---|---|---|
+| Newtonian mechanics, and Waves 1 to 12 of this repository | an acceleration `g` with its own law: `GM/r²`, or an interpolation in `g/a_0` | yes |
+| Particle physics | a fourth interaction, with a field of its own on a background | yes |
+| General relativity | no force term; the pull is a property of the metric | no, but matter stays a separate term on the other side of the field equation |
+
+The owner is right about the formulas in everyday use, including every acceleration law in this repository. The first half of P6, that gravity is not a force of its own, is the founding step of general relativity and is `N0`. Read together with P1 and P2 as a spectrum with two poles, P6 is not how any of the three practices treats gravity. General relativity *identifies* gravity with space-time; it does not set the two at opposite ends of an axis, and it keeps matter outside both.
+
+**The spectrum form.** For any static field, exactly:
+
+$$N^2 + \beta^2 = 1$$
+
+`N` is the rate of a clock at rest. `β` is the speed, as a fraction of `c`, at which a body dropped from rest far away passes that clock. Clock rate and fall speed are the two coordinates of one point on a unit circle: `N = cos θ`, `β = sin θ`. At `θ = 0` there is space-time and no gravity. At `θ = 90°` clocks at rest have stopped. The relation is energy conservation along the fall. Check `N8` integrates a fall through a uniform-density star and confirms it at seven radii, three of them inside the matter, where the reciprocity of §5(b) fails (`N·S_r = 0.757` near the centre) and the circle still holds. Gravity pairs with time, not with space.
+
+Every force-language quantity is then a function of the clock rate:
+
+| Force language | Spectrum language | Scope |
+|---|---|---|
+| potential `Φ` | `−(c²/2)(1 − N²)`, which is `−v_fall²/2` | exact, static |
+| escape speed `√(2GM/r)` | `c·sin θ` | exact, static |
+| pull per unit mass `GM/r²` | `(c²/2)·d(N²)/dr` | exact outside a spherical mass |
+| potential energy of a mass `m` | `mc²(N − 1)`: its rest energy counted at the local clock rate | exact, static |
+| Poisson's equation `∇²Φ = 4πGρ` | `ΔN = (4πG/c²)(ρ + 3p/c²)·N`, with `Δ` the Laplacian of the curved space | exact, static (check `N9`) |
+| flat rotation speed `v_f` | `d(N²)/d ln r = 2v_f²/c²`: each e-fold of radius changes the share of time by the same amount | first order |
+| BTFR `v_f⁴ = G M_b a_0` | `(d(N²)/d ln r)² = 4 G M_b a_0/c⁴` | first order |
+| acceleration scale `a_0` | a slope of clock rate, `a_0/c² = 1.34 × 10⁻²⁷` per metre | restatement |
+
+`G` and the mass appear once, in the equation that says how matter shapes `N`. They do not appear in the pull. At the Earth's surface the missing share of time is `1.39 × 10⁻⁹`, and weight is its slope: clocks gain `1.09 × 10⁻¹⁶` per metre of height, a gradient that has been resolved across a single millimetre (Bothwell et al. 2022). For the Wave 10 galaxy each e-fold of radius is worth `6.9 × 10⁻⁷` of the share. Under Milgrom's relation `a_0/c²` is `1/(2πR_H)`; the repository's `a_0 = 1.2 × 10⁻¹⁰ m/s²` is `1.15` times that. The last three rows restate `C-02`, `C-07`, `C-08` and `C-18` and add nothing to them (`COMPUTED (ALGEBRAIC-IDENTITY)`).
+
+**What this establishes, and what it does not.**
+
+- P6 can be carried out. The static pull needs no force term and no entity beyond the clock rate. These are identities of general relativity, so as written they predict nothing new.
+- Matter enters as a source in two places and nowhere else: it is the scalar curvature of space (`R₃ = 16πGρ/c²`) and the source of the clock-rate field (`ΔN/N`). Outside matter both vanish.
+- The time axis carries only the static pull. Gravity also occupies the other components of the metric: time–space (frame dragging, measured by Gravity Probe B at `−37.2 ± 7.2 mas/yr` against `−39.2` predicted; Everitt et al. 2011) and space–space (the second half of lensing, and gravitational waves). "On the same spectrum as space-time", taken in full, means the whole metric and not one axis.
+- The place where the two-pole reading parts from general relativity is the pole. General relativity reads `θ = 90°` as a horizon that space-time continues through. P2 with P6 reads it as the end of space-time: matter–gravity with no space-time left, and so no interior. That is a different claim with different consequences, and it is where a test would have to be built. No bound is sourced here.
+
+## 7. Two obstructions
 
 Aletheia treats a sharp wall as a result. There are two.
 
@@ -122,7 +166,7 @@ $$\nabla^2 n \;=\; -\,\frac{4\pi(1+\gamma)\,G}{c^2}\,\rho,$$
 
 which is Poisson's equation. In this repository's vocabulary it is the flux law of `C-02`, `4πr²|θ′|^{1+d_s} ∝ M_b`: `d_s = 0` gives the `1/r` tail, `d_s = 1` gives a logarithmic tail, and in general the bending angle scales as `b^{(d_s−1)/(1+d_s)}`.
 
-## 7. Where the medium picture is exact, and where it stops
+## 8. Where the medium picture is exact, and where it stops
 
 The continuum thesis (§II.4) separates an equivalence, which translates without loss, from an adjunction, which does not. Here:
 
@@ -131,7 +175,7 @@ The continuum thesis (§II.4) separates an equivalence, which translates without
 - **Required of any such medium:** no dispersion (lensing does not depend on colour), equal permittivity and permeability, the same index for every kind of matter wave (the equivalence principle; see the bounds quoted in `C-14`), no detectable rest frame, and transverse waves of its own travelling at `c` (the GW170817 bound is `−3 × 10⁻¹⁵ ≤ Δv/c ≤ 7 × 10⁻¹⁶`). A medium with all of these is observationally the same thing as geometry. Medium and geometry are then two descriptions of one structure.
 - **Stops:** the index says how light moves once `n` is given. It does not say how matter sets `n`. That needs a field equation: Poisson's at first order, Einstein's in full. P3 as a *mechanism* stays a conjecture until a medium with its own equation of state yields the `1/r` tail, `γ = 1` and tensor waves at `c` without assuming them. Scalar models (Dicke 1957; Puthoff 2002) reach the first two. A scalar alone has no tensor waves.
 
-## 8. Contact with this repository
+## 9. Contact with this repository
 
 **The index tail at galaxy scale.** A flat rotation curve is a logarithmic potential, so the index is `n = 1 + (2v_f²/c²) ln(r₀/r)` and the bending angle `α = 2πv_f²/c²` does not depend on impact parameter (the isothermal-sphere result; Narayan and Bartelmann 1997, Eq. 44). With Wave 10's inputs (`M_b = 6 × 10¹⁰ M_⊙`, `a_0 = 1.2 × 10⁻¹⁰ m/s²`) the probe reproduces `v_f = 175.82 km/s` and gives `α = 0.446″` (check `N6`). If Milgrom's relation `a_0 = cH_0/2π` of `C-07` and `C-18` is inserted, `α = √(π r_s/R_H)`, where `r_s` is the Schwarzschild radius of the baryons and `R_H` the Hubble radius (`0.415″` at `H_0 = 67.4`). Following the Wave 6 lesson, that is recorded as `COMPUTED (ALGEBRAIC-IDENTITY)`: it restates the BTFR and Milgrom's relation and adds nothing to them.
 
@@ -148,23 +192,31 @@ Superfluid dark matter is the documented case of a medium whose extra force reac
 
 **Open items this touches.** `C-28` lists lensing consistency as requiring separate analysis, and [`hidden-dynamics.md`](../convergences-20261112/reports/hidden-dynamics.md) notes that neither projection nor elimination selects an acceptable lensing prediction. R3 and R4 state what "acceptable" means: equal halves, in opposition. The AeST derivation here records `Φ + Ψ = 2Φ` and states that no light-ray integration is claimed; the ray tracer in `probe.py` takes any spherically symmetric index and is the natural starting point for one.
 
-## 9. Contact with the continuum thesis and with aletheia
+## 10. Contact with the continuum thesis and with aletheia
 
 | Thesis section | Counterpart in this map |
 |---|---|
 | I.1 Points to relations | The index is defined by relations between observers at rest and the light passing them, not by a substance filling points. |
 | I.2 Intrinsic flow | Clock rate is the time half. The Tolman–Ehrenfest law `T·N = const` says equilibrium is hotter where time runs slower (Rovelli and Smerlak 2011). The thesis adopts thermal time as a hypothesis; so does this row. |
-| I.3 Observer quotient | §7: the index depends on the chart; the invariants are listed there. |
+| I.3 Observer quotient | §8: the index depends on the chart; the invariants are listed there. |
 | II.1 Subtractive selection | Fermat's principle is stationary phase. Lensed images sit at the stationary points of the time-delay surface. |
 | II.2 Topological memory | The middle row of the pure cases: matter as a conical defect, exact in 2+1 dimensions. |
-| II.4 Duality | §7: an equivalence on the static sector, lossy beyond it. |
+| II.4 Duality | §8: an equivalence on the static sector, lossy beyond it. |
 | III Emergence as commutation | Proposed test: ray optics in the index commutes with wave optics up to corrections of order wavelength over lens size. Not computed here. |
 
-How aletheia's laws were applied: the proposal was recorded before matching (§1); its strongest repaired form was tested, with "space-time" for "space" and flux for volume (§4, §6); the central identity was computed in two charts with no shared code path, and the elimination result was replayed against `aletheia.calculus`; walls were kept as results (§6); novelty was assessed against mechanisms, not names (§10); and no weight was placed on shared vocabulary such as "medium", "density" or "fabric".
+How aletheia's laws were applied: the proposal was recorded before matching (§1); its strongest repaired form was tested, with "space-time" for "space" and flux for volume (§4, §7); the central identity was computed in two charts with no shared code path, and the elimination result was replayed against `aletheia.calculus`; walls were kept as results (§7); novelty was assessed against mechanisms, not names (§11); and no weight was placed on shared vocabulary such as "medium", "density" or "fabric".
 
-## 10. Novelty and sources
+## 11. Novelty and sources
 
-**Novelty: `N0` for every mechanism.** The refractive reading of light bending dates to Eddington (1920). The effective metric for light in a medium is Gordon's (1923). The exact medium equivalent of a gravitational field is Plebański's (1960). The half-and-half split is the standard meaning of the parameter `γ`. Reciprocity is Jacobson's (2007). The conformal wall is Bekenstein and Sanders's (1994). The agreement of lensing and kinematic relations is Mistele et al.'s (2024). The arrangement, the pairing of P2 with three known results, and the displacement wall as stated are this note's and are unreviewed.
+**Novelty.** Three separate questions.
+
+*The mechanisms and identities used: `N0`.* The refractive reading of light bending dates to Eddington (1920). The effective metric for light in a medium is Gordon's (1923). The exact medium equivalent of a gravitational field is Plebański's (1960). The half-and-half split is the standard meaning of the parameter `γ`. Reciprocity is Jacobson's (2007). The conformal wall is Bekenstein and Sanders's (1994). The agreement of lensing and kinematic relations is Mistele et al.'s (2024). The unit circle of §6 is energy conservation, and the clock-rate field equation is the static form of Einstein's equations.
+
+*That gravity is not a force of its own but belongs to space-time: `N0`.* It is the founding step of general relativity.
+
+*The owner's thesis as a whole: not graded.* Matter–gravity and space–time as the two poles of one spectrum, each present where the other is absent, with gravity paired to matter and not identified with space-time, is not the treatment of current physics, and nothing above should be read as grading it `N0`. The closest published relatives found identify matter with geometry instead of opposing them: Clifford (1876), for whom matter is the curvature of small portions of space; Wheeler's "mass without mass" programme (1962); and defect theories in which a particle is space removed or inserted (Katanaev and Volovich 1992; the middle row of the pure cases). No systematic prior-art search on the two-pole form has been made, so no grade is assigned. What would earn one is a formula in which the thesis differs from general relativity. The pole of §6 is the candidate.
+
+The six propositions are the owner's. The pairing of P2 with three known results and the displacement wall as stated are this note's and are unreviewed.
 
 **Kill tests.**
 
@@ -175,7 +227,7 @@ How aletheia's laws were applied: the proposal was recorded before matching (§1
 | Both halves, equal and opposed | `1.751″`; `247 μs` Earth–Mars radar delay | Consistent |
 | Space and time rescaled together | no bending | Excluded by any lensing |
 | Literal displaced volume | no `1/r` index tail | Excluded: bending falls as `1/b` |
-| One-half response at galaxy scale | lensing bins `+0.60 dex` off the kinematic relation | Disfavoured at `5.6σ` on this repository's bins, with the caveats of §8 |
+| One-half response at galaxy scale | lensing bins `+0.60 dex` off the kinematic relation | Disfavoured at `5.6σ` on this repository's bins, with the caveats of §9 |
 | Medium without a horizon (exponential index) | shadow `4.6%` larger than `3√3 m` | Not yet separated: measured shadow sizes are uncertain by about 9% (Sgr A*) and 17% (M87*) |
 | Medium with dispersion, or without tensor waves at `c` | lensing that depends on colour; gravitational waves slower than light, or none | Not seen. The waves of GW170817 arrived with the light to parts in `10¹⁵`. Colour independence is the textbook account and was not source-checked here |
 
@@ -208,23 +260,28 @@ Primary text or abstract read:
 - M. A. Makukov and E. G. Mychelkin, Phys. Rev. D 98, 064050 (2018), arXiv:1809.05290.
 - Event Horizon Telescope Collaboration, Astrophys. J. Lett. 875, L6 (2019), `δ = −0.01 ± 0.17` for M87*; Astrophys. J. Lett. 930, L17 (2022), `δ = −0.04 (+0.09/−0.10)` and `−0.08 ± 0.09` for Sgr A*.
 - C. Skordis and T. Złośnik, Phys. Rev. Lett. 127, 161302 (2021), arXiv:2007.00082.
+- C. W. F. Everitt et al., Phys. Rev. Lett. 106, 221101 (2011), arXiv:1105.3456.
+- T. Bothwell et al., Nature 602, 420 (2022), arXiv:2109.12238.
 - T. Mistele, S. McGaugh and S. Hossenfelder, JCAP 09 (2023) 004, arXiv:2303.08560.
 - T. Mistele, S. McGaugh, F. Lelli, J. Schombert and P. Li, Astrophys. J. Lett. 969, L3 (2024), arXiv:2406.09685.
 
 Attributed claim checked only through a later paper that quotes it:
 
+- W. K. Clifford, "On the Space-Theory of Matter", Proc. Cambridge Philos. Soc. 2, 157 (1876; read 1870).
 - W. Gordon, Ann. Phys. 72, 421 (1923).
 - R. H. Dicke, Rev. Mod. Phys. 29, 363 (1957).
 - J. Plebański, Phys. Rev. 118, 1396 (1960); the constitutive relations as given in Leonhardt and Philbin, Eqs. 4 and 5.
+- J. A. Wheeler, "Curved empty space as the building material of the physical world: an assessment" (1962), in the volume edited by Nagel, Suppes and Tarski.
 - A. Vilenkin, Phys. Rev. D 23, 852 (1981).
 - S. Deser, R. Jackiw and G. 't Hooft, Ann. Phys. 152, 220 (1984); the missing angle and the absence of force as stated in later reviews.
+- M. O. Katanaev and I. V. Volovich, "Theory of defects in solids and three-dimensional gravity", Ann. Phys. (1992); volume and pages not confirmed.
 - K. K. Nandi and A. Islam, Am. J. Phys. 63, 251 (1995), Eq. 9; J. Evans, K. K. Nandi and A. Islam, Gen. Relativ. Gravit. 28, 413 (1996).
 - R. P. Feynman, R. B. Leighton and M. Sands, *The Feynman Lectures on Physics*, vol. II, ch. 42, Eq. 42.3; the publisher's page refused automated access, so the wording was read from quotations.
 - P. Schneider, J. Ehlers and E. E. Falco, *Gravitational Lenses* (Springer, 1992), for Fermat's principle in lensing.
 
-Stated here without a source check, as derivations from the first-order metric or textbook results: the bending of a body at speed `v` (R5), the relation `R₃ = 16πGρ/c²`, the elastic displacement field of §6, the general reciprocity formula of §5(b), and the absence of colour dependence in lensing.
+Stated here without a source check, as derivations from the first-order metric or textbook results: the bending of a body at speed `v` (R5), the relation `R₃ = 16πGρ/c²`, the elastic displacement field of §7, the general reciprocity formula of §5(b), the unit-circle relation and the clock-rate field equation of §6, and the absence of colour dependence in lensing.
 
-## 11. Reproduce
+## 12. Reproduce
 
 Python 3 standard library only. From the repository root:
 
@@ -234,9 +291,9 @@ python3 -I -O -B research/matter-gravity-spacetime-20261208/probe.py --check
 python3 -I -B -W error research/matter-gravity-spacetime-20261208/probe.py --check
 ```
 
-Each prints `PASS 10 checks; results.json matches`. Without `--check` the probe rewrites `results.json`. The `exact` block (checks `E1`, `E2`) uses only `int` and `Fraction` and is compared exactly; the `numerical` block is deterministic `float64` quadrature compared at relative tolerance `1e-9`. The probe reads the Wave 3 bin tables through Python's syntax tree after checking the file's SHA-256, and never runs that script.
+Each prints `PASS 12 checks; results.json matches`. Without `--check` the probe rewrites `results.json`. The `exact` block (checks `E1`, `E2`) uses only `int` and `Fraction` and is compared exactly; the `numerical` block is deterministic `float64` quadrature compared at relative tolerance `1e-9`. The probe reads the Wave 3 bin tables through Python's syntax tree after checking the file's SHA-256, and never runs that script.
 
-`test_probe.py` holds 29 tests, most of them negative controls. Each of the ten checks is shown to fail when its premise is broken: a one-half medium against the geodesic, lensing speeds divided by `√2`, a flipped field sign (which gives repulsion), the reciprocity formula without its pressure term.
+`test_probe.py` holds 32 tests, most of them negative controls. Each of the twelve checks is shown to fail when its premise is broken: a one-half medium against the geodesic, lensing speeds divided by `√2`, a flipped field sign (which gives repulsion), the reciprocity formula without its pressure term, a geodesic without its ruler term, a clock-rate source with the wrong pressure weight.
 
 ```sh
 python3 -I -B research/matter-gravity-spacetime-20261208/test_probe.py
@@ -252,4 +309,4 @@ On 8 December 2026, against aletheia at `5fd1a24`, that replay passed, `aletheia
 
 ## What this note does not claim
 
-It does not claim that space-time is a material medium, that mass displaces a volume of anything, or that general relativity is modified. It does not fit a new model to data. It shows that the owner's five propositions, read in their strongest form, coincide with known general relativity in the static sector, names the two places where the literal reading fails, and states what a medium would have to do to be more than a redescription.
+It does not claim that space-time is a material medium, that mass displaces a volume of anything, or that general relativity is modified. It does not claim that the owner's two-pole thesis is established, nor that it is already known. It does not fit a new model to data. It shows that the owner's five propositions, read in their strongest form, coincide with known general relativity in the static sector, names the two places where the literal reading fails, and states what a medium would have to do to be more than a redescription.

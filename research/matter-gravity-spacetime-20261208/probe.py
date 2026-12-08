@@ -41,6 +41,7 @@ H0_KMS_MPC = 67.4
 GALAXY_MB_MSUN = 6.0e10
 WAVE10_VFLAT_ANCHOR_KMS = 175.82
 ARCSEC = 180.0 * 3600.0 / math.pi
+STAR_KAPPA = 0.3                  # 2m/R of the uniform-density star used in N7, N8 and N9
 
 
 class ProbeError(Exception):
@@ -455,7 +456,7 @@ def numerical_galaxy():
 
 def numerical_reciprocity(include_pressure=True):
     """Uniform-density star (interior Schwarzschild), units G = c = 1, R = 1."""
-    kappa = 0.3                                                   # 2m/R
+    kappa = STAR_KAPPA
     b_surf = math.sqrt(1 - kappa)
 
     def log_product(r):
@@ -478,6 +479,98 @@ def numerical_reciprocity(include_pressure=True):
         'clock_times_radial_ruler_at_centre': (3 * b_surf - 1) / 2,
         'clock_times_radial_ruler_at_surface_and_outside': 1.0,
         'rows': rows,
+    }
+
+
+def star(r, inside):
+    """Clock rate N, radial ruler factor S and their r-derivatives. Units G = c = R = 1."""
+    b_surf = math.sqrt(1 - STAR_KAPPA)
+    if inside:
+        a = math.sqrt(1 - STAR_KAPPA * r * r)
+        return (3 * b_surf - a) / 2, 1 / a, STAR_KAPPA * r / (2 * a), STAR_KAPPA * r / a ** 3
+    n = math.sqrt(1 - STAR_KAPPA / r)
+    dn = STAR_KAPPA / (2 * r * r * n)
+    return n, 1 / n, dn, -dn / (n * n)
+
+
+def numerical_time_gravity_circle(include_ruler_term=True):
+    """A body dropped from rest falls through the star; static observers time its passage.
+
+    The geodesic equation is integrated for w = (dr/dtau)^2 as a function of r. The speed
+    a static observer measures, beta, is compared with the clock rate N at the same place:
+    (N/E)^2 + beta^2 = 1, where E is the clock rate where the fall began.
+    """
+    def slope(r, w, inside):
+        n, s, dn, ds = star(r, inside)
+        ruler = 2 * ds / s * w if include_ruler_term else 0.0
+        return -2 * dn / (n * s * s) * (1 + s * s * w) - ruler
+
+    stops = [(50.0, False), (10.0, False), (3.0, False), (1.5, False), (1.0, False),
+             (0.7, True), (0.4, True), (0.1, True)]
+    r, w = stops[0][0], 0.0
+    energy = star(r, False)[0]
+    rows = []
+    for target, inside in stops[1:]:
+        steps = 4000
+        h = (target - r) / steps
+        for _ in range(steps):
+            k1 = slope(r, w, inside)
+            k2 = slope(r + h / 2, w + h * k1 / 2, inside)
+            k3 = slope(r + h / 2, w + h * k2 / 2, inside)
+            k4 = slope(r + h, w + h * k3, inside)
+            w += h * (k1 + 2 * k2 + 2 * k3 + k4) / 6
+            r += h
+        r = target
+        n, s, _, _ = star(r, inside)
+        beta_fall = math.sqrt(s * s * w / (1 + s * s * w))
+        beta_clock = math.sqrt(1 - (n / energy) ** 2)
+        rows.append({
+            'r_over_R': r, 'inside_matter': inside, 'clock_rate': n,
+            'clock_rate_times_radial_ruler': n * s,
+            'fall_speed_over_c_from_clock_rate': beta_clock,
+            'integrated_fall_speed_agrees_to_1e-9': abs(beta_fall - beta_clock) < 1e-9 * beta_clock,
+        })
+    return {'compactness_2m_over_R': STAR_KAPPA, 'clock_rate_where_fall_began': energy, 'rows': rows}
+
+
+def numerical_clock_rate_field_equation(pressure_weight=3.0):
+    """Static field equation for the clock rate: Laplacian(N) = 4 pi (rho + 3 p) N, G = c = 1."""
+    b_surf = math.sqrt(1 - STAR_KAPPA)
+    rho = 3 * STAR_KAPPA / (8 * math.pi)
+    h = 1e-3
+
+    def flux(r, inside):
+        dn = (star(r + h, inside)[0] - star(r - h, inside)[0]) / (2 * h)
+        return r * r * dn / star(r, inside)[1]
+
+    rows = []
+    for r, inside in ((0.2, True), (0.5, True), (0.8, True), (1.5, False), (3.0, False)):
+        n, s, _, _ = star(r, inside)
+        laplacian = (flux(r + h, inside) - flux(r - h, inside)) / (2 * h) / (r * r * s)
+        if inside:
+            a = math.sqrt(1 - STAR_KAPPA * r * r)
+            pressure = rho * (a - b_surf) / (3 * b_surf - a)
+            source = 4 * math.pi * (rho + pressure_weight * pressure) * n
+        else:
+            source = 0.0
+        rows.append({'r_over_R': r, 'inside_matter': inside, 'matter_source_term': source,
+                     'finite_difference_laplacian_agrees_to_1e-5': abs(laplacian - source) < 1e-5})
+    return {'compactness_2m_over_R': STAR_KAPPA, 'rows': rows}
+
+
+def numerical_force_free_numbers():
+    """The force-language quantities of this repository restated with clock rate alone."""
+    share = 2 * GM_EARTH / (R_EARTH * C * C)
+    gm = G_WAVE10 * GALAXY_MB_MSUN * M_SUN_WAVE10
+    h0 = H0_KMS_MPC * 1000.0 / MPC
+    return {
+        'earth_surface_gravity_share_1_minus_N2': share,
+        'earth_surface_pull_from_gradient_of_share_m_s2': 0.5 * C * C * share / R_EARTH,
+        'earth_surface_newton_GM_over_R2_m_s2': GM_EARTH / R_EARTH ** 2,
+        'earth_surface_clock_rate_slope_per_metre': GM_EARTH / (R_EARTH * C) ** 2,
+        'galaxy_share_gained_per_e_fold_of_radius': 2 * math.sqrt(gm * A0_WAVE10) / (C * C),
+        'a0_as_clock_rate_slope_per_metre': A0_WAVE10 / (C * C),
+        'one_over_2pi_hubble_radius_per_metre': h0 / (2 * math.pi * C),
     }
 
 
@@ -555,6 +648,9 @@ def build():
         'galaxy_flat_curve': numerical_galaxy(),
         'reciprocity_inside_matter': numerical_reciprocity(),
         'galactic_half_test_wave3_bins': empirical_galactic_half_test(),
+        'time_gravity_circle': numerical_time_gravity_circle(),
+        'clock_rate_field_equation': numerical_clock_rate_field_equation(),
+        'force_free_numbers': numerical_force_free_numbers(),
     }
     status = verdicts(exact, numerical)
     return {
@@ -615,6 +711,12 @@ def verdicts(exact, numerical):
             abs(gal['flat_speed_kms'] - gal['flat_speed_wave10_anchor_kms']) < 0.005
             and abs(gal['bending_with_a0_equal_cH0_over_2pi_arcsec'] / gal['sqrt_pi_rs_over_RH_arcsec'] - 1) < 1e-12),
         'N7_reciprocity_defect_equals_matter_term': ok(all(r['finite_difference_agrees_to_1e-7'] for r in rec['rows'])),
+        'N8_clock_rate_and_fall_speed_lie_on_a_unit_circle': ok(
+            all(r['integrated_fall_speed_agrees_to_1e-9'] for r in numerical['time_gravity_circle']['rows'])
+            and len(numerical['time_gravity_circle']['rows']) == 7),
+        'N9_matter_is_the_source_of_the_clock_rate_field': ok(
+            all(r['finite_difference_laplacian_agrees_to_1e-5']
+                for r in numerical['clock_rate_field_equation']['rows'])),
         'F1_wave3_lensing_bins_sit_on_kinematic_relation_not_0.60_dex_off': ok(
             all(abs(c['offset_dex']) < 2 * c['sigma_dex_common_mode_systematic']
                 and c['half_response_distance_in_sigma_common'] > 3

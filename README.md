@@ -65,7 +65,7 @@ A separate Astra agent reproduced the scalar constraint and kinetic structure fr
 
 ## Matter–gravity and space–time map
 
-The [refraction map](research/matter-gravity-spacetime-20261208/README.md) reads gravitational lensing as refraction in a medium whose index is the ratio of a ruler factor to a clock rate, and separates what is exact from what is conjecture. A standard-library probe checks the equal clock and ruler halves, two coordinate charts against each other, and the Wave 3 lensing bins against a one-half response. No new theory is claimed.
+The [refraction map](research/matter-gravity-spacetime-20261208/README.md) reads gravitational lensing as refraction in a medium whose index is the ratio of a ruler factor to a clock rate, and separates what is exact from what is conjecture. A standard-library probe checks the equal clock and ruler halves, two coordinate charts against each other, and the Wave 3 lensing bins against a one-half response. A companion [scorecard](research/matter-gravity-spacetime-20261208/ANOMALIES.md) records how the observations without an agreed explanation respond, including the Wave 3 rotation bins scored against an acceleration scale fixed by the Hubble rate with nothing fitted. No new theory is claimed.
 
 ## Research value assessment
 

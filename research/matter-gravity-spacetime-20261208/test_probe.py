@@ -16,9 +16,9 @@ import probe  # noqa: E402
 
 
 class Baseline(unittest.TestCase):
-    def test_twelve_checks_pass(self):
+    def test_thirteen_checks_pass(self):
         status = probe.build()['status']
-        self.assertEqual(len(status), 12)
+        self.assertEqual(len(status), 13)
         self.assertEqual(set(status.values()), {'PASS'})
 
     def test_saved_results_match(self):
@@ -31,7 +31,7 @@ class Baseline(unittest.TestCase):
         out = io.StringIO()
         with contextlib.redirect_stdout(out):
             self.assertEqual(probe.main(['--check']), 0)
-        self.assertEqual(out.getvalue(), 'PASS 12 checks; results.json matches\n')
+        self.assertEqual(out.getvalue(), 'PASS 13 checks; results.json matches\n')
 
 
 class Tampering(unittest.TestCase):
@@ -175,6 +175,29 @@ class BrokenPremises(unittest.TestCase):
         original = probe.numerical_clock_rate_field_equation
         self.swap('numerical_clock_rate_field_equation', lambda: original(pressure_weight=1.0))
         self.assertEqual(probe.build()['status']['N9_matter_is_the_source_of_the_clock_rate_field'], 'FAIL')
+
+    F2 = 'F2_hubble_tied_scale_with_nothing_fitted_stays_within_the_published_systematic'
+
+    def test_a_hubble_rate_far_from_the_measured_ones_fails(self):
+        original = probe.empirical_scale_from_hubble_rate
+        self.swap('empirical_scale_from_hubble_rate', lambda: original(hubble_rates=(67.4, 30.0)))
+        self.assertEqual(probe.build()['status'][self.F2], 'FAIL')
+
+    def test_relation_without_the_low_acceleration_branch_fails(self):
+        original = probe.rar_chi2
+        self.swap('rar_chi2', lambda bins, a0, newtonian=False: original(bins, a0, newtonian=True))
+        self.assertEqual(probe.build()['status'][self.F2], 'FAIL')
+
+    def test_changed_wave3_certificate_is_refused(self):
+        self.swap('WAVE3_CERT_SHA256', '0' * 64)
+        with self.assertRaises(probe.ProbeError):
+            probe.empirical_scale_from_hubble_rate()
+
+    def test_hubble_tied_scale_values(self):
+        tied = probe.empirical_scale_from_hubble_rate()['hubble_tied']
+        self.assertAlmostEqual(tied['H0 = 67.4']['scale_m_s2'] * 1e10, 1.0422, places=4)
+        self.assertAlmostEqual(tied['H0 = 73.0']['scale_m_s2'] * 1e10, 1.1288, places=4)
+        self.assertLess(tied['H0 = 73.0']['chi2_nothing_fitted'], tied['H0 = 67.4']['chi2_nothing_fitted'])
 
     def test_wrong_flat_speed_anchor_fails(self):
         self.swap('A0_WAVE10', 1.0e-10)

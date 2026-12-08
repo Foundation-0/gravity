@@ -20,6 +20,9 @@ RESULTS = HERE / 'results.json'
 WAVE3 = HERE.parents[1] / 'wave3_empirical_audit.py'
 WAVE3_SHA256 = 'b60038ff0cec5f2ff108c98b8db04420dbc564abde4350482c225fc4a4d343ba'
 WL_SYSTEMATIC_DEX = 0.10          # the mass systematic wave3 assigns to lensing bins in its 12-bin fit
+WAVE3_CERT = HERE.parents[1] / 'results' / 'wave3_empirical_certificates.json'
+WAVE3_CERT_SHA256 = 'a44b03375f26452e66aac5324199e41aeb77092c668dbc2adf0342caccb32a7c'
+HUBBLE_RATES_KMS_MPC = (67.4, 73.0)     # the two values this repository uses (C-07 and C-08)
 REL_TOL = 1e-9
 ABS_TOL = 1e-14
 
@@ -558,6 +561,27 @@ def numerical_clock_rate_field_equation(pressure_weight=3.0):
     return {'compactness_2m_over_R': STAR_KAPPA, 'rows': rows}
 
 
+def speed_addition_trial(gm, h0, radius_kpc=10.0):
+    """A trial that fails: add the fall speed toward a mass and the Hubble flow as speeds.
+
+    beta = sqrt(r_s/r) - H r / c gives a cross term in beta^2 whose pull is (c H / 2) sqrt(r_s/r).
+    Compared here with the pull beyond Newton that the galaxy relation asks for at the same radius.
+    """
+    r = radius_kpc * MPC / 1000.0
+    r_s = 2 * gm / (C * C)
+    newton = gm / (r * r)
+    needed = newton / -math.expm1(-math.sqrt(newton / A0_WAVE10)) - newton
+    cross = 0.5 * C * h0 * math.sqrt(r_s / r)
+    return {
+        'trial_radius_kpc': radius_kpc,
+        'trial_cross_term_pull_m_s2': cross,
+        'trial_pull_beyond_newton_needed_m_s2': needed,
+        'trial_needed_over_cross_term': needed / cross,
+        'trial_cross_term_log_slope': -0.5,
+        'trial_needed_log_slope_at_large_radius': -1.0,
+    }
+
+
 def numerical_force_free_numbers():
     """The force-language quantities of this repository restated with clock rate alone."""
     share = 2 * GM_EARTH / (R_EARTH * C * C)
@@ -571,21 +595,76 @@ def numerical_force_free_numbers():
         'galaxy_share_gained_per_e_fold_of_radius': 2 * math.sqrt(gm * A0_WAVE10) / (C * C),
         'a0_as_clock_rate_slope_per_metre': A0_WAVE10 / (C * C),
         'one_over_2pi_hubble_radius_per_metre': h0 / (2 * math.pi * C),
+        **speed_addition_trial(gm, h0),
     }
 
 
-def wave3_bins():
-    """Read the two BTFR bin tables from the pinned Wave 3 script without running it."""
+def wave3_tables(*names):
+    """Read literal tables from the pinned Wave 3 script without running it."""
     raw = WAVE3.read_bytes()
     require(hashlib.sha256(raw).hexdigest() == WAVE3_SHA256,
             'wave3_empirical_audit.py differs from the pinned source')
-    wanted = {'KIDS_WL_ALL_1000KPC': None, 'SPARC_KINEMATIC_BTFR': None}
+    wanted = dict.fromkeys(names)
     for node in ast.parse(raw).body:
         if isinstance(node, ast.Assign) and len(node.targets) == 1 and isinstance(node.targets[0], ast.Name):
             if node.targets[0].id in wanted:
                 wanted[node.targets[0].id] = ast.literal_eval(node.value)
     require(all(v is not None for v in wanted.values()), 'wave3 bin tables not found')
-    return wanted['KIDS_WL_ALL_1000KPC'], wanted['SPARC_KINEMATIC_BTFR']
+    return [wanted[name] for name in names]
+
+
+def wave3_bins():
+    return tuple(wave3_tables('KIDS_WL_ALL_1000KPC', 'SPARC_KINEMATIC_BTFR'))
+
+
+def rar_chi2(bins, a0, newtonian=False):
+    """Chi-squared of the 14 bin means against g_obs = g_bar / (1 - exp(-sqrt(g_bar/a0))).
+
+    Errors are wave3's: standard deviation over sqrt(points), which treats radii within one
+    galaxy as independent and carries no systematic on the scale.
+    """
+    total = 0.0
+    for log_gbar, log_gobs, sd, points in bins:
+        gbar = 10.0 ** log_gbar
+        model = log_gbar if newtonian else math.log10(gbar / -math.expm1(-math.sqrt(gbar / a0)))
+        total += ((log_gobs - model) / (sd / math.sqrt(points))) ** 2
+    return total
+
+
+def empirical_scale_from_hubble_rate(hubble_rates=HUBBLE_RATES_KMS_MPC):
+    """Fix the acceleration scale to c H0 / (2 pi), fit nothing, and score the galaxy bins."""
+    (bins,) = wave3_tables('SPARC_RAR_BINS')
+    raw = WAVE3_CERT.read_bytes()
+    require(hashlib.sha256(raw).hexdigest() == WAVE3_CERT_SHA256,
+            'wave3 certificate differs from the pinned file')
+    stored = json.loads(raw)['fit_1_sparc_rar_14_bins']
+    grid = [(0.900 + 0.001 * k) * 1e-10 for k in range(601)]
+    best_a0 = min(grid, key=lambda a0: rar_chi2(bins, a0))
+    out = {
+        'bins': len(bins),
+        'rotation_points_summarised': sum(row[3] for row in bins),
+        'baryons_only_newtonian_chi2': rar_chi2(bins, 1.0, newtonian=True),
+        'fitted_scale_m_s2': best_a0,
+        'fitted_scale_chi2': rar_chi2(bins, best_a0),
+        'wave3_certificate_fitted_scale_1e10': stored['fixed_ds1_best_a0_1e10_m_s2'],
+        'wave3_certificate_fitted_chi2': stored['fixed_ds1_chi2'],
+        'wave3_certificate_newtonian_chi2': stored['newtonian_no_dm_chi2'],
+        'published_systematic_on_scale_fraction': 0.20,
+        'hubble_rate_implied_by_fitted_scale_km_s_Mpc': 2 * math.pi * best_a0 / C * MPC / 1000.0,
+        'hubble_tied': {},
+    }
+    for h0 in hubble_rates:
+        a0 = C * h0 * 1000.0 / MPC / (2 * math.pi)
+        residuals = [lo - math.log10(10.0 ** lb / -math.expm1(-math.sqrt(10.0 ** lb / a0)))
+                     for lb, lo, _, _ in bins]
+        out['hubble_tied'][f'H0 = {h0}'] = {
+            'scale_m_s2': a0,
+            'ratio_to_fitted_scale': a0 / best_a0,
+            'chi2_nothing_fitted': rar_chi2(bins, a0),
+            'rms_residual_dex': math.sqrt(sum(r * r for r in residuals) / len(residuals)),
+            'mean_residual_dex': sum(residuals) / len(residuals),
+        }
+    return out
 
 
 def intercept(rows, beta):
@@ -648,6 +727,7 @@ def build():
         'galaxy_flat_curve': numerical_galaxy(),
         'reciprocity_inside_matter': numerical_reciprocity(),
         'galactic_half_test_wave3_bins': empirical_galactic_half_test(),
+        'scale_from_hubble_rate_wave3_bins': empirical_scale_from_hubble_rate(),
         'time_gravity_circle': numerical_time_gravity_circle(),
         'clock_rate_field_equation': numerical_clock_rate_field_equation(),
         'force_free_numbers': numerical_force_free_numbers(),
@@ -663,6 +743,7 @@ def build():
             'H0_km_s_Mpc': H0_KMS_MPC, 'galaxy_baryonic_mass_msun': GALAXY_MB_MSUN,
             'gauss_legendre_nodes': len(GL_NODES),
             'wave3_source_sha256': WAVE3_SHA256, 'lensing_mass_systematic_dex': WL_SYSTEMATIC_DEX,
+            'wave3_certificate_sha256': WAVE3_CERT_SHA256, 'hubble_rates_km_s_Mpc': list(HUBBLE_RATES_KMS_MPC),
         },
         'exact': exact,
         'numerical': numerical,
@@ -683,6 +764,7 @@ def verdicts(exact, numerical):
     gal = numerical['galaxy_flat_curve']
     rec = numerical['reciprocity_inside_matter']
     exc = numerical['radius_excess']
+    scale = numerical['scale_from_hubble_rate_wave3_bins']
     return {
         'E1_index_factorises_into_equal_first_order_halves': ok(all(alg.values())),
         'E2_eliminating_the_potential_gives_negative_mass_mass_form': ok(
@@ -717,6 +799,14 @@ def verdicts(exact, numerical):
         'N9_matter_is_the_source_of_the_clock_rate_field': ok(
             all(r['finite_difference_laplacian_agrees_to_1e-5']
                 for r in numerical['clock_rate_field_equation']['rows'])),
+        'F2_hubble_tied_scale_with_nothing_fitted_stays_within_the_published_systematic': ok(
+            abs(scale['fitted_scale_m_s2'] * 1e10 - scale['wave3_certificate_fitted_scale_1e10']) < 5e-4
+            and abs(scale['fitted_scale_chi2'] - scale['wave3_certificate_fitted_chi2']) < 5e-4
+            and abs(scale['baryons_only_newtonian_chi2'] - scale['wave3_certificate_newtonian_chi2']) < 0.06
+            and len(scale['hubble_tied']) == 2
+            and all(abs(v['ratio_to_fitted_scale'] - 1) < scale['published_systematic_on_scale_fraction']
+                    and v['chi2_nothing_fitted'] < scale['baryons_only_newtonian_chi2'] / 300
+                    for v in scale['hubble_tied'].values())),
         'F1_wave3_lensing_bins_sit_on_kinematic_relation_not_0.60_dex_off': ok(
             all(abs(c['offset_dex']) < 2 * c['sigma_dex_common_mode_systematic']
                 and c['half_response_distance_in_sigma_common'] > 3

@@ -86,8 +86,13 @@
     "c_m_per_s": 299792458.0,
     "galaxy_baryonic_mass_msun": 60000000000.0,
     "gauss_legendre_nodes": 160,
+    "hubble_rates_km_s_Mpc": [
+      67.4,
+      73.0
+    ],
     "lensing_mass_systematic_dex": 0.1,
     "mars_orbit_au": 1.523679,
+    "wave3_certificate_sha256": "a44b03375f26452e66aac5324199e41aeb77092c668dbc2adf0342caccb32a7c",
     "wave3_source_sha256": "b60038ff0cec5f2ff108c98b8db04420dbc564abde4350482c225fc4a4d343ba"
   },
   "note": "Textbook general relativity evaluated two ways, plus one one-parameter offset between published bin tables already in this repository. No new physical claim.",
@@ -145,7 +150,13 @@
       "earth_surface_newton_GM_over_R2_m_s2": 9.798398133669465,
       "earth_surface_pull_from_gradient_of_share_m_s2": 9.798398133669465,
       "galaxy_share_gained_per_e_fold_of_radius": 6.878871891351795e-07,
-      "one_over_2pi_hubble_radius_per_metre": 1.1596015308745026e-27
+      "one_over_2pi_hubble_radius_per_metre": 1.1596015308745026e-27,
+      "trial_cross_term_log_slope": -0.5,
+      "trial_cross_term_pull_m_s2": 2.481173245282961e-13,
+      "trial_needed_log_slope_at_large_radius": -1.0,
+      "trial_needed_over_cross_term": 258.4052986642451,
+      "trial_pull_beyond_newton_needed_m_s2": 6.411483134850778e-11,
+      "trial_radius_kpc": 10.0
     },
     "galactic_half_test_wave3_bins": {
       "beta_fixed": 4.0,
@@ -230,6 +241,34 @@
           "r_over_R": 0.9
         }
       ]
+    },
+    "scale_from_hubble_rate_wave3_bins": {
+      "baryons_only_newtonian_chi2": 31125.11983052749,
+      "bins": 14,
+      "fitted_scale_chi2": 30.486320970843842,
+      "fitted_scale_m_s2": 1.179e-10,
+      "hubble_rate_implied_by_fitted_scale_km_s_Mpc": 76.24713256251056,
+      "hubble_tied": {
+        "H0 = 67.4": {
+          "chi2_nothing_fitted": 83.37314132144456,
+          "mean_residual_dex": 0.015864440366875066,
+          "ratio_to_fitted_scale": 0.8839676684856664,
+          "rms_residual_dex": 0.025600866802677525,
+          "scale_m_s2": 1.0421978811446008e-10
+        },
+        "H0 = 73.0": {
+          "chi2_nothing_fitted": 37.165545480040976,
+          "mean_residual_dex": 0.00506911039741872,
+          "ratio_to_fitted_scale": 0.9574130534043569,
+          "rms_residual_dex": 0.01858433908561718,
+          "scale_m_s2": 1.1287899899637368e-10
+        }
+      },
+      "published_systematic_on_scale_fraction": 0.2,
+      "rotation_points_summarised": 2630,
+      "wave3_certificate_fitted_chi2": 30.486,
+      "wave3_certificate_fitted_scale_1e10": 1.179,
+      "wave3_certificate_newtonian_chi2": 31125.1
     },
     "shapiro_delay": {
       "clock_half_one_way_microseconds": 61.80993461303229,
@@ -375,6 +414,7 @@
     "E1_index_factorises_into_equal_first_order_halves": "PASS",
     "E2_eliminating_the_potential_gives_negative_mass_mass_form": "PASS",
     "F1_wave3_lensing_bins_sit_on_kinematic_relation_not_0.60_dex_off": "PASS",
+    "F2_hubble_tied_scale_with_nothing_fitted_stays_within_the_published_systematic": "PASS",
     "N1_medium_and_geodesic_bending_agree": "PASS",
     "N2_weak_field_series_matches_through_fourth_order": "PASS",
     "N3_each_half_gives_half_the_solar_bending": "PASS",

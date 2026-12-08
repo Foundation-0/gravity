@@ -1,5 +1,58 @@
 {
   "exact": {
+    "balance_points": {
+      "a_body_just_inside_falls_in": true,
+      "a_body_just_outside_recedes": true,
+      "a_slightly_larger_universe_speeds_up": true,
+      "a_slightly_smaller_universe_falls_in": true,
+      "balanced_dust_density_over_vacuum_density": "2",
+      "balanced_universe_curvature_over_lambda": "1",
+      "balanced_universe_growth_rate_squared_over_lambda": "1",
+      "balanced_universe_stands_still": true,
+      "neutral_radius": "2",
+      "neutral_radius_growth_rate_squared_over_lambda": "1",
+      "pressure_weight": 3,
+      "push_at_the_neutral_radius": "0",
+      "slope_formulas_lie_between_exact_secants": true
+    },
+    "ball_balance": {
+      "entropy_per_area": "1/4",
+      "records_cancel_for_every_profile": true,
+      "rows": [
+        {
+          "area_lost_over_pi_M": "8/5",
+          "boundary_record_over_8_pi_squared": "-1/15",
+          "matter_record_over_8_pi_squared": "1/15",
+          "profile": "uniform",
+          "sum": "0"
+        },
+        {
+          "area_lost_over_pi_M": "16/7",
+          "boundary_record_over_8_pi_squared": "-4/105",
+          "matter_record_over_8_pi_squared": "4/105",
+          "profile": "thinning outward",
+          "sum": "0"
+        },
+        {
+          "area_lost_over_pi_M": "12/5",
+          "boundary_record_over_8_pi_squared": "-1/40",
+          "matter_record_over_8_pi_squared": "1/40",
+          "profile": "thinning linearly",
+          "sum": "0"
+        },
+        {
+          "area_lost_over_pi_M": "8/7",
+          "boundary_record_over_8_pi_squared": "-1/35",
+          "matter_record_over_8_pi_squared": "1/35",
+          "profile": "hollow",
+          "sum": "0"
+        }
+      ],
+      "ruler_share": "1",
+      "uniform_ball_area_lost_from_einstein_tensor_over_pi_M": "8/5",
+      "uniform_ball_equal_volume_flat_radius_excess_over_M": "1/5",
+      "uniform_ball_radius_excess_over_M": "1/3"
+    },
     "horizon_mirror": {
       "clock_rate": [
         "3/4",
@@ -77,6 +130,35 @@
         "0",
         "0"
       ]
+    },
+    "mirror_balance": {
+      "a_heavier_hole_is_colder": true,
+      "boltzmann_factor": "1/4",
+      "box": [
+        {
+          "entropy_is_stationary_at_equal_temperatures": true,
+          "radiation_energy_over_hole_mass": "1/5",
+          "second_variation_over_pi": "-32/25"
+        },
+        {
+          "entropy_is_stationary_at_equal_temperatures": true,
+          "radiation_energy_over_hole_mass": "1/4",
+          "second_variation_over_pi": "0"
+        },
+        {
+          "entropy_is_stationary_at_equal_temperatures": true,
+          "radiation_energy_over_hole_mass": "1/3",
+          "second_variation_over_pi": "32/9"
+        }
+      ],
+      "hole_share_of_the_energy_at_the_margin": "4/5",
+      "radiation_entropy_factor": "4/3",
+      "temperature_times_mass_times_8_pi": [
+        "1",
+        "1",
+        "1"
+      ],
+      "weight_able_to_emit_over_weight_able_to_absorb": "1/4"
     },
     "mirror_first_law": {
       "T_dS_over_dM": [
@@ -234,6 +316,7 @@
     "a0_wave10_m_s2": 1.2e-10,
     "au_m": 149597870700.0,
     "c_m_per_s": 299792458.0,
+    "electron_mass_kg": 9.1093837015e-31,
     "galaxy_baryonic_mass_msun": 60000000000.0,
     "gauss_legendre_nodes": 160,
     "hbar_J_s": 1.0545718176461565e-34,
@@ -366,6 +449,26 @@
           "step": 0.0001
         }
       ]
+    },
+    "equilibrium_in_a_body": {
+      "centre_chemical_potential_over_surface_value": 1.2100000000000002,
+      "centre_clock_rate": 0.7063359829217525,
+      "earth_surface_temperature_gradient_per_metre": 1.0902188232663002e-16,
+      "samples": 5185,
+      "uniform_to_1e-9": true
+    },
+    "equilibrium_numbers": {
+      "balance_point_e_folding_time_Gyr": 10.127365467676222,
+      "earth_uniform_ball_area_lost_m2": 142186.218387638,
+      "electron_clock_period_over_2_pi_s": 1.2880886681975522e-21,
+      "electron_gravitational_time_over_clock_period": 1.751809394021527e-45,
+      "electron_gravitational_time_s": 2.2564858292811495e-66,
+      "mass_whose_thermal_quantum_is_its_whole_energy_kg": 4.341358399139359e-09,
+      "planck_mass_kg": 2.1764343427178984e-08,
+      "planck_time_s": 5.391246448313605e-44,
+      "product_of_the_two_times_is_planck_time_squared_to_1e-12": true,
+      "thermal_quanta_in_a_solar_mass_hole": 2.097782895693115e+77,
+      "vacuum_horizon_temperature_K": 2.196099094549421e-30
     },
     "force_free_numbers": {
       "a0_as_clock_rate_slope_per_metre": 1.3351800672643421e-27,
@@ -808,6 +911,8 @@
     }
   },
   "status": {
+    "E10_balance_at_the_mirror_is_detailed_and_stable_only_while_the_hole_holds_four_fifths": "PASS",
+    "E11_matter_in_a_ball_adds_the_record_its_boundary_loses": "PASS",
     "E1_index_factorises_into_equal_first_order_halves": "PASS",
     "E2_eliminating_the_potential_gives_negative_mass_mass_form": "PASS",
     "E3_free_fall_is_the_path_of_greatest_proper_time": "PASS",
@@ -816,6 +921,7 @@
     "E6_the_pair_across_the_mirror_is_stationary_only_with_the_far_clock_reversed": "PASS",
     "E7_a_mode_pair_across_the_mirror_is_a_double_slit_with_a_perfect_record": "PASS",
     "E8_mass_is_the_clock_rate_slope_times_the_area_of_the_mirror": "PASS",
+    "E9_every_balance_point_of_matter_against_vacuum_is_unstable_at_one_rate": "PASS",
     "F1_wave3_lensing_bins_sit_on_kinematic_relation_not_0.60_dex_off": "PASS",
     "F2_hubble_tied_scale_with_nothing_fitted_stays_within_the_published_systematic": "PASS",
     "F3_measured_gravitational_susceptibility_is_negative_and_bounded": "PASS",
@@ -823,6 +929,7 @@
     "N11_expansion_changes_pace_where_the_matter_time_imprint_changes_sign": "PASS",
     "N12_gravitational_energy_is_negative_and_newtonian_in_the_weak_field": "PASS",
     "N13_energy_added_on_one_side_is_entanglement_added_between_the_sides": "PASS",
+    "N14_inside_a_body_at_rest_chemical_potential_times_clock_rate_is_uniform": "PASS",
     "N1_medium_and_geodesic_bending_agree": "PASS",
     "N2_weak_field_series_matches_through_fourth_order": "PASS",
     "N3_each_half_gives_half_the_solar_bending": "PASS",

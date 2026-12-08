@@ -68,6 +68,8 @@ For the universe as a whole the same neutrality is an epoch, not a radius: the s
 
 So P7 has an exact form on this link: **matter and the vacuum of space-time are opposite charges of the clock-rate field.** They are like charges of space.
 
+The neutrality is a balance that does not hold: a body at the neutral radius, nudged either way, leaves it ([equilibrium note](EQUILIBRIUM.md), check `E9`).
+
 ### The medium
 
 In a dielectric the field is weakened because the medium's charges polarise against it. Blanchet (2007) read the galaxy relation the same way: `g_bar = (1 + χ) g_obs`, with `χ` a gravitational susceptibility. In his notation `1 + χ` is the interpolating function of modified dynamics. Check `F3` reads `χ` off the 14 bins:

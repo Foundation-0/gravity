@@ -30,6 +30,7 @@ WAVE11_OMEGA_M = (0.02237 + 0.1200 + 0.00064) / 0.6736 ** 2      # as in wave11_
 WAVE11_W0, WAVE11_WA = -0.75, -0.85                              # the inputs of C-29, not a fit
 HBAR = 6.62607015e-34 / (2 * math.pi)                            # exact in the SI since 2019
 K_B = 1.380649e-23                                               # exact in the SI since 2019
+M_ELECTRON = 9.1093837015e-31                                    # kg, CODATA 2018, as G_WAVE10 is
 # DESI DR2 (arXiv:2503.14738, Table V): posterior means and 68% errors of w0 for four data combinations
 DESI_DR2_W0 = (('DESI+CMB', -0.42, 0.21), ('DESI+CMB+Pantheon+', -0.838, 0.055),
                ('DESI+CMB+Union3', -0.667, 0.088), ('DESI+CMB+DESY5', -0.752, 0.057))
@@ -482,6 +483,165 @@ def exact_mirror_first_law(entropy_per_area=Fraction(1, 4)):
                             for m in masses]),
         'thermal_period_over_pi_m': str(2 / (kappa(masses[1]) * masses[1])),
         'entropy_per_area': str(entropy_per_area),
+    }
+
+
+# ------------------------------------------------------------------- equilibrium
+
+def pderiv(poly):
+    """Derivative of a polynomial given as a list of coefficients, lowest power first."""
+    return [k * c for k, c in enumerate(poly)][1:] or [Fraction(0)]
+
+
+def peval(poly, x):
+    return sum((c * x ** k for k, c in enumerate(poly)), Fraction(0))
+
+
+def pint(poly, upper):
+    """Integral of a polynomial from 0 to upper."""
+    return sum((c * upper ** (k + 1) / (k + 1) for k, c in enumerate(poly)), Fraction(0))
+
+
+def exact_balance_points(pressure_weight=3):
+    """Where matter's pull and the vacuum's push cancel, and what happens beside those places.
+
+    (a) A mass M in vacuum energy (E5), G = c = 1, N^2 = 1 - 2M/r - r^2/R^2 with R^2 = 3/Lambda. A body held at
+    r is pushed outward by -m_time(r)/r^2, where m_time = M + (1 - w) r^3/(2 R^2) and w = 3 counts the vacuum's
+    pressure. (b) A closed universe of dust and vacuum energy in units 8 pi G / 3 = 1, where Lambda = 3 rho_v:
+    the scale factor obeys (a''/a) = -(rho_m + (1 - w) rho_v)/2 and dust thins as the cube of the scale.
+    """
+    w = pressure_weight
+    mass, big = Fraction(1, 2), Fraction(4)
+    lam = 3 / big ** 2
+
+    def push(r):
+        return -(mass + (1 - w) * r ** 3 / (2 * big ** 2)) / r ** 2
+
+    def push_slope(r):                                       # hand-derived; bracketed below by exact secants
+        return 2 * mass / r ** 3 - (1 - w) / (2 * big ** 2)
+
+    neutral, h, tiny = Fraction(2), Fraction(1, 10), Fraction(1, 10 ** 6)
+    bracketed = ((push(neutral + tiny) - push(neutral)) / tiny < push_slope(neutral)
+                 < (push(neutral) - push(neutral - tiny)) / tiny)
+
+    rho_v = Fraction(1)
+    rho_m = (w - 1) * rho_v                                  # the density of dust that balances this vacuum
+
+    def pace(scale):                                         # (a''/a) when the balanced universe is rescaled
+        return -(rho_m / scale ** 3 + (1 - w) * rho_v) / 2
+
+    def pace_slope(scale):                                   # hand-derived; bracketed below by exact secants
+        return 3 * rho_m / (2 * scale ** 4)
+
+    curvature = rho_m + rho_v                                # k/a^2 that makes the expansion rate zero
+    one = Fraction(1)
+    pace_bracketed = ((pace(one + tiny) - pace(one)) / tiny < pace_slope(one)
+                      < (pace(one) - pace(one - tiny)) / tiny)
+    return {
+        'pressure_weight': w,
+        'neutral_radius': str(neutral),
+        'push_at_the_neutral_radius': str(push(neutral)),
+        'a_body_just_inside_falls_in': push(neutral - h) < 0,
+        'a_body_just_outside_recedes': push(neutral + h) > 0,
+        'slope_formulas_lie_between_exact_secants': bracketed and pace_bracketed,
+        'neutral_radius_growth_rate_squared_over_lambda': str(push_slope(neutral) / lam),
+        'balanced_dust_density_over_vacuum_density': str(rho_m / rho_v),
+        'balanced_universe_stands_still': pace(Fraction(1)) == 0,
+        'a_slightly_larger_universe_speeds_up': pace(1 + h) > 0,
+        'a_slightly_smaller_universe_falls_in': pace(1 - h) < 0,
+        'balanced_universe_curvature_over_lambda': str(curvature / (3 * rho_v)),
+        'balanced_universe_growth_rate_squared_over_lambda': str(pace_slope(one) / (3 * rho_v)),
+    }
+
+
+def exact_mirror_balance(radiation_entropy_factor=Fraction(4, 3)):
+    """Thermal balance at the mirror. Units G = c = hbar = k = 1.
+
+    (a) On the ladder of E6 one side gives up a quantum t^2 times as readily as it takes one: detailed balance
+    at the Boltzmann factor. (b) Temperature times mass is the same for every mass (E8), so a hole that gains
+    energy cools. (c) A hole of mass M beside radiation of energy E in a closed box. With the radiation at u
+    times the balance temperature its energy is E u^4, the hole has M + E (1 - u^4), and the total entropy over
+    pi is 4 M(u)^2 + f 8 M E u^3, where f = 4/3 is the entropy of radiation per unit of energy over temperature.
+    """
+    d, t = 3, Fraction(1, 2)
+    weights = [t ** (2 * n) for n in range(d)]
+    able_to_emit = sum(weights[1:])
+    able_to_absorb = sum(weights[:-1])
+
+    def kappa(m):
+        return -isotropic_clock_rate_slope(Fraction(1)) / (m * 2)       # slope over proper length at x = 1
+
+    def entropy_over_pi(hole, radiation):                   # a polynomial in u, lowest power first
+        m_of_u = [hole + radiation, Fraction(0), Fraction(0), Fraction(0), -radiation]
+        total = [4 * c for c in pmul(m_of_u, m_of_u)]
+        total[3] += radiation_entropy_factor * 8 * hole * radiation
+        return total
+
+    hole = Fraction(1)
+    rows = []
+    for share in (Fraction(1, 5), Fraction(1, 4), Fraction(1, 3)):
+        total = entropy_over_pi(hole, share * hole)
+        first = peval(pderiv(total), Fraction(1))
+        second = peval(pderiv(pderiv(total)), Fraction(1))
+        rows.append({'radiation_energy_over_hole_mass': str(share),
+                     'entropy_is_stationary_at_equal_temperatures': first == 0,
+                     'second_variation_over_pi': str(second)})
+    return {
+        'boltzmann_factor': str(t * t),
+        'weight_able_to_emit_over_weight_able_to_absorb': str(able_to_emit / able_to_absorb),
+        'temperature_times_mass_times_8_pi': fr(
+            [4 * kappa(m) * m for m in (Fraction(1), Fraction(5, 2), Fraction(7))]),
+        'a_heavier_hole_is_colder': kappa(Fraction(5, 2)) < kappa(Fraction(1)),
+        'box': rows,
+        'hole_share_of_the_energy_at_the_margin': str(1 / (1 + Fraction(1, 4))),
+        'radiation_entropy_factor': str(radiation_entropy_factor),
+    }
+
+
+SMALL_BALL_AREA_COEFFICIENT = Fraction(1, 15)    # area lost at fixed volume: (4 pi / 15) l^4 G_00 for a small ball
+BALL_PROFILES = (('uniform', [Fraction(1)]),
+                 ('thinning outward', [Fraction(1), Fraction(0), Fraction(-1)]),
+                 ('thinning linearly', [Fraction(1), Fraction(-1)]),
+                 ('hollow', [Fraction(0), Fraction(0), Fraction(1)]))
+
+
+def exact_ball_balance(entropy_per_area=Fraction(1, 4), ruler_share=Fraction(1)):
+    """Matter in a ball: the record it adds against the record its boundary loses. Weak field, first order.
+
+    Units G = c = hbar = k = 1, ball of areal radius 1, density rho(r) a polynomial. The radial ruler is
+    stretched by 1 + ruler_share m(r)/r, where ruler_share = 1 is the ruler half of the index (map, E1). The
+    ball then holds more volume than a flat ball of the same surface; put the other way, at equal volume it
+    has less surface. The boundary's record changes by entropy_per_area times that loss of area. The matter's
+    record changes by 2 pi times its energy weighted by (1 - r^2)/2, the first law of entanglement for a ball.
+    Factors of pi are divided out: both records are given over 8 pi^2.
+    """
+    r_squared = [Fraction(0), Fraction(0), Fraction(1)]
+    weight = [Fraction(1, 2), Fraction(0), Fraction(-1, 2)]
+    rows = []
+    for name, rho in BALL_PROFILES:
+        shell = pmul(rho, r_squared)                                    # rho r^2
+        mass = [Fraction(0)] + [c / (k + 1) for k, c in enumerate(shell)]          # m(r) / (4 pi)
+        total = peval(mass, Fraction(1))
+        volume_excess = ruler_share * pint(pmul([Fraction(0), Fraction(1)], mass), Fraction(1))   # over 16 pi^2
+        area_record = -4 * entropy_per_area * volume_excess             # over 8 pi^2
+        matter_record = pint(pmul(weight, shell), Fraction(1))          # over 8 pi^2
+        rows.append({
+            'profile': name,
+            'matter_record_over_8_pi_squared': str(matter_record),
+            'boundary_record_over_8_pi_squared': str(area_record),
+            'sum': str(matter_record + area_record),
+            'area_lost_over_pi_M': str(8 * volume_excess / total),
+        })
+    uniform_mass = [Fraction(0), Fraction(0), Fraction(0), Fraction(1, 3)]
+    return {
+        'rows': rows,
+        'records_cancel_for_every_profile': all(r['sum'] == '0' for r in rows),
+        'uniform_ball_radius_excess_over_M': str(ruler_share * pint(uniform_mass[1:], Fraction(1)) * 3),
+        'uniform_ball_equal_volume_flat_radius_excess_over_M': str(
+            ruler_share * pint(pmul([Fraction(0), Fraction(1)], uniform_mass), Fraction(1)) * 3),
+        'uniform_ball_area_lost_from_einstein_tensor_over_pi_M': str(4 * SMALL_BALL_AREA_COEFFICIENT * 8 * 3 / 4),
+        'entropy_per_area': str(entropy_per_area),
+        'ruler_share': str(ruler_share),
     }
 
 
@@ -1237,6 +1397,52 @@ def numerical_mirror_numbers():
     }
 
 
+def numerical_equilibrium_in_a_body(enthalpy_power=2.0):
+    """Inside a star at rest, chemical potential times clock rate is the same everywhere.
+
+    For p = k rho^2 the chemical potential is proportional to (1 + k rho)^2. The product with the clock rate
+    should equal its value at the surface, where the density is zero and the clock rate matches the exterior.
+    """
+    radius, (mass, _, nu_surface, _, _), track = integrate_polytrope()
+    surface_clock = math.sqrt(1 - 2 * mass / radius)
+    norm = surface_clock / math.exp(nu_surface)
+    products = [(1.0 + row[2]) ** enthalpy_power * norm * math.exp(row[3]) / surface_clock for row in track]
+    centre = track[0]
+    g_earth = GM_EARTH / R_EARTH ** 2
+    return {
+        'uniform_to_1e-9': all(abs(v - 1.0) < 1e-9 for v in products),
+        'samples': len(products),
+        'centre_clock_rate': norm * math.exp(centre[3]),
+        'centre_chemical_potential_over_surface_value': (1.0 + centre[2]) ** enthalpy_power,
+        'earth_surface_temperature_gradient_per_metre': g_earth / C ** 2,
+    }
+
+
+def numerical_equilibrium_numbers():
+    """Sizes: the pace at which balance points fall away, the Earth's lost surface, and the particle scale."""
+    h0 = 67.36 * 1000.0 / MPC
+    omega_v = 1.0 - WAVE11_OMEGA_M
+    year = 365.25 * 86400.0
+    planck_mass = math.sqrt(HBAR * C / G_WAVE10)
+    planck_time = math.sqrt(HBAR * G_WAVE10 / C ** 5)
+    compton_time = HBAR / (M_ELECTRON * C ** 2)
+    gravitational_time = G_WAVE10 * M_ELECTRON / C ** 3
+    return {
+        'balance_point_e_folding_time_Gyr': 1.0 / (h0 * math.sqrt(3.0 * omega_v)) / year / 1e9,
+        'vacuum_horizon_temperature_K': HBAR * h0 * math.sqrt(omega_v) / (2.0 * math.pi * K_B),
+        'earth_uniform_ball_area_lost_m2': 8.0 * math.pi / 5.0 * GM_EARTH / C ** 2 * R_EARTH,
+        'planck_mass_kg': planck_mass,
+        'planck_time_s': planck_time,
+        'electron_clock_period_over_2_pi_s': compton_time,
+        'electron_gravitational_time_s': gravitational_time,
+        'electron_gravitational_time_over_clock_period': gravitational_time / compton_time,
+        'product_of_the_two_times_is_planck_time_squared_to_1e-12': abs(
+            compton_time * gravitational_time / planck_time ** 2 - 1.0) < 1e-12,
+        'mass_whose_thermal_quantum_is_its_whole_energy_kg': planck_mass / math.sqrt(8.0 * math.pi),
+        'thermal_quanta_in_a_solar_mass_hole': 8.0 * math.pi * (GM_SUN / G_WAVE10 / planck_mass) ** 2,
+    }
+
+
 def speed_addition_trial(gm, h0, radius_kpc=10.0):
     """A trial that fails: add the fall speed toward a mass and the Hubble flow as speeds.
 
@@ -1398,7 +1604,8 @@ def build():
              'proper_time_principle': exact_proper_time_principle(),
              'horizon_mirror': exact_horizon_mirror(), 'vacuum_atom': exact_vacuum_atom(),
              'mirror_pair': exact_mirror_pair(), 'mirror_ledger': exact_mirror_ledger(),
-             'mirror_first_law': exact_mirror_first_law()}
+             'mirror_first_law': exact_mirror_first_law(), 'balance_points': exact_balance_points(),
+             'mirror_balance': exact_mirror_balance(), 'ball_balance': exact_ball_balance()}
     numerical = {
         'two_charts_one_bending_angle': numerical_two_charts(),
         'sun_limb': numerical_sun(),
@@ -1420,6 +1627,8 @@ def build():
         'vacuum_atom_numbers': numerical_vacuum_atom_numbers(),
         'entanglement_first_law': numerical_entanglement_first_law(),
         'mirror_numbers': numerical_mirror_numbers(),
+        'equilibrium_in_a_body': numerical_equilibrium_in_a_body(),
+        'equilibrium_numbers': numerical_equilibrium_numbers(),
     }
     status = verdicts(exact, numerical)
     return {
@@ -1434,6 +1643,7 @@ def build():
             'wave3_source_sha256': WAVE3_SHA256, 'lensing_mass_systematic_dex': WL_SYSTEMATIC_DEX,
             'wave3_certificate_sha256': WAVE3_CERT_SHA256, 'hubble_rates_km_s_Mpc': list(HUBBLE_RATES_KMS_MPC),
             'wave11_certificate_sha256': WAVE11_CERT_SHA256, 'hbar_J_s': HBAR, 'k_B_J_per_K': K_B,
+            'electron_mass_kg': M_ELECTRON,
         },
         'exact': exact,
         'numerical': numerical,
@@ -1466,6 +1676,10 @@ def verdicts(exact, numerical):
     books = exact['mirror_ledger']
     law = exact['mirror_first_law']
     first = numerical['entanglement_first_law']
+    points = exact['balance_points']
+    thermal = exact['mirror_balance']
+    ball = exact['ball_balance']
+    body = numerical['equilibrium_in_a_body']
     return {
         'E1_index_factorises_into_equal_first_order_halves': ok(all(alg.values())),
         'E2_eliminating_the_potential_gives_negative_mass_mass_form': ok(
@@ -1529,6 +1743,33 @@ def verdicts(exact, numerical):
                 and r['shortfall_is_positive'] and abs(r['shortfall_over_second_order_term'] - 1.0) < 100.0 * r['step']
                 for r in first['rows'])
             and len(first['rows']) == 2),
+        'E9_every_balance_point_of_matter_against_vacuum_is_unstable_at_one_rate': ok(
+            points['push_at_the_neutral_radius'] == '0' and points['a_body_just_inside_falls_in']
+            and points['a_body_just_outside_recedes'] and points['slope_formulas_lie_between_exact_secants']
+            and points['neutral_radius_growth_rate_squared_over_lambda'] == '1'
+            and points['balanced_dust_density_over_vacuum_density'] == '2'
+            and points['balanced_universe_stands_still'] and points['a_slightly_larger_universe_speeds_up']
+            and points['a_slightly_smaller_universe_falls_in']
+            and points['balanced_universe_curvature_over_lambda'] == '1'
+            and points['balanced_universe_growth_rate_squared_over_lambda'] == '1'),
+        'E10_balance_at_the_mirror_is_detailed_and_stable_only_while_the_hole_holds_four_fifths': ok(
+            thermal['weight_able_to_emit_over_weight_able_to_absorb'] == thermal['boltzmann_factor']
+            and thermal['temperature_times_mass_times_8_pi'] == ['1', '1', '1']
+            and thermal['a_heavier_hole_is_colder']
+            and all(r['entropy_is_stationary_at_equal_temperatures'] for r in thermal['box'])
+            and Fraction(thermal['box'][0]['second_variation_over_pi']) < 0
+            and Fraction(thermal['box'][1]['second_variation_over_pi']) == 0
+            and Fraction(thermal['box'][2]['second_variation_over_pi']) > 0
+            and thermal['hole_share_of_the_energy_at_the_margin'] == '4/5'),
+        'E11_matter_in_a_ball_adds_the_record_its_boundary_loses': ok(
+            ball['records_cancel_for_every_profile'] and len(ball['rows']) == 4
+            and ball['uniform_ball_radius_excess_over_M'] == '1/3'
+            and ball['uniform_ball_equal_volume_flat_radius_excess_over_M'] == '1/5'
+            and ball['rows'][0]['area_lost_over_pi_M'] == '8/5'
+            and ball['uniform_ball_area_lost_from_einstein_tensor_over_pi_M'] == '8/5'),
+        'N14_inside_a_body_at_rest_chemical_potential_times_clock_rate_is_uniform': ok(
+            body['uniform_to_1e-9'] and body['samples'] > 1000
+            and body['centre_chemical_potential_over_surface_value'] > 1.2),
         'N12_gravitational_energy_is_negative_and_newtonian_in_the_weak_field': ok(
             energy['uniform_star_deficit_fraction'] > 0 and energy['polytrope_deficit_fraction'] > 0
             and abs(energy['weak_field_deficit_over_newtonian'] - 1) < 1e-3),

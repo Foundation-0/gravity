@@ -16,9 +16,9 @@ import probe  # noqa: E402
 
 
 class Baseline(unittest.TestCase):
-    def test_twenty_four_checks_pass(self):
+    def test_twenty_eight_checks_pass(self):
         status = probe.build()['status']
-        self.assertEqual(len(status), 24)
+        self.assertEqual(len(status), 28)
         self.assertEqual(set(status.values()), {'PASS'})
 
     def test_saved_results_match(self):
@@ -31,7 +31,7 @@ class Baseline(unittest.TestCase):
         out = io.StringIO()
         with contextlib.redirect_stdout(out):
             self.assertEqual(probe.main(['--check']), 0)
-        self.assertEqual(out.getvalue(), 'PASS 24 checks; results.json matches\n')
+        self.assertEqual(out.getvalue(), 'PASS 28 checks; results.json matches\n')
 
 
 class Tampering(unittest.TestCase):
@@ -330,6 +330,49 @@ class BrokenPremises(unittest.TestCase):
         for factor in (0.5, 2.0):
             self.swap('numerical_entanglement_first_law', lambda f=factor: original(temperature_factor=f))
             self.assertEqual(probe.build()['status'][self.N13], 'FAIL')
+
+    E9 = 'E9_every_balance_point_of_matter_against_vacuum_is_unstable_at_one_rate'
+
+    def test_no_balance_point_unless_vacuum_pressure_counts_three_times(self):
+        original = probe.exact_balance_points
+        for weight in (0, 1, 2, 4):
+            self.swap('exact_balance_points', lambda weight=weight: original(pressure_weight=weight))
+            self.assertEqual(probe.build()['status'][self.E9], 'FAIL')
+
+    E10 = 'E10_balance_at_the_mirror_is_detailed_and_stable_only_while_the_hole_holds_four_fifths'
+
+    def test_box_balance_needs_the_radiation_entropy_of_four_thirds(self):
+        original = probe.exact_mirror_balance
+        for factor in (Fraction(1), Fraction(2)):
+            self.swap('exact_mirror_balance', lambda f=factor: original(radiation_entropy_factor=f))
+            self.assertEqual(probe.build()['status'][self.E10], 'FAIL')
+
+    def test_box_margin_is_a_quarter(self):
+        box = probe.exact_mirror_balance()['box']
+        self.assertEqual([row['second_variation_over_pi'] for row in box], ['-32/25', '0', '32/9'])
+
+    E11 = 'E11_matter_in_a_ball_adds_the_record_its_boundary_loses'
+
+    def test_ball_balance_needs_a_quarter_of_the_area_and_the_full_ruler_half(self):
+        original = probe.exact_ball_balance
+        for kwargs in ({'entropy_per_area': Fraction(1, 8)}, {'entropy_per_area': Fraction(1, 2)},
+                       {'ruler_share': Fraction(0)}, {'ruler_share': Fraction(1, 2)}, {'ruler_share': Fraction(2)},
+                       {'entropy_per_area': Fraction(1, 2), 'ruler_share': Fraction(1, 2)}):
+            self.swap('exact_ball_balance', lambda kwargs=kwargs: original(**kwargs))
+            self.assertEqual(probe.build()['status'][self.E11], 'FAIL')
+
+    def test_ball_records_fix_only_the_product_of_quarter_and_ruler_share(self):
+        swapped = probe.exact_ball_balance(entropy_per_area=Fraction(1, 2), ruler_share=Fraction(1, 2))
+        self.assertTrue(swapped['records_cancel_for_every_profile'])
+        self.assertEqual(swapped['uniform_ball_radius_excess_over_M'], '1/6')        # N5 measures 1/3
+
+    N14 = 'N14_inside_a_body_at_rest_chemical_potential_times_clock_rate_is_uniform'
+
+    def test_body_equilibrium_needs_the_right_chemical_potential(self):
+        original = probe.numerical_equilibrium_in_a_body
+        for power in (1.0, 3.0):
+            self.swap('numerical_equilibrium_in_a_body', lambda power=power: original(enthalpy_power=power))
+            self.assertEqual(probe.build()['status'][self.N14], 'FAIL')
 
     N12 = 'N12_gravitational_energy_is_negative_and_newtonian_in_the_weak_field'
 

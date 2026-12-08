@@ -27,6 +27,7 @@ Recorded first, before any literature matching (aletheia's Own-Terms-First rule)
 | Unexplained data | As formalised the propositions are general relativity, so no anomaly responds. Three added departures are scored against the data in [`ANOMALIES.md`](ANOMALIES.md): good on single galaxies, bad on clusters, silent on the cosmological tensions. | `EMPIRICAL-FIT`, check `F2` |
 | Matter and time | The fourth link. Matter enters time with its pressure and space without it; a body has two masses, read from space and from time; free fall is the path of greatest proper time; cosmic acceleration is a statement about this link ([`MATTER_TIME.md`](MATTER_TIME.md)). | `COMPUTED`, checks `E3`, `N9`, `N10`, `N11` |
 | P7 | Two analogies, scored. Opposite charges: holds for energy bookkeeping and, on the time link, for matter against vacuum energy, where a mass has an exact neutral radius. Mirror partners: holds as a reflection through the horizon that keeps space and reverses time. Neither holds as two kinds of stuff ([`COUNTERPARTS.md`](COUNTERPARTS.md)). | `COMPUTED`, checks `E4`, `E5`, `N12`, `F3` |
+| The mirror and entanglement | A mode on each side of the horizon mirror is in the same state as a double slit whose observer holds a perfect record: one side's heat is the other's record. The pair is stationary only with the far clock reversed, and on one clock the far side's mass counts as `−m`, so P7's two analogies are two properties of one state. On the mirror, mass is clock-rate slope times area over `4π` ([`MIRROR_ENTANGLEMENT.md`](MIRROR_ENTANGLEMENT.md)). | `COMPUTED`, checks `E6`, `E7`, `E8`, `N13`; bridge-as-entanglement `CONJECTURE` |
 | Galaxy scale | The lensing bins already in this repository sit on its kinematic relation (offset `−0.004 ± 0.107 dex`); a medium reaching light through only one half would put them `+0.60 dex` off. | `EMPIRICAL-FIT`, `k = 1`, check `F1` |
 
 ## 3. The map
@@ -297,9 +298,9 @@ python3 -I -O -B research/matter-gravity-spacetime-20261208/probe.py --check
 python3 -I -B -W error research/matter-gravity-spacetime-20261208/probe.py --check
 ```
 
-Each prints `PASS 20 checks; results.json matches`. Without `--check` the probe rewrites `results.json`. The `exact` block (checks `E1`, `E2`) uses only `int` and `Fraction` and is compared exactly; the `numerical` block is deterministic `float64` quadrature compared at relative tolerance `1e-9`. The probe reads the Wave 3 bin tables through Python's syntax tree after checking the file's SHA-256, and never runs that script.
+Each prints `PASS 24 checks; results.json matches`. Without `--check` the probe rewrites `results.json`. The `exact` block (checks `E1`, `E2`) uses only `int` and `Fraction` and is compared exactly; the `numerical` block is deterministic `float64` quadrature compared at relative tolerance `1e-9`. The probe reads the Wave 3 bin tables through Python's syntax tree after checking the file's SHA-256, and never runs that script.
 
-`test_probe.py` holds 52 tests, most of them negative controls. Each of the twenty checks is shown to fail when its premise is broken: a one-half medium against the geodesic, lensing speeds divided by `√2`, a flipped field sign (which gives repulsion), the reciprocity formula without its pressure term, a geodesic without its ruler term, a clock-rate source with the wrong pressure weight.
+`test_probe.py` holds 62 tests, most of them negative controls. Each of the twenty-four checks is shown to fail when its premise is broken: a one-half medium against the geodesic, lensing speeds divided by `√2`, a flipped field sign (which gives repulsion), the reciprocity formula without its pressure term, a geodesic without its ruler term, a clock-rate source with the wrong pressure weight.
 
 ```sh
 python3 -I -B research/matter-gravity-spacetime-20261208/test_probe.py
@@ -311,7 +312,13 @@ Optional replay against aletheia's operator calculus, given a checkout of `Found
 python3 -I -B research/matter-gravity-spacetime-20261208/probe.py --check --aletheia-root ../aletheia
 ```
 
-On 8 December 2026, against aletheia at `5fd1a24`, that replay passed, `aletheia audit-check` on this directory passed, and `aletheia mutate` on `probe.py` with `--guards require` killed 34 of 34 refusal-site mutants. Those three runs are not wired into CI.
+Optional replay of check `E7` against the double-slit study's ledger, given a checkout of `Foundation-0/continuum`:
+
+```sh
+python3 -I -B research/matter-gravity-spacetime-20261208/probe.py --check --continuum-root ../continuum
+```
+
+On 8 December 2026, against aletheia at `5fd1a24`, that replay passed, `aletheia audit-check` on this directory passed, and `aletheia mutate` on `probe.py` with `--guards require` killed 40 of 40 refusal-site mutants. Those three runs are not wired into CI.
 
 ## What this note does not claim
 

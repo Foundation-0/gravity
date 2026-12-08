@@ -78,6 +78,93 @@
         "0"
       ]
     },
+    "mirror_first_law": {
+      "T_dS_over_dM": [
+        "1",
+        "1"
+      ],
+      "entropy_per_area": "1/4",
+      "fixed_surface_area_over_4_pi_m_squared": "4",
+      "mass_is_surface_gravity_times_area_over_4_pi": true,
+      "mass_over_two_T_S": [
+        "1",
+        "1"
+      ],
+      "slope_formula_lies_between_exact_secants": true,
+      "surface_gravity_times_m": "1/4",
+      "thermal_period_over_pi_m": "8",
+      "time_mass_is_m_through_every_sphere": true,
+      "time_mass_on_the_far_side_counted_on_this_clock_is_minus_m": true
+    },
+    "mirror_ledger": {
+      "cases": 5,
+      "no_far_side_operation_shows_on_the_near_side": true,
+      "nothing_interferes_on_one_side_alone": true,
+      "rows": [
+        {
+          "amplitude_ratio": "0",
+          "amplitude_share": "1",
+          "boltzmann_factor": "0",
+          "record_share": "0",
+          "wave_share": "0"
+        },
+        {
+          "amplitude_ratio": "1/4",
+          "amplitude_share": "225/289",
+          "boltzmann_factor": "1/16",
+          "record_share": "64/289",
+          "wave_share": "0"
+        },
+        {
+          "amplitude_ratio": "1/2",
+          "amplitude_share": "9/25",
+          "boltzmann_factor": "1/4",
+          "record_share": "16/25",
+          "wave_share": "0"
+        },
+        {
+          "amplitude_ratio": "3/4",
+          "amplitude_share": "49/625",
+          "boltzmann_factor": "9/16",
+          "record_share": "576/625",
+          "wave_share": "0"
+        },
+        {
+          "amplitude_ratio": "1",
+          "amplitude_share": "0",
+          "boltzmann_factor": "1",
+          "record_share": "1",
+          "wave_share": "0"
+        }
+      ],
+      "shares_always_sum_to_one": true,
+      "sorted_piles_cancel_when_added": true,
+      "sorting_on_the_far_reading_returns_the_record_share": true,
+      "sorting_on_the_levels_returns_nothing": true
+    },
+    "mirror_pair": {
+      "a_while_with_the_far_clock_as_given_changes_nothing": true,
+      "a_while_with_the_far_clock_flipped_changes_the_pair": true,
+      "amplitude_ratio": "1/2",
+      "and_then_changes_neither_side_alone": true,
+      "and_then_the_reflection_no_longer_fixes_the_pair": true,
+      "boltzmann_factor": "1/4",
+      "far_clock_sign": -1,
+      "levels": 3,
+      "moved_operators_commute_with_near_operators": true,
+      "one_side_is_thermal_on_the_ladder": true,
+      "one_side_weights": [
+        "1",
+        "1/4",
+        "1/16"
+      ],
+      "reflection_and_modular_root_give_the_adjoint": true,
+      "reflection_fixes_the_pair": true,
+      "reflection_moves_near_operators_to_the_far_side": true,
+      "reflection_twice_is_the_identity": true,
+      "stationary_with_the_far_clock_as_given": true,
+      "stationary_with_the_far_clock_flipped": false
+    },
     "proper_time_principle": {
       "change_for_perturbations_of_size_1_over_7": {
         "t^1 (1 - t)": "-1/294",
@@ -154,6 +241,7 @@
       67.4,
       73.0
     ],
+    "k_B_J_per_K": 1.380649e-23,
     "lensing_mass_systematic_dex": 0.1,
     "mars_orbit_au": 1.523679,
     "wave11_certificate_sha256": "fed7d58b8959cc68073bbf2020c7dca895fb4bac0b07adb9d95c3bee56d1c94b",
@@ -259,6 +347,25 @@
       "full_index_critical_b_over_m": 5.196152422706632,
       "full_index_photon_sphere_found_within_1e-6": true,
       "full_index_photon_sphere_rho_over_m_closed_form": 1.8660254037844386
+    },
+    "entanglement_first_law": {
+      "boltzmann_factor": 0.25,
+      "inverse_temperature_in_level_spacings": 1.3862943611198906,
+      "levels": 4,
+      "rows": [
+        {
+          "entropy_change_over_energy_change_over_T": 1.0660200650176035,
+          "shortfall_is_positive": true,
+          "shortfall_over_second_order_term": 0.998719,
+          "step": 0.001
+        },
+        {
+          "entropy_change_over_energy_change_over_T": 1.0066095302074234,
+          "shortfall_is_positive": true,
+          "shortfall_over_second_order_term": 0.999857,
+          "step": 0.0001
+        }
+      ]
     },
     "force_free_numbers": {
       "a0_as_clock_rate_slope_per_metre": 1.3351800672643421e-27,
@@ -425,6 +532,15 @@
       "earth_radius_light_time_seconds": 0.021275051555833337,
       "planck_time_seconds": 5.391246448313605e-44,
       "thrown_clock_gain_seconds_for_one_second_flight": 4.4509992013265983e-17
+    },
+    "mirror_numbers": {
+      "earth_surface_acceleration_temperature_K": 3.973263695761625e-20,
+      "energy_over_kT_where_the_record_share_is_one_half": 1.762747174039086,
+      "record_share_at_energy_kT": 0.7864477329659275,
+      "solar_mass_energy_equals_two_T_S_to_1e-12": true,
+      "solar_mass_entropy_over_k": 1.0488914478465572e+77,
+      "solar_mass_temperature_K": 6.170260410964976e-08,
+      "solar_mass_thermal_period_s": 0.00012379108941146266
     },
     "radius_excess": {
       "earth": {
@@ -697,12 +813,16 @@
     "E3_free_fall_is_the_path_of_greatest_proper_time": "PASS",
     "E4_the_horizon_is_a_mirror_with_the_same_space_and_reversed_time": "PASS",
     "E5_matter_and_vacuum_are_opposite_charges_for_time_and_like_charges_for_space": "PASS",
+    "E6_the_pair_across_the_mirror_is_stationary_only_with_the_far_clock_reversed": "PASS",
+    "E7_a_mode_pair_across_the_mirror_is_a_double_slit_with_a_perfect_record": "PASS",
+    "E8_mass_is_the_clock_rate_slope_times_the_area_of_the_mirror": "PASS",
     "F1_wave3_lensing_bins_sit_on_kinematic_relation_not_0.60_dex_off": "PASS",
     "F2_hubble_tied_scale_with_nothing_fitted_stays_within_the_published_systematic": "PASS",
     "F3_measured_gravitational_susceptibility_is_negative_and_bounded": "PASS",
     "N10_mass_read_from_time_equals_mass_read_from_space": "PASS",
     "N11_expansion_changes_pace_where_the_matter_time_imprint_changes_sign": "PASS",
     "N12_gravitational_energy_is_negative_and_newtonian_in_the_weak_field": "PASS",
+    "N13_energy_added_on_one_side_is_entanglement_added_between_the_sides": "PASS",
     "N1_medium_and_geodesic_bending_agree": "PASS",
     "N2_weak_field_series_matches_through_fourth_order": "PASS",
     "N3_each_half_gives_half_the_solar_bending": "PASS",

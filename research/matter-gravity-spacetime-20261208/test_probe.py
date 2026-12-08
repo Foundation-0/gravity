@@ -16,9 +16,9 @@ import probe  # noqa: E402
 
 
 class Baseline(unittest.TestCase):
-    def test_twenty_checks_pass(self):
+    def test_twenty_four_checks_pass(self):
         status = probe.build()['status']
-        self.assertEqual(len(status), 20)
+        self.assertEqual(len(status), 24)
         self.assertEqual(set(status.values()), {'PASS'})
 
     def test_saved_results_match(self):
@@ -31,7 +31,7 @@ class Baseline(unittest.TestCase):
         out = io.StringIO()
         with contextlib.redirect_stdout(out):
             self.assertEqual(probe.main(['--check']), 0)
-        self.assertEqual(out.getvalue(), 'PASS 20 checks; results.json matches\n')
+        self.assertEqual(out.getvalue(), 'PASS 24 checks; results.json matches\n')
 
 
 class Tampering(unittest.TestCase):
@@ -284,6 +284,53 @@ class BrokenPremises(unittest.TestCase):
             with self.assertRaises(probe.ProbeError):
                 probe.require_radii_agree(ratio)
 
+    E6 = 'E6_the_pair_across_the_mirror_is_stationary_only_with_the_far_clock_reversed'
+
+    def test_pair_is_not_stationary_with_both_clocks_forward(self):
+        original = probe.exact_mirror_pair
+        self.swap('exact_mirror_pair', lambda: original(far_clock_sign=1))
+        self.assertEqual(probe.build()['status'][self.E6], 'FAIL')
+
+    def test_reflection_needs_the_exchange_the_conjugate_and_the_half_power(self):
+        original = probe.exact_mirror_pair
+        for kwargs in ({'swap': False}, {'conjugate': False},
+                       {'modular_exponent_doubled': 0}, {'modular_exponent_doubled': 2}):
+            self.swap('exact_mirror_pair', lambda kwargs=kwargs: original(**kwargs))
+            self.assertEqual(probe.build()['status'][self.E6], 'FAIL')
+
+    E7 = 'E7_a_mode_pair_across_the_mirror_is_a_double_slit_with_a_perfect_record'
+
+    def test_ledger_without_the_far_side_does_not_balance(self):
+        original = probe.exact_mirror_ledger
+        self.swap('exact_mirror_ledger', lambda: original(count_far_side=False))
+        self.assertEqual(probe.build()['status'][self.E7], 'FAIL')
+
+    def test_mirror_ledger_values(self):
+        row = probe.mirror_mode_ledger(Fraction(3, 4))
+        self.assertEqual((row['wave_share'], row['amplitude_share'], row['record_share']),
+                         (0, Fraction(49, 625), Fraction(576, 625)))
+        self.assertEqual(row['sorted_on_the_diagonal_visibility_squared'], [Fraction(576, 625)] * 2)
+
+    E8 = 'E8_mass_is_the_clock_rate_slope_times_the_area_of_the_mirror'
+
+    def test_first_law_needs_a_quarter_of_the_area(self):
+        original = probe.exact_mirror_first_law
+        for coefficient in (Fraction(1, 8), Fraction(1, 2), Fraction(1)):
+            self.swap('exact_mirror_first_law', lambda c=coefficient: original(entropy_per_area=c))
+            self.assertEqual(probe.build()['status'][self.E8], 'FAIL')
+
+    def test_weak_field_slope_does_not_carry_the_mass_to_the_mirror(self):
+        self.swap('isotropic_clock_rate_slope', lambda x: Fraction(-2))
+        self.assertEqual(probe.build()['status'][self.E8], 'FAIL')
+
+    N13 = 'N13_energy_added_on_one_side_is_entanglement_added_between_the_sides'
+
+    def test_entanglement_first_law_needs_the_right_temperature(self):
+        original = probe.numerical_entanglement_first_law
+        for factor in (0.5, 2.0):
+            self.swap('numerical_entanglement_first_law', lambda f=factor: original(temperature_factor=f))
+            self.assertEqual(probe.build()['status'][self.N13], 'FAIL')
+
     N12 = 'N12_gravitational_energy_is_negative_and_newtonian_in_the_weak_field'
 
     def test_weak_field_energy_needs_the_newtonian_three_fifths(self):
@@ -389,6 +436,34 @@ class Guards(unittest.TestCase):
         self.assertEqual(self.run_parity(good), 0)
         self.assertEqual(self.run_parity(dict(good, schur_pushforward_matches=False)), 1)
         self.assertEqual(self.run_parity(dict(good, krein_inertia_plus_zero_minus=[27, 27, 0])), 1)
+
+    def test_mirror_ledger_refuses_amplitudes_outside_the_unit_interval(self):
+        for t in (Fraction(-1, 4), Fraction(5, 4)):
+            with self.assertRaises(probe.ProbeError):
+                probe.mirror_mode_ledger(t)
+
+    def run_continuum_replay(self, replay):
+        self.swap('continuum_parity', lambda root: replay)
+        out, err = io.StringIO(), io.StringIO()
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            return probe.main(['--check', '--continuum-root', 'unused'])
+
+    def test_continuum_replay_must_match(self):
+        self.assertEqual(self.run_continuum_replay({'cases': 5, 'shares_match': True}), 0)
+        self.assertEqual(self.run_continuum_replay({'cases': 5, 'shares_match': False}), 1)
+        self.assertEqual(self.run_continuum_replay({'cases': 4, 'shares_match': True}), 1)
+
+    def test_continuum_replay_compares_every_share(self):
+        body = ("from fractions import Fraction\n"
+                "def ledger(t, c, s):\n"
+                "    p = (1 - t * t) / (1 + t * t)\n"
+                "    return {'wave_share': Fraction(0), 'amplitude_share': p * p, 'record_share': RECORD}\n")
+        for record, expected in (('1 - p * p', True), ('Fraction(0)', False)):
+            with tempfile.TemporaryDirectory() as root:
+                study = Path(root) / 'studies' / 'observer-capture-double-slit'
+                study.mkdir(parents=True)
+                (study / 'capture_verifier.py').write_text(body.replace('RECORD', record), encoding='utf-8')
+                self.assertEqual(probe.continuum_parity(root), {'cases': 5, 'shares_match': expected})
 
 
 if __name__ == '__main__':

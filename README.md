@@ -63,6 +63,10 @@ The [AeST response benchmark](research/aest-response-gate-20261112/README.md) co
 
 A separate Astra agent reproduced the scalar constraint and kinetic structure from an independent ADM action. A separately declared slow-subspace test and its independent five-field replay are complete. The simple zero-pressure closure still fails for this specified benchmark.
 
+## Matter–gravity and space–time map
+
+The [refraction map](research/matter-gravity-spacetime-20261208/README.md) reads gravitational lensing as refraction in a medium whose index is the ratio of a ruler factor to a clock rate, and separates what is exact from what is conjecture. A standard-library probe checks the equal clock and ruler halves, two coordinate charts against each other, and the Wave 3 lensing bins against a one-half response. No new theory is claimed.
+
 ## Research value assessment
 
 The [12 November assessment](research/value-assessment-20261112/) records the Wave 11/12 audit, bounded research directions, reproducible controls and stopping gates. Its separate NumPy/SciPy dependencies are pinned in [the bundle requirements](research/value-assessment-20261112/requirements.txt).

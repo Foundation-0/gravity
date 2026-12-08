@@ -1,0 +1,690 @@
+"""Checks behind the matter-gravity / space-time map (see README.md in this directory).
+
+Standard library only. The ``exact`` block uses int and fractions.Fraction and is
+compared byte-for-byte by --check. The ``numerical`` block is deterministic float64
+quadrature of textbook general-relativity formulas, plus one offset between the two
+BTFR bin tables of the pinned Wave 3 script, and is compared within a stated tolerance.
+Nothing here is a new physical result.
+"""
+import argparse
+import ast
+import hashlib
+import json
+import math
+import sys
+from fractions import Fraction
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+RESULTS = HERE / 'results.json'
+WAVE3 = HERE.parents[1] / 'wave3_empirical_audit.py'
+WAVE3_SHA256 = 'b60038ff0cec5f2ff108c98b8db04420dbc564abde4350482c225fc4a4d343ba'
+WL_SYSTEMATIC_DEX = 0.10          # the mass systematic wave3 assigns to lensing bins in its 12-bin fit
+REL_TOL = 1e-9
+ABS_TOL = 1e-14
+
+# Inputs. Solar-system values are IAU 2015 nominal constants; the galaxy inputs repeat
+# the constants of wave10_covariant_jeans_unification.py so that its 175.82 km/s value
+# (certificate key milgrom_btfr_Lstar_vflat) is reproduced as an anchor.
+C = 299792458.0
+GM_SUN = 1.3271244e20
+R_SUN = 6.957e8
+GM_EARTH = 3.986004e14
+R_EARTH = 6.3781e6
+AU = 1.495978707e11
+MARS_ORBIT_AU = 1.523679
+G_WAVE10 = 6.67430e-11
+M_SUN_WAVE10 = 1.98847e30
+A0_WAVE10 = 1.20e-10
+MPC = 3.085677581491367e22
+H0_KMS_MPC = 67.4
+GALAXY_MB_MSUN = 6.0e10
+WAVE10_VFLAT_ANCHOR_KMS = 175.82
+ARCSEC = 180.0 * 3600.0 / math.pi
+
+
+class ProbeError(Exception):
+    """A check failed or an input was not as required."""
+
+
+def require(cond, message):
+    if not cond:
+        raise ProbeError(message)
+
+
+# --------------------------------------------------------------------------- exact
+
+def pmul(a, b):
+    out = [Fraction(0)] * (len(a) + len(b) - 1)
+    for i, ai in enumerate(a):
+        for j, bj in enumerate(b):
+            out[i + j] += ai * bj
+    return out
+
+
+def series_div(num, den, order):
+    """Power series of num/den through x**order (den[0] must be nonzero)."""
+    require(den[0] != 0, 'series_div: zero constant term')
+    num = list(num) + [Fraction(0)] * (order + 1)
+    out = []
+    for k in range(order + 1):
+        acc = num[k]
+        for j in range(1, min(k, len(den) - 1) + 1):
+            acc -= den[j] * out[k - j]
+        out.append(acc / den[0])
+    return out
+
+
+def fr(values):
+    return [str(Fraction(v)) for v in values]
+
+
+def exact_index_algebra():
+    """Schwarzschild in isotropic radius rho, with x = m/(2 rho), m = GM/c^2.
+
+    ruler factor  S(x) = (1+x)^2        (proper length per coordinate length)
+    clock factor  T(x) = (1+x)/(1-x)    (coordinate time per proper time, 1/lapse)
+    index         n(x) = S*T            (coordinate light slowness)
+    """
+    one = Fraction(1)
+    s_poly = [one, Fraction(2), one]
+    t_num, t_den = [one, one], [one, -one]
+    n_num, n_den = pmul(s_poly, t_num), t_den
+    order = 5
+    s_series = series_div(s_poly, [one], order)
+    t_series = series_div(t_num, t_den, order)
+    n_series = series_div(n_num, n_den, order)
+    # same series in u = m/rho = 2x
+    n_series_u = [c / Fraction(2) ** k for k, c in enumerate(n_series)]
+    lapse_times_ruler = pmul([one, -one], [one, one])          # (1-x)(1+x)
+    areal_identity = [a - b for a, b in zip(pmul([one, one], [one, one]),
+                                            [Fraction(0), Fraction(4), Fraction(0)])]
+    checks = {
+        'n_numerator_is_(1+x)^3': n_num == [one, Fraction(3), Fraction(3), one],
+        'first_order_ruler_equals_first_order_clock': s_series[1] == t_series[1] == 2,
+        'first_order_index_is_their_sum': n_series[1] == s_series[1] + t_series[1],
+        'lapse_times_ruler_has_no_first_order_term': lapse_times_ruler == [one, Fraction(0), -one],
+        'areal_lapse_squared_matches_(1-x)^2/(1+x)^2': areal_identity == pmul([one, -one], [one, -one]),
+    }
+    return {
+        'ruler_series_in_x': fr(s_series),
+        'clock_series_in_x': fr(t_series),
+        'index_series_in_x': fr(n_series),
+        'index_series_in_m_over_rho': fr(n_series_u),
+        'lapse_times_ruler_polynomial_in_x': fr(lapse_times_ruler),
+        'checks': checks,
+    }
+
+
+def grid_laplacian(side):
+    """Dirichlet-grounded Laplacian of a side^3 cubic grid, integer entries."""
+    idx = {}
+    for i in range(side):
+        for j in range(side):
+            for k in range(side):
+                idx[(i, j, k)] = len(idx)
+    n = len(idx)
+    mat = [[0] * n for _ in range(n)]
+    for (i, j, k), a in idx.items():
+        mat[a][a] = 6
+        for di, dj, dk in ((1, 0, 0), (0, 1, 0), (0, 0, 1)):
+            nb = (i + di, j + dj, k + dk)
+            if nb in idx:
+                b = idx[nb]
+                mat[a][b] = mat[b][a] = -1
+    return mat, idx
+
+
+def inverse_exact(mat):
+    n = len(mat)
+    aug = [[Fraction(v) for v in row] + [Fraction(int(i == r)) for i in range(n)]
+           for r, row in enumerate(mat)]
+    for col in range(n):
+        piv = next((r for r in range(col, n) if aug[r][col] != 0), None)
+        require(piv is not None, 'inverse_exact: singular matrix')
+        aug[col], aug[piv] = aug[piv], aug[col]
+        p = aug[col][col]
+        aug[col] = [v / p for v in aug[col]]
+        for r in range(n):
+            if r != col and aug[r][col] != 0:
+                f = aug[r][col]
+                aug[r] = [v - f * w for v, w in zip(aug[r], aug[col])]
+    return [row[n:] for row in aug]
+
+
+def charpoly_int(mat):
+    """Faddeev-LeVerrier over the integers: det(t I - A) = sum c[k] t^(n-k)."""
+    n = len(mat)
+    sparse = [[(j, v) for j, v in enumerate(row) if v] for row in mat]
+    m = [[int(i == j) for j in range(n)] for i in range(n)]
+    coeffs = [1]
+    for k in range(1, n + 1):
+        am = [[sum(v * m[j][col] for j, v in sparse[i]) for col in range(n)] for i in range(n)]
+        trace = sum(am[i][i] for i in range(n))
+        require(trace % k == 0, 'charpoly_int: non-integer coefficient')
+        ck = -trace // k
+        coeffs.append(ck)
+        m = [[am[i][j] + (ck if i == j else 0) for j in range(n)] for i in range(n)]
+    return coeffs
+
+
+def integer_matrix(rows):
+    require(all(Fraction(v).denominator == 1 for row in rows for v in row),
+            'integer_matrix: entry is not an integer')
+    return [[int(v) for v in row] for row in rows]
+
+
+def sign_changes(seq):
+    signs = [1 if v > 0 else -1 for v in seq if v != 0]
+    return sum(1 for a, b in zip(signs, signs[1:]) if a != b)
+
+
+def inertia_by_descartes(mat):
+    """(n_plus, n_minus, n_zero) of a symmetric integer matrix.
+
+    All roots of the characteristic polynomial are real, so Descartes' rule counts
+    positive and negative roots exactly.
+    """
+    coeffs = charpoly_int(mat)
+    n = len(mat)
+    zero = 0
+    while zero < n and coeffs[n - zero] == 0:
+        zero += 1
+    plus = sign_changes(coeffs)
+    minus = sign_changes([c * (-1) ** (n - k) for k, c in enumerate(coeffs)])
+    require(plus + minus + zero == n, 'inertia_by_descartes: counts do not add up')
+    return [plus, minus, zero]
+
+
+def joint_form(lap):
+    """Twice the static Newtonian energy form on (rho, Phi), units 4 pi G = 1.
+
+    W(rho, Phi) = (1/2) Phi^T K Phi + rho^T Phi, with K = -Laplacian > 0.
+    2W has block matrix [[0, I], [I, K]].
+    """
+    n = len(lap)
+    top = [[0] * n + [int(i == j) for j in range(n)] for i in range(n)]
+    bottom = [[int(i == j) for j in range(n)] + list(lap[i]) for i in range(n)]
+    return top + bottom
+
+
+def exact_schur_elimination():
+    """Eliminating the potential leaves a negative-definite mass-mass form."""
+    side = 3
+    lap, idx = grid_laplacian(side)
+    n = len(lap)
+    inv = inverse_exact(lap)
+    # Schur complement of the Phi block in W: 0 - (I)(K)^(-1)(I)/2 = -K^(-1)/2
+    schur = [[-v / 2 for v in row] for row in inv]
+    back = [[sum(Fraction(lap[i][k]) * (-2 * schur[k][j]) for k in range(n)) for j in range(n)]
+            for i in range(n)]
+    identity_ok = all(back[i][j] == int(i == j) for i in range(n) for j in range(n))
+    entries = [v for row in schur for v in row]
+    det = charpoly_int(lap)[n] * (-1) ** n
+    # 2 |det K| times the Schur complement is an integer matrix with the same inertia
+    eliminated_inertia = inertia_by_descartes(integer_matrix([[-v * abs(det) for v in row] for row in inv]))
+    centre = idx[(1, 1, 1)]
+    corner = idx[(0, 0, 0)]
+    far = idx[(2, 2, 2)]
+    return {
+        'grid': f'{side}x{side}x{side} cubic grid, potential grounded on the boundary',
+        'nodes': n,
+        'schur_is_minus_half_inverse_laplacian': identity_ok,
+        'all_mass_mass_entries_negative': all(v < 0 for v in entries),
+        'least_negative_entry': str(max(entries)),
+        'most_negative_entry': str(min(entries)),
+        'self_energy_centre_node': str(schur[centre][centre]),
+        'pair_energy_opposite_corners': str(2 * schur[corner][far]),
+        'inertia_joint_form_plus_minus_zero': inertia_by_descartes(joint_form(lap)),
+        'inertia_field_block_plus_minus_zero': inertia_by_descartes(lap),
+        'inertia_eliminated_form_plus_minus_zero': eliminated_inertia,
+        'laplacian_determinant': str(det),
+    }
+
+
+# ----------------------------------------------------------------------- numerical
+
+def gauss_legendre(n):
+    nodes, weights = [], []
+    for i in range(1, n + 1):
+        x = math.cos(math.pi * (i - 0.25) / (n + 0.5))
+        dp = 1.0
+        for _ in range(100):
+            p0, p1 = 1.0, x
+            for k in range(2, n + 1):
+                p0, p1 = p1, ((2 * k - 1) * x * p1 - (k - 1) * p0) / k
+            dp = n * (x * p1 - p0) / (x * x - 1.0)
+            dx = p1 / dp
+            x -= dx
+            if abs(dx) < 1e-15:
+                break
+        nodes.append(x)
+        weights.append(2.0 / ((1.0 - x * x) * dp * dp))
+    return nodes, weights
+
+
+GL_NODES, GL_WEIGHTS = gauss_legendre(160)
+
+
+def integrate(fn, lo, hi):
+    half, mid = 0.5 * (hi - lo), 0.5 * (hi + lo)
+    return half * sum(w * fn(mid + half * x) for x, w in zip(GL_NODES, GL_WEIGHTS))
+
+
+# Isotropic media: index n(x) with x = m/(2 rho), and the divided difference
+# dn(a, c) = (n(a) - n(c)) / (a - c) written without cancellation.
+MEDIA = {
+    'full (clock and ruler)': (
+        lambda x: (1 + x) ** 3 / (1 - x),
+        lambda a, c: (4 + 3 * (a + c) + (a - c) ** 2 - a * c * (a + c)) / ((1 - a) * (1 - c)),
+    ),
+    'clock only': (
+        lambda x: (1 + x) / (1 - x),
+        lambda a, c: 2 / ((1 - a) * (1 - c)),
+    ),
+    'ruler only': (
+        lambda x: (1 + x) ** 2,
+        lambda a, c: 2 + a + c,
+    ),
+    'exponential': (
+        lambda x: math.exp(4 * x),
+        lambda a, c: math.exp(4 * c) * (math.expm1(4 * (a - c)) / (a - c) if a != c else 4.0),
+    ),
+}
+
+
+def deflection_medium(name, x0):
+    """Bending angle of a ray whose closest approach is x0 = m/(2 rho0), via Bouguer's law."""
+    n, dn = MEDIA[name]
+    n0 = n(x0)
+
+    def integrand(phi):
+        s = math.sin(phi)
+        q = x0 * dn(x0, x0 * s) * (n0 + n(x0 * s)) / (n0 * n0 * (1 + s))
+        return 2.0 * math.expm1(-0.5 * math.log1p(-q))
+
+    return integrate(integrand, 0.0, 0.5 * math.pi)
+
+
+def impact_parameter_medium(name, x0):
+    return MEDIA[name][0](x0) / (2 * x0)                       # in units of m
+
+
+def x0_for_impact(name, b_over_m):
+    lo, hi = 1e-14, 1e-2
+    require(impact_parameter_medium(name, hi) < b_over_m < impact_parameter_medium(name, lo),
+            'x0_for_impact: impact parameter outside weak-field bracket')
+    for _ in range(200):
+        mid = math.sqrt(lo * hi)
+        if impact_parameter_medium(name, mid) > b_over_m:
+            lo = mid
+        else:
+            hi = mid
+    return math.sqrt(lo * hi)
+
+
+def deflection_geodesic(r0_over_m):
+    """Schwarzschild null geodesic in areal radius; r0 is the closest approach."""
+    u0 = 1.0 / r0_over_m
+
+    def integrand(phi):
+        s = math.sin(phi)
+        q = 2 * u0 * (1 + s + s * s) / (1 + s)
+        return 2.0 * math.expm1(-0.5 * math.log1p(-q))
+
+    return integrate(integrand, 0.0, 0.5 * math.pi)
+
+
+def golden_min(fn, lo, hi):
+    g = (math.sqrt(5.0) - 1) / 2
+    a, b = lo, hi
+    for _ in range(200):
+        c, d = b - g * (b - a), a + g * (b - a)
+        if fn(c) < fn(d):
+            b = d
+        else:
+            a = c
+    x = 0.5 * (a + b)
+    return x, fn(x)
+
+
+def numerical_two_charts():
+    """The medium picture and the geodesic picture give one bending angle."""
+    rows = []
+    for r0 in (6.0, 10.0, 30.0, 100.0, 1.0e4, R_SUN * C * C / GM_SUN):
+        b = r0 / math.sqrt(1 - 2 / r0)
+        x0 = 1.0 / (r0 - 1 + math.sqrt(r0 * r0 - 2 * r0))        # m/(2 rho0)
+        medium = deflection_medium('full (clock and ruler)', x0)
+        geodesic = deflection_geodesic(r0)
+        y = 1.0 / b
+        series = 4 * y + 15 * math.pi / 4 * y ** 2 + 128 / 3 * y ** 3 + 3465 * math.pi / 64 * y ** 4
+        b_medium = impact_parameter_medium('full (clock and ruler)', x0)
+        row = {
+            'closest_approach_over_m': r0,
+            'impact_parameter_over_m': b,
+            'bending_medium_rad': medium,
+            'bending_geodesic_rad': geodesic,
+            'same_impact_parameter_to_1e-12': abs(b - b_medium) < 1e-12 * b,
+            'same_bending_to_1e-12': abs(medium - geodesic) < 1e-12 * geodesic,
+            'weak_field_series_fourth_order_rad': series,
+        }
+        if 30.0 <= r0 <= 100.0:
+            # large enough to see the fifth-order term, small enough to stay above rounding
+            row['geodesic_minus_series_over_fifth_power'] = (geodesic - series) / y ** 5
+        rows.append(row)
+    return rows
+
+
+def numerical_sun():
+    m = GM_SUN / (C * C)
+    b = R_SUN / m
+    out = {'m_sun_metres': m, 'impact_parameter_over_m': b,
+           'first_order_full_arcsec': 4 / b * ARCSEC}
+    for name in ('full (clock and ruler)', 'clock only', 'ruler only', 'exponential'):
+        out[name + ' arcsec'] = deflection_medium(name, x0_for_impact(name, b)) * ARCSEC
+    out['second_order_full_arcsec'] = (4 / b + 15 * math.pi / 4 / (b * b)) * ARCSEC
+    out['clock_only_over_full'] = out['clock only arcsec'] / out['full (clock and ruler) arcsec']
+    out['ruler_only_over_full'] = out['ruler only arcsec'] / out['full (clock and ruler) arcsec']
+    return out
+
+
+def numerical_critical_impact():
+    full_x, full_b = golden_min(lambda x: impact_parameter_medium('full (clock and ruler)', x), 0.01, 0.9)
+    exp_x, exp_b = golden_min(lambda x: impact_parameter_medium('exponential', x), 0.01, 2.0)
+    return {
+        'full_index_critical_b_over_m': full_b,
+        'full_index_closed_form_3_sqrt_3': 3 * math.sqrt(3.0),
+        'full_index_photon_sphere_rho_over_m_closed_form': (2 + math.sqrt(3.0)) / 2,
+        'full_index_photon_sphere_found_within_1e-6': abs(1 / (2 * full_x) - (2 + math.sqrt(3.0)) / 2) < 1e-6,
+        'exponential_index_critical_b_over_m': exp_b,
+        'exponential_index_closed_form_2e': 2 * math.e,
+        'exponential_index_photon_sphere_rho_over_m_closed_form': 2.0,
+        'exponential_index_photon_sphere_found_within_1e-6': abs(1 / (2 * exp_x) - 2.0) < 1e-6,
+        'exponential_over_full': exp_b / full_b,
+    }
+
+
+def numerical_radius_excess():
+    out = {}
+    for label, gm, radius in (('earth', GM_EARTH, R_EARTH), ('sun', GM_SUN, R_SUN)):
+        m = gm / (C * C)
+        kappa = 2 * m / radius
+        # proper radius of a uniform-density ball minus its areal radius:
+        # R (asin(sqrt(kappa))/sqrt(kappa) - 1), expanded to avoid cancellation
+        out[label] = {
+            'leading_GM_over_3c2_metres': m / 3,
+            'uniform_ball_excess_metres': radius * (kappa / 6 + 3 * kappa ** 2 / 40),
+            'compactness_2m_over_R': kappa,
+        }
+    return out
+
+
+def numerical_shapiro():
+    b = R_SUN
+    r1, r2 = AU, MARS_ORBIT_AU * AU
+    z1, z2 = math.sqrt(r1 * r1 - b * b), math.sqrt(r2 * r2 - b * b)
+    per_unit_coupling = GM_SUN / C ** 3 * math.log((r1 + z1) * (r2 + z2) / (b * b))
+    return {
+        'geometry': 'Earth to Mars at superior conjunction, ray grazing the solar limb',
+        'clock_half_one_way_microseconds': per_unit_coupling * 1e6,
+        'ruler_half_one_way_microseconds': per_unit_coupling * 1e6,
+        'total_one_way_microseconds': 2 * per_unit_coupling * 1e6,
+        'total_round_trip_microseconds': 4 * per_unit_coupling * 1e6,
+    }
+
+
+def numerical_galaxy():
+    gm = G_WAVE10 * GALAXY_MB_MSUN * M_SUN_WAVE10
+    v_flat = (gm * A0_WAVE10) ** 0.25
+    alpha = 2 * math.pi * (v_flat / C) ** 2
+    h0 = H0_KMS_MPC * 1000.0 / MPC
+    a_ds = C * h0 / (2 * math.pi)
+    alpha_ds = 2 * math.pi * math.sqrt(gm * a_ds) / (C * C)
+    geometric_mean = math.sqrt(math.pi * (2 * gm / (C * C)) * (h0 / C))
+    return {
+        'baryonic_mass_msun': GALAXY_MB_MSUN,
+        'flat_speed_kms': v_flat / 1000.0,
+        'flat_speed_wave10_anchor_kms': WAVE10_VFLAT_ANCHOR_KMS,
+        'bending_full_arcsec': alpha * ARCSEC,
+        'bending_half_medium_arcsec': 0.5 * alpha * ARCSEC,
+        'lensing_mass_offset_if_half_dex': math.log10(4.0),
+        'bending_with_a0_equal_cH0_over_2pi_arcsec': alpha_ds * ARCSEC,
+        'sqrt_pi_rs_over_RH_arcsec': geometric_mean * ARCSEC,
+    }
+
+
+def numerical_reciprocity(include_pressure=True):
+    """Uniform-density star (interior Schwarzschild), units G = c = 1, R = 1."""
+    kappa = 0.3                                                   # 2m/R
+    b_surf = math.sqrt(1 - kappa)
+
+    def log_product(r):
+        a = math.sqrt(1 - kappa * r * r)
+        lapse = (3 * b_surf - a) / 2
+        return math.log(lapse / a)                                # ln(sqrt(-g_tt g_rr))
+
+    rows = []
+    h = 1e-5
+    for r in (0.1, 0.3, 0.5, 0.7, 0.9):
+        a = math.sqrt(1 - kappa * r * r)
+        rho = 3 * kappa / (8 * math.pi)
+        pressure = rho * (a - b_surf) / (3 * b_surf - a)
+        lhs = (log_product(r + h) - log_product(r - h)) / (2 * h)
+        rhs = 4 * math.pi * r * (rho + (pressure if include_pressure else 0.0)) / (a * a)
+        rows.append({'r_over_R': r, 'matter_term': rhs,
+                     'finite_difference_agrees_to_1e-7': abs(lhs - rhs) < 1e-7 * rhs})
+    return {
+        'compactness_2m_over_R': kappa,
+        'clock_times_radial_ruler_at_centre': (3 * b_surf - 1) / 2,
+        'clock_times_radial_ruler_at_surface_and_outside': 1.0,
+        'rows': rows,
+    }
+
+
+def wave3_bins():
+    """Read the two BTFR bin tables from the pinned Wave 3 script without running it."""
+    raw = WAVE3.read_bytes()
+    require(hashlib.sha256(raw).hexdigest() == WAVE3_SHA256,
+            'wave3_empirical_audit.py differs from the pinned source')
+    wanted = {'KIDS_WL_ALL_1000KPC': None, 'SPARC_KINEMATIC_BTFR': None}
+    for node in ast.parse(raw).body:
+        if isinstance(node, ast.Assign) and len(node.targets) == 1 and isinstance(node.targets[0], ast.Name):
+            if node.targets[0].id in wanted:
+                wanted[node.targets[0].id] = ast.literal_eval(node.value)
+    require(all(v is not None for v in wanted.values()), 'wave3 bin tables not found')
+    return wanted['KIDS_WL_ALL_1000KPC'], wanted['SPARC_KINEMATIC_BTFR']
+
+
+def intercept(rows, beta):
+    """Weighted mean of log10(M_b) - beta log10(v), with wave3's weights. rows: (logM, s_logM, v, s_v)."""
+    w_sum = wy_sum = 0.0
+    for lmb, slmb, v, sv in rows:
+        w = 1.0 / (slmb ** 2 + (beta * sv / (v * math.log(10.0))) ** 2)
+        w_sum += w
+        wy_sum += w * (lmb - beta * math.log10(v))
+    return wy_sum / w_sum, math.sqrt(1.0 / w_sum)
+
+
+def empirical_galactic_half_test():
+    """Do the repository's lensing bins sit on its kinematic BTFR, or 0.60 dex off it?
+
+    If the non-Newtonian response reached light through only one half (clock or ruler),
+    lensing would return half the bending, the inferred v^2 would halve, and at fixed
+    v the lensing BTFR would need four times the baryonic mass: +log10(4) dex.
+    """
+    kids, sparc = wave3_bins()
+    beta = 4.0
+    wl_rows = [(lmb, WL_SYSTEMATIC_DEX, v, sv) for lmb, v, sv in kids]
+    wl_stat_rows = [(lmb, 0.0, v, sv) for lmb, v, sv in kids]
+    a_wl, s_wl_indep = intercept(wl_rows, beta)
+    _, s_wl_stat = intercept(wl_stat_rows, beta)
+    out = {'beta_fixed': beta, 'lensing_bins': len(kids), 'lensing_intercept': a_wl,
+           'half_response_prediction_dex': math.log10(4.0), 'cases': {}}
+    lowest_lensing_mass = min(row[0] for row in kids)
+    for label, rows in (('all 8 kinematic bins', sparc),
+                        ('kinematic bins in the lensing mass range',
+                         [r for r in sparc if r[0] >= lowest_lensing_mass - 0.15])):
+        a_kin, s_kin = intercept(rows, beta)
+        delta = a_wl - a_kin
+        s_indep = math.hypot(s_wl_indep, s_kin)
+        s_common = math.sqrt(s_wl_stat ** 2 + WL_SYSTEMATIC_DEX ** 2 + s_kin ** 2)
+        out['cases'][label] = {
+            'kinematic_bins': len(rows),
+            'kinematic_intercept': a_kin,
+            'offset_dex': delta,
+            'sigma_dex_independent_bins': s_indep,
+            'sigma_dex_common_mode_systematic': s_common,
+            'bending_fraction_(1+gamma)/2': 10.0 ** (-delta / 2),
+            'bending_fraction_low': 10.0 ** (-(delta + s_common) / 2),
+            'bending_fraction_high': 10.0 ** (-(delta - s_common) / 2),
+            'half_response_distance_in_sigma_common': (math.log10(4.0) - delta) / s_common,
+        }
+    return out
+
+
+# --------------------------------------------------------------------- assembly
+
+def build():
+    exact = {'index_algebra': exact_index_algebra(), 'schur_elimination': exact_schur_elimination()}
+    numerical = {
+        'two_charts_one_bending_angle': numerical_two_charts(),
+        'sun_limb': numerical_sun(),
+        'critical_impact_parameter': numerical_critical_impact(),
+        'radius_excess': numerical_radius_excess(),
+        'shapiro_delay': numerical_shapiro(),
+        'galaxy_flat_curve': numerical_galaxy(),
+        'reciprocity_inside_matter': numerical_reciprocity(),
+        'galactic_half_test_wave3_bins': empirical_galactic_half_test(),
+    }
+    status = verdicts(exact, numerical)
+    return {
+        'note': ('Textbook general relativity evaluated two ways, plus one one-parameter offset '
+                 'between published bin tables already in this repository. No new physical claim.'),
+        'inputs': {
+            'c_m_per_s': C, 'GM_sun_m3_s2': GM_SUN, 'R_sun_m': R_SUN, 'GM_earth_m3_s2': GM_EARTH,
+            'R_earth_m': R_EARTH, 'au_m': AU, 'mars_orbit_au': MARS_ORBIT_AU,
+            'G_wave10': G_WAVE10, 'M_sun_wave10_kg': M_SUN_WAVE10, 'a0_wave10_m_s2': A0_WAVE10,
+            'H0_km_s_Mpc': H0_KMS_MPC, 'galaxy_baryonic_mass_msun': GALAXY_MB_MSUN,
+            'gauss_legendre_nodes': len(GL_NODES),
+            'wave3_source_sha256': WAVE3_SHA256, 'lensing_mass_systematic_dex': WL_SYSTEMATIC_DEX,
+        },
+        'exact': exact,
+        'numerical': numerical,
+        'status': status,
+    }
+
+
+def verdicts(exact, numerical):
+    def ok(cond):
+        return 'PASS' if cond else 'FAIL'
+
+    alg = exact['index_algebra']['checks']
+    sch = exact['schur_elimination']
+    nodes = sch['nodes']
+    charts = numerical['two_charts_one_bending_angle']
+    sun = numerical['sun_limb']
+    crit = numerical['critical_impact_parameter']
+    gal = numerical['galaxy_flat_curve']
+    rec = numerical['reciprocity_inside_matter']
+    exc = numerical['radius_excess']
+    return {
+        'E1_index_factorises_into_equal_first_order_halves': ok(all(alg.values())),
+        'E2_eliminating_the_potential_gives_negative_mass_mass_form': ok(
+            sch['schur_is_minus_half_inverse_laplacian'] and sch['all_mass_mass_entries_negative']
+            and sch['inertia_field_block_plus_minus_zero'] == [nodes, 0, 0]
+            and sch['inertia_eliminated_form_plus_minus_zero'] == [0, nodes, 0]
+            and sch['inertia_joint_form_plus_minus_zero'] == [nodes, nodes, 0]),
+        'N1_medium_and_geodesic_bending_agree': ok(
+            all(r['same_bending_to_1e-12'] and r['same_impact_parameter_to_1e-12'] for r in charts)),
+        'N2_weak_field_series_matches_through_fourth_order': ok(
+            all(3584 / 5 < r['geodesic_minus_series_over_fifth_power'] < 1.2 * 3584 / 5
+                for r in charts if 'geodesic_minus_series_over_fifth_power' in r)
+            and sum('geodesic_minus_series_over_fifth_power' in r for r in charts) == 2),
+        'N3_each_half_gives_half_the_solar_bending': ok(
+            abs(sun['clock_only_over_full'] - 0.5) < 1e-5 and abs(sun['ruler_only_over_full'] - 0.5) < 1e-5
+            and abs(sun['full (clock and ruler) arcsec'] - sun['second_order_full_arcsec']) < 1e-9),
+        'N4_critical_impact_parameters_match_closed_forms': ok(
+            abs(crit['full_index_critical_b_over_m'] - crit['full_index_closed_form_3_sqrt_3']) < 1e-9
+            and abs(crit['exponential_index_critical_b_over_m'] - crit['exponential_index_closed_form_2e']) < 1e-9
+            and crit['full_index_photon_sphere_found_within_1e-6']
+            and crit['exponential_index_photon_sphere_found_within_1e-6']),
+        'N5_radius_excess_is_GM_over_3c2_to_leading_order': ok(
+            all(abs(v['uniform_ball_excess_metres'] / v['leading_GM_over_3c2_metres'] - 1) < 1e-5
+                for v in exc.values())),
+        'N6_flat_speed_reproduces_wave10_anchor': ok(
+            abs(gal['flat_speed_kms'] - gal['flat_speed_wave10_anchor_kms']) < 0.005
+            and abs(gal['bending_with_a0_equal_cH0_over_2pi_arcsec'] / gal['sqrt_pi_rs_over_RH_arcsec'] - 1) < 1e-12),
+        'N7_reciprocity_defect_equals_matter_term': ok(all(r['finite_difference_agrees_to_1e-7'] for r in rec['rows'])),
+        'F1_wave3_lensing_bins_sit_on_kinematic_relation_not_0.60_dex_off': ok(
+            all(abs(c['offset_dex']) < 2 * c['sigma_dex_common_mode_systematic']
+                and c['half_response_distance_in_sigma_common'] > 3
+                for c in numerical['galactic_half_test_wave3_bins']['cases'].values())),
+    }
+
+
+def aletheia_parity(root):
+    """Optional: replay the Schur and inertia results with aletheia's operator calculus."""
+    sys.path.insert(0, str(Path(root).resolve()))
+    try:
+        from aletheia import calculus as cal
+    finally:
+        sys.path.pop(0)
+    lap, _ = grid_laplacian(3)
+    n = len(lap)
+    joint = cal.qmat(joint_form(lap))
+    pushed = cal.op_schur_pushforward(joint, cal.IndexSet(tuple(range(n, 2 * n))))
+    mine = [[-v for v in row] for row in inverse_exact(lap)]       # Schur of 2W is -K^(-1)
+    same = all(pushed[i][j] == mine[i][j] for i in range(n) for j in range(n))
+    inertia = cal.op_krein_inertia(joint).as_tuple()
+    return {'schur_pushforward_matches': same, 'krein_inertia_plus_zero_minus': list(inertia)}
+
+
+def close(a, b, path=''):
+    if isinstance(a, dict) and isinstance(b, dict):
+        require(a.keys() == b.keys(), f'key mismatch at {path or "root"}')
+        for k in a:
+            close(a[k], b[k], f'{path}/{k}')
+    elif isinstance(a, list) and isinstance(b, list):
+        require(len(a) == len(b), f'length mismatch at {path}')
+        for i, (x, y) in enumerate(zip(a, b)):
+            close(x, y, f'{path}[{i}]')
+    elif isinstance(a, float) and isinstance(b, (float, int)) and not isinstance(b, bool):
+        require(abs(a - b) <= max(ABS_TOL, REL_TOL * max(abs(a), abs(b))), f'value mismatch at {path}')
+    else:
+        require(a == b and type(a) is type(b), f'mismatch at {path}')
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument('--check', action='store_true',
+                        help='recompute in memory and compare with results.json')
+    parser.add_argument('--aletheia-root', help='optional checkout of Foundation-0/aletheia for an operator parity replay')
+    args = parser.parse_args(argv)
+    try:
+        payload = build()
+        failed = [k for k, v in payload['status'].items() if v != 'PASS']
+        require(not failed, 'checks failed: ' + ', '.join(failed))
+        if args.aletheia_root:
+            parity = aletheia_parity(args.aletheia_root)
+            n = payload['exact']['schur_elimination']['nodes']
+            require(parity['schur_pushforward_matches'], 'aletheia Schur pushforward differs')
+            require(parity['krein_inertia_plus_zero_minus'] == [n, 0, n], 'aletheia inertia differs')
+            print('PASS aletheia parity', json.dumps(parity, sort_keys=True))
+        if args.check:
+            saved = json.loads(RESULTS.read_text(encoding='utf-8'))
+            close(payload['exact'], saved['exact'], 'exact')
+            close(payload['status'], saved['status'], 'status')
+            close(payload['inputs'], saved['inputs'], 'inputs')
+            close(payload['numerical'], saved['numerical'], 'numerical')
+            print(f'PASS {len(payload["status"])} checks; results.json matches')
+        else:
+            RESULTS.write_text(json.dumps(payload, indent=2, sort_keys=True) + '\n', encoding='utf-8')
+            print(f'PASS {len(payload["status"])} checks; wrote {RESULTS.name}')
+    except (ProbeError, OSError, ValueError) as exc:
+        print(f'FAIL {exc}', file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

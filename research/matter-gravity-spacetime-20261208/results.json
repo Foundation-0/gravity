@@ -1,0 +1,280 @@
+{
+  "exact": {
+    "index_algebra": {
+      "checks": {
+        "areal_lapse_squared_matches_(1-x)^2/(1+x)^2": true,
+        "first_order_index_is_their_sum": true,
+        "first_order_ruler_equals_first_order_clock": true,
+        "lapse_times_ruler_has_no_first_order_term": true,
+        "n_numerator_is_(1+x)^3": true
+      },
+      "clock_series_in_x": [
+        "1",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2"
+      ],
+      "index_series_in_m_over_rho": [
+        "1",
+        "2",
+        "7/4",
+        "1",
+        "1/2",
+        "1/4"
+      ],
+      "index_series_in_x": [
+        "1",
+        "4",
+        "7",
+        "8",
+        "8",
+        "8"
+      ],
+      "lapse_times_ruler_polynomial_in_x": [
+        "1",
+        "0",
+        "-1"
+      ],
+      "ruler_series_in_x": [
+        "1",
+        "2",
+        "1",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    "schur_elimination": {
+      "all_mass_mass_entries_negative": true,
+      "grid": "3x3x3 cubic grid, potential grounded on the boundary",
+      "inertia_eliminated_form_plus_minus_zero": [
+        0,
+        27,
+        0
+      ],
+      "inertia_field_block_plus_minus_zero": [
+        27,
+        0,
+        0
+      ],
+      "inertia_joint_form_plus_minus_zero": [
+        27,
+        27,
+        0
+      ],
+      "laplacian_determinant": "170875128460147163136",
+      "least_negative_entry": "-5/11424",
+      "most_negative_entry": "-11/102",
+      "nodes": 27,
+      "pair_energy_opposite_corners": "-5/5712",
+      "schur_is_minus_half_inverse_laplacian": true,
+      "self_energy_centre_node": "-11/102"
+    }
+  },
+  "inputs": {
+    "GM_earth_m3_s2": 398600400000000.0,
+    "GM_sun_m3_s2": 1.3271244e+20,
+    "G_wave10": 6.6743e-11,
+    "H0_km_s_Mpc": 67.4,
+    "M_sun_wave10_kg": 1.98847e+30,
+    "R_earth_m": 6378100.0,
+    "R_sun_m": 695700000.0,
+    "a0_wave10_m_s2": 1.2e-10,
+    "au_m": 149597870700.0,
+    "c_m_per_s": 299792458.0,
+    "galaxy_baryonic_mass_msun": 60000000000.0,
+    "gauss_legendre_nodes": 160,
+    "lensing_mass_systematic_dex": 0.1,
+    "mars_orbit_au": 1.523679,
+    "wave3_source_sha256": "b60038ff0cec5f2ff108c98b8db04420dbc564abde4350482c225fc4a4d343ba"
+  },
+  "note": "Textbook general relativity evaluated two ways, plus one one-parameter offset between published bin tables already in this repository. No new physical claim.",
+  "numerical": {
+    "critical_impact_parameter": {
+      "exponential_index_closed_form_2e": 5.43656365691809,
+      "exponential_index_critical_b_over_m": 5.436563656918092,
+      "exponential_index_photon_sphere_found_within_1e-6": true,
+      "exponential_index_photon_sphere_rho_over_m_closed_form": 2.0,
+      "exponential_over_full": 1.0462671635960654,
+      "full_index_closed_form_3_sqrt_3": 5.196152422706632,
+      "full_index_critical_b_over_m": 5.196152422706632,
+      "full_index_photon_sphere_found_within_1e-6": true,
+      "full_index_photon_sphere_rho_over_m_closed_form": 1.8660254037844386
+    },
+    "galactic_half_test_wave3_bins": {
+      "beta_fixed": 4.0,
+      "cases": {
+        "all 8 kinematic bins": {
+          "bending_fraction_(1+gamma)/2": 1.045277458514093,
+          "bending_fraction_high": 1.1808033797754192,
+          "bending_fraction_low": 0.9253064345780304,
+          "half_response_distance_in_sigma_common": 6.048833992686588,
+          "kinematic_bins": 8,
+          "kinematic_intercept": 1.6831025191995501,
+          "offset_dex": -0.038463169808252706,
+          "sigma_dex_common_mode_systematic": 0.10589200528740696,
+          "sigma_dex_independent_bins": 0.06575922482151537
+        },
+        "kinematic bins in the lensing mass range": {
+          "bending_fraction_(1+gamma)/2": 1.0048866073552105,
+          "bending_fraction_high": 1.1371460897674943,
+          "bending_fraction_low": 0.8880099951346905,
+          "half_response_distance_in_sigma_common": 5.645280201512206,
+          "kinematic_bins": 5,
+          "kinematic_intercept": 1.6488734657833288,
+          "offset_dex": -0.004234116392031417,
+          "sigma_dex_common_mode_systematic": 0.1073984082415582,
+          "sigma_dex_independent_bins": 0.0681584694528771
+        }
+      },
+      "half_response_prediction_dex": 0.6020599913279624,
+      "lensing_bins": 4,
+      "lensing_intercept": 1.6446393493912974
+    },
+    "galaxy_flat_curve": {
+      "baryonic_mass_msun": 60000000000.0,
+      "bending_full_arcsec": 0.44575089855959626,
+      "bending_half_medium_arcsec": 0.22287544927979813,
+      "bending_with_a0_equal_cH0_over_2pi_arcsec": 0.41540976116524214,
+      "flat_speed_kms": 175.8183968789892,
+      "flat_speed_wave10_anchor_kms": 175.82,
+      "lensing_mass_offset_if_half_dex": 0.6020599913279624,
+      "sqrt_pi_rs_over_RH_arcsec": 0.41540976116524214
+    },
+    "radius_excess": {
+      "earth": {
+        "compactness_2m_over_R": 1.3907049353349578e-09,
+        "leading_GM_over_3c2_metres": 0.001478342524676649,
+        "uniform_ball_excess_metres": 0.0014783425256018213
+      },
+      "sun": {
+        "compactness_2m_over_R": 4.245005140290714e-06,
+        "leading_GM_over_3c2_metres": 492.2083460167083,
+        "uniform_ball_excess_metres": 492.2092862588398
+      }
+    },
+    "reciprocity_inside_matter": {
+      "clock_times_radial_ruler_at_centre": 0.7549900398011133,
+      "clock_times_radial_ruler_at_surface_and_outside": 1.0,
+      "compactness_2m_over_R": 0.3,
+      "rows": [
+        {
+          "finite_difference_agrees_to_1e-7": true,
+          "matter_term": 0.04996819015321478,
+          "r_over_R": 0.1
+        },
+        {
+          "finite_difference_agrees_to_1e-7": true,
+          "matter_term": 0.15238310943556077,
+          "r_over_R": 0.3
+        },
+        {
+          "finite_difference_agrees_to_1e-7": true,
+          "matter_term": 0.26289945566555856,
+          "r_over_R": 0.5
+        },
+        {
+          "finite_difference_agrees_to_1e-7": true,
+          "matter_term": 0.38951825224101927,
+          "r_over_R": 0.7
+        },
+        {
+          "finite_difference_agrees_to_1e-7": true,
+          "matter_term": 0.5459021511842848,
+          "r_over_R": 0.9
+        }
+      ]
+    },
+    "shapiro_delay": {
+      "clock_half_one_way_microseconds": 61.80993461303229,
+      "geometry": "Earth to Mars at superior conjunction, ray grazing the solar limb",
+      "ruler_half_one_way_microseconds": 61.80993461303229,
+      "total_one_way_microseconds": 123.61986922606458,
+      "total_round_trip_microseconds": 247.23973845212916
+    },
+    "sun_limb": {
+      "clock only arcsec": 0.8755980820436025,
+      "clock_only_over_full": 0.4999985413588068,
+      "exponential arcsec": 1.7512020026591328,
+      "first_order_full_arcsec": 1.7511903255599846,
+      "full (clock and ruler) arcsec": 1.7512012728358333,
+      "impact_parameter_over_m": 471141.9501044544,
+      "m_sun_metres": 1476.6250380501249,
+      "ruler only arcsec": 0.8755973522249056,
+      "ruler_only_over_full": 0.4999981246056282,
+      "second_order_full_arcsec": 1.751201272751684
+    },
+    "two_charts_one_bending_angle": [
+      {
+        "bending_geodesic_rad": 1.014875432217571,
+        "bending_medium_rad": 1.014875432217571,
+        "closest_approach_over_m": 6.0,
+        "impact_parameter_over_m": 7.3484692283495345,
+        "same_bending_to_1e-12": true,
+        "same_impact_parameter_to_1e-12": true,
+        "weak_field_series_fourth_order_rad": 0.9283485399562549
+      },
+      {
+        "bending_geodesic_rad": 0.5002356566077913,
+        "bending_medium_rad": 0.5002356566077911,
+        "closest_approach_over_m": 10.0,
+        "impact_parameter_over_m": 11.180339887498949,
+        "same_bending_to_1e-12": true,
+        "same_impact_parameter_to_1e-12": true,
+        "weak_field_series_fourth_order_rad": 0.49343405600514584
+      },
+      {
+        "bending_geodesic_rad": 0.14266625857277684,
+        "bending_medium_rad": 0.14266625857277684,
+        "closest_approach_over_m": 30.0,
+        "geodesic_minus_series_over_fifth_power": 834.7579197256917,
+        "impact_parameter_over_m": 31.05295017040594,
+        "same_bending_to_1e-12": true,
+        "same_impact_parameter_to_1e-12": true,
+        "weak_field_series_fourth_order_rad": 0.14263734869763225
+      },
+      {
+        "bending_geodesic_rad": 0.04079561289280329,
+        "bending_medium_rad": 0.04079561289280329,
+        "closest_approach_over_m": 100.0,
+        "geodesic_minus_series_over_fifth_power": 749.2511772516219,
+        "impact_parameter_over_m": 101.01525445522107,
+        "same_bending_to_1e-12": true,
+        "same_impact_parameter_to_1e-12": true,
+        "weak_field_series_fourth_order_rad": 0.0407955416579354
+      },
+      {
+        "bending_geodesic_rad": 0.0004000778268332408,
+        "bending_medium_rad": 0.00040007782683324064,
+        "closest_approach_over_m": 10000.0,
+        "impact_parameter_over_m": 10001.000150025004,
+        "same_bending_to_1e-12": true,
+        "same_impact_parameter_to_1e-12": true,
+        "weak_field_series_fourth_order_rad": 0.000400077826833234
+      },
+      {
+        "bending_geodesic_rad": 8.49004533415939e-06,
+        "bending_medium_rad": 8.490045334159392e-06,
+        "closest_approach_over_m": 471141.9501044545,
+        "impact_parameter_over_m": 471142.95010763826,
+        "same_bending_to_1e-12": true,
+        "same_impact_parameter_to_1e-12": true,
+        "weak_field_series_fourth_order_rad": 8.490045334159395e-06
+      }
+    ]
+  },
+  "status": {
+    "E1_index_factorises_into_equal_first_order_halves": "PASS",
+    "E2_eliminating_the_potential_gives_negative_mass_mass_form": "PASS",
+    "F1_wave3_lensing_bins_sit_on_kinematic_relation_not_0.60_dex_off": "PASS",
+    "N1_medium_and_geodesic_bending_agree": "PASS",
+    "N2_weak_field_series_matches_through_fourth_order": "PASS",
+    "N3_each_half_gives_half_the_solar_bending": "PASS",
+    "N4_critical_impact_parameters_match_closed_forms": "PASS",
+    "N5_radius_excess_is_GM_over_3c2_to_leading_order": "PASS",
+    "N6_flat_speed_reproduces_wave10_anchor": "PASS",
+    "N7_reciprocity_defect_equals_matter_term": "PASS"
+  }
+}

@@ -1,0 +1,243 @@
+"""Negative controls for probe.py: each check is shown to fail when its premise is broken."""
+import contextlib
+import copy
+import hashlib
+import io
+import json
+import math
+import sys
+import tempfile
+import unittest
+from fractions import Fraction
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import probe  # noqa: E402
+
+
+class Baseline(unittest.TestCase):
+    def test_ten_checks_pass(self):
+        status = probe.build()['status']
+        self.assertEqual(len(status), 10)
+        self.assertEqual(set(status.values()), {'PASS'})
+
+    def test_saved_results_match(self):
+        payload = probe.build()
+        saved = json.loads(probe.RESULTS.read_text(encoding='utf-8'))
+        for key in ('exact', 'status', 'inputs', 'numerical'):
+            probe.close(payload[key], saved[key], key)
+
+    def test_check_mode_exit_code(self):
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            self.assertEqual(probe.main(['--check']), 0)
+        self.assertEqual(out.getvalue(), 'PASS 10 checks; results.json matches\n')
+
+
+class Tampering(unittest.TestCase):
+    def setUp(self):
+        self.payload = probe.build()
+
+    def test_changed_float_is_refused(self):
+        other = copy.deepcopy(self.payload['numerical'])
+        other['sun_limb']['full (clock and ruler) arcsec'] *= 1 + 1e-6
+        with self.assertRaises(probe.ProbeError):
+            probe.close(self.payload['numerical'], other, 'numerical')
+
+    def test_changed_fraction_is_refused(self):
+        other = copy.deepcopy(self.payload['exact'])
+        other['index_algebra']['index_series_in_m_over_rho'][2] = '7/5'
+        with self.assertRaises(probe.ProbeError):
+            probe.close(self.payload['exact'], other, 'exact')
+
+    def test_missing_key_is_refused(self):
+        other = copy.deepcopy(self.payload['status'])
+        other.pop('E1_index_factorises_into_equal_first_order_halves')
+        with self.assertRaises(probe.ProbeError):
+            probe.close(self.payload['status'], other, 'status')
+
+    def test_bool_does_not_pass_as_number(self):
+        with self.assertRaises(probe.ProbeError):
+            probe.close(1.0, True, 'x')
+        with self.assertRaises(probe.ProbeError):
+            probe.close(True, 1, 'x')
+
+    def test_failed_status_gives_exit_code_one(self):
+        original = probe.MEDIA['full (clock and ruler)']
+        probe.MEDIA['full (clock and ruler)'] = probe.MEDIA['clock only']
+        err = io.StringIO()
+        try:
+            with contextlib.redirect_stderr(err):
+                self.assertEqual(probe.main(['--check']), 1)
+        finally:
+            probe.MEDIA['full (clock and ruler)'] = original
+        self.assertTrue(err.getvalue().startswith('FAIL checks failed: N1_'))
+
+
+class BrokenPremises(unittest.TestCase):
+    def swap(self, name, value):
+        original = getattr(probe, name)
+        setattr(probe, name, value)
+        self.addCleanup(setattr, probe, name, original)
+
+    def test_one_half_medium_fails_against_the_geodesic(self):
+        for half in ('clock only', 'ruler only'):
+            media = dict(probe.MEDIA)
+            media['full (clock and ruler)'] = probe.MEDIA[half]
+            self.swap('MEDIA', media)
+            status = probe.build()['status']
+            self.assertEqual(status['N1_medium_and_geodesic_bending_agree'], 'FAIL')
+            self.assertEqual(status['N3_each_half_gives_half_the_solar_bending'], 'FAIL')
+
+    def test_exponential_medium_fails_against_the_geodesic(self):
+        media = dict(probe.MEDIA)
+        media['full (clock and ruler)'] = probe.MEDIA['exponential']
+        self.swap('MEDIA', media)
+        status = probe.build()['status']
+        self.assertEqual(status['N1_medium_and_geodesic_bending_agree'], 'FAIL')
+        self.assertEqual(status['N4_critical_impact_parameters_match_closed_forms'], 'FAIL')
+
+    def test_half_response_lensing_bins_fail(self):
+        kids, sparc = probe.wave3_bins()
+        halved = [(lmb, v / math.sqrt(2.0), sv / math.sqrt(2.0)) for lmb, v, sv in kids]
+        self.swap('wave3_bins', lambda: (halved, sparc))
+        result = probe.empirical_galactic_half_test()
+        for case in result['cases'].values():
+            self.assertAlmostEqual(case['bending_fraction_(1+gamma)/2'] /
+                                   self.reference[case['kinematic_bins']], 0.5, places=9)
+        status = probe.build()['status']
+        self.assertEqual(status['F1_wave3_lensing_bins_sit_on_kinematic_relation_not_0.60_dex_off'], 'FAIL')
+
+    def setUp(self):
+        cases = probe.empirical_galactic_half_test()['cases'].values()
+        self.reference = {c['kinematic_bins']: c['bending_fraction_(1+gamma)/2'] for c in cases}
+
+    def test_changed_wave3_source_is_refused(self):
+        self.swap('WAVE3_SHA256', '0' * 64)
+        with self.assertRaises(probe.ProbeError):
+            probe.wave3_bins()
+
+    def test_flipped_field_sign_gives_repulsion_and_fails(self):
+        lap, idx = probe.grid_laplacian(3)
+        flipped = [[-v for v in row] for row in lap]
+        self.swap('grid_laplacian', lambda side: (flipped, idx))
+        result = probe.exact_schur_elimination()
+        self.assertFalse(result['all_mass_mass_entries_negative'])
+        self.assertEqual(result['inertia_field_block_plus_minus_zero'], [0, 27, 0])
+        self.assertEqual(result['inertia_eliminated_form_plus_minus_zero'], [27, 0, 0])
+        status = probe.build()['status']
+        self.assertEqual(status['E2_eliminating_the_potential_gives_negative_mass_mass_form'], 'FAIL')
+
+    def test_indefinite_matrix_inertia(self):
+        self.assertEqual(probe.inertia_by_descartes([[0, 1], [1, 0]]), [1, 1, 0])
+        self.assertEqual(probe.inertia_by_descartes([[2, 0, 0], [0, 0, 0], [0, 0, -3]]), [1, 1, 1])
+
+    def test_reciprocity_needs_the_pressure_term(self):
+        original = probe.numerical_reciprocity
+        self.swap('numerical_reciprocity', lambda: original(include_pressure=False))
+        self.assertEqual(probe.build()['status']['N7_reciprocity_defect_equals_matter_term'], 'FAIL')
+
+    def test_wrong_polynomial_product_fails_the_index_algebra(self):
+        original = probe.pmul
+
+        def off_by_one(a, b):
+            out = original(a, b)
+            return [out[0] + 1] + out[1:]
+
+        self.swap('pmul', off_by_one)
+        status = probe.build()['status']
+        self.assertEqual(status['E1_index_factorises_into_equal_first_order_halves'], 'FAIL')
+
+    def test_shifted_bending_angle_fails_the_series_check(self):
+        original = probe.deflection_geodesic
+        self.swap('deflection_geodesic', lambda r0: original(r0) * (1 + 1e-6))
+        status = probe.build()['status']
+        self.assertEqual(status['N2_weak_field_series_matches_through_fourth_order'], 'FAIL')
+        self.assertEqual(status['N1_medium_and_geodesic_bending_agree'], 'FAIL')
+
+    def test_wrong_flat_speed_anchor_fails(self):
+        self.swap('A0_WAVE10', 1.0e-10)
+        self.assertEqual(probe.build()['status']['N6_flat_speed_reproduces_wave10_anchor'], 'FAIL')
+
+    def test_radius_excess_needs_the_right_coefficient(self):
+        out = probe.numerical_radius_excess()
+        out['earth']['leading_GM_over_3c2_metres'] *= 3.0 / 2.0      # GM/(2c^2) instead
+        self.swap('numerical_radius_excess', lambda: out)
+        self.assertEqual(probe.build()['status']['N5_radius_excess_is_GM_over_3c2_to_leading_order'], 'FAIL')
+
+
+class Guards(unittest.TestCase):
+    """Each refusal in probe.py is reached by an input that must be refused."""
+
+    def swap(self, name, value):
+        original = getattr(probe, name)
+        setattr(probe, name, value)
+        self.addCleanup(setattr, probe, name, original)
+
+    def test_series_division_needs_a_constant_term(self):
+        with self.assertRaises(probe.ProbeError):
+            probe.series_div([Fraction(1)], [Fraction(0), Fraction(1)], 3)
+
+    def test_singular_matrix_is_refused(self):
+        with self.assertRaises(probe.ProbeError):
+            probe.inverse_exact([[1, 2], [2, 4]])
+
+    def test_characteristic_polynomial_needs_integers(self):
+        with self.assertRaises(probe.ProbeError):
+            probe.charpoly_int([[0.5]])
+
+    def test_inertia_refuses_complex_spectrum(self):
+        with self.assertRaises(probe.ProbeError):
+            probe.inertia_by_descartes([[0, 1], [-1, 0]])
+
+    def test_integer_matrix_refuses_fractions(self):
+        self.assertEqual(probe.integer_matrix([[Fraction(4, 2)]]), [[2]])
+        with self.assertRaises(probe.ProbeError):
+            probe.integer_matrix([[Fraction(1, 2)]])
+
+    def test_impact_parameter_bracket_is_open(self):
+        name = 'full (clock and ruler)'
+        inner = probe.impact_parameter_medium(name, 1e-2)
+        outer = probe.impact_parameter_medium(name, 1e-14)
+        for bad in (10.0, inner, outer, 2 * outer):
+            with self.assertRaises(probe.ProbeError):
+                probe.x0_for_impact(name, bad)
+        x0 = probe.x0_for_impact(name, 1000.0)
+        self.assertAlmostEqual(probe.impact_parameter_medium(name, x0) / 1000.0, 1.0, places=12)
+
+    def test_source_without_bin_tables_is_refused(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            stub = Path(tmp) / 'stub.py'
+            stub.write_bytes(b'KIDS_WL_ALL_1000KPC = [(10.0, 100.0, 5.0)]\n')
+            self.swap('WAVE3', stub)
+            self.swap('WAVE3_SHA256', hashlib.sha256(stub.read_bytes()).hexdigest())
+            with self.assertRaises(probe.ProbeError):
+                probe.wave3_bins()
+
+    def test_comparison_refuses_length_and_type_changes(self):
+        with self.assertRaises(probe.ProbeError):
+            probe.close([1.0, 2.0], [1.0], 'x')
+        with self.assertRaises(probe.ProbeError):
+            probe.close('1', 1, 'x')
+        with self.assertRaises(probe.ProbeError):
+            probe.close(1.0, 1.0 + 1e-8, 'x')
+
+    def test_comparison_tolerance_is_inclusive(self):
+        probe.close(0.0, probe.ABS_TOL, 'x')
+        probe.close(1.0, 1.0 + 1e-12, 'x')
+
+    def run_parity(self, parity):
+        self.swap('aletheia_parity', lambda root: parity)
+        out, err = io.StringIO(), io.StringIO()
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            return probe.main(['--check', '--aletheia-root', 'unused'])
+
+    def test_parity_replay_must_match(self):
+        good = {'schur_pushforward_matches': True, 'krein_inertia_plus_zero_minus': [27, 0, 27]}
+        self.assertEqual(self.run_parity(good), 0)
+        self.assertEqual(self.run_parity(dict(good, schur_pushforward_matches=False)), 1)
+        self.assertEqual(self.run_parity(dict(good, krein_inertia_plus_zero_minus=[27, 27, 0])), 1)
+
+
+if __name__ == '__main__':
+    unittest.main()

@@ -299,7 +299,7 @@ python3 -I -B -W error research/matter-gravity-spacetime-20261208/probe.py --che
 
 Each prints `PASS 20 checks; results.json matches`. Without `--check` the probe rewrites `results.json`. The `exact` block (checks `E1`, `E2`) uses only `int` and `Fraction` and is compared exactly; the `numerical` block is deterministic `float64` quadrature compared at relative tolerance `1e-9`. The probe reads the Wave 3 bin tables through Python's syntax tree after checking the file's SHA-256, and never runs that script.
 
-`test_probe.py` holds 50 tests, most of them negative controls. Each of the twenty checks is shown to fail when its premise is broken: a one-half medium against the geodesic, lensing speeds divided by `√2`, a flipped field sign (which gives repulsion), the reciprocity formula without its pressure term, a geodesic without its ruler term, a clock-rate source with the wrong pressure weight.
+`test_probe.py` holds 52 tests, most of them negative controls. Each of the twenty checks is shown to fail when its premise is broken: a one-half medium against the geodesic, lensing speeds divided by `√2`, a flipped field sign (which gives repulsion), the reciprocity formula without its pressure term, a geodesic without its ruler term, a clock-rate source with the wrong pressure weight.
 
 ```sh
 python3 -I -B research/matter-gravity-spacetime-20261208/test_probe.py
@@ -311,7 +311,7 @@ Optional replay against aletheia's operator calculus, given a checkout of `Found
 python3 -I -B research/matter-gravity-spacetime-20261208/probe.py --check --aletheia-root ../aletheia
 ```
 
-On 8 December 2026, against aletheia at `5fd1a24`, that replay passed, `aletheia audit-check` on this directory passed, and `aletheia mutate` on `probe.py` with `--guards require` killed 32 of 32 refusal-site mutants. Those three runs are not wired into CI.
+On 8 December 2026, against aletheia at `5fd1a24`, that replay passed, `aletheia audit-check` on this directory passed, and `aletheia mutate` on `probe.py` with `--guards require` killed 34 of 34 refusal-site mutants. Those three runs are not wired into CI.
 
 ## What this note does not claim
 

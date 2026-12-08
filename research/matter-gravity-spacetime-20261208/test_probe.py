@@ -267,6 +267,23 @@ class BrokenPremises(unittest.TestCase):
             self.swap('exact_vacuum_atom', lambda weight=weight: original(pressure_weight=weight))
             self.assertEqual(probe.build()['status'][self.E5], 'FAIL')
 
+    def test_neutral_radius_must_match_the_published_zero_gravity_radius(self):
+        numbers = probe.numerical_vacuum_atom_numbers()
+        self.assertAlmostEqual(numbers['ratio_to_radius_from_published_coefficient'] ** 3,
+                               numbers['vacuum_density_of_published_coefficient_kg_m3']
+                               / numbers['vacuum_density_here_kg_m3'], places=12)
+        for coefficient in (0.9e11, 0.9e13):
+            self.swap('ZERO_GRAVITY_MSUN_PER_MPC3', coefficient)
+            with self.assertRaises(probe.ProbeError):
+                probe.numerical_vacuum_atom_numbers()
+
+    def test_radius_agreement_stops_at_an_eighth(self):
+        probe.require_radii_agree(1.0625)
+        probe.require_radii_agree(0.9375)
+        for ratio in (1.125, 0.875):                      # exactly representable, so the boundary itself is tested
+            with self.assertRaises(probe.ProbeError):
+                probe.require_radii_agree(ratio)
+
     N12 = 'N12_gravitational_energy_is_negative_and_newtonian_in_the_weak_field'
 
     def test_weak_field_energy_needs_the_newtonian_three_fifths(self):

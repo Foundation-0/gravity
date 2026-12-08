@@ -680,8 +680,14 @@
       "uniform_star_time_mass_equals_space_mass_everywhere": true
     },
     "vacuum_atom_numbers": {
+      "mass_per_cubic_Mpc_msun": 722444874954.4556,
       "neutral_radius_Mpc": 0.43629695163271476,
       "newtonian_pull_there_m_s2": 4.3934993808581405e-14,
+      "published_mass_per_cubic_Mpc_msun": 900000000000.0,
+      "radius_from_published_coefficient_Mpc": 0.4054801330382267,
+      "ratio_to_radius_from_published_coefficient": 1.0760008101101781,
+      "vacuum_density_here_kg_m3": 5.8365138047112775e-27,
+      "vacuum_density_of_published_coefficient_kg_m3": 7.270952575546122e-27,
       "vacuum_push_there_m_s2": 4.3934993808581026e-14
     }
   },

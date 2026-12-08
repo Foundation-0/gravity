@@ -52,6 +52,7 @@ A0_WAVE10 = 1.20e-10
 MPC = 3.085677581491367e22
 H0_KMS_MPC = 67.4
 GALAXY_MB_MSUN = 6.0e10
+ZERO_GRAVITY_MSUN_PER_MPC3 = 0.9e12   # published mass per cubic Mpc of zero-gravity radius (COUNTERPARTS.md, sources)
 WAVE10_VFLAT_ANCHOR_KMS = 175.82
 ARCSEC = 180.0 * 3600.0 / math.pi
 STAR_KAPPA = 0.3                  # 2m/R of the uniform-density star used in N7, N8 and N9
@@ -881,16 +882,35 @@ def empirical_gravitational_susceptibility():
     }
 
 
+def require_radii_agree(ratio):
+    """Refuse a neutral radius that is an eighth or more away from the published zero-gravity radius."""
+    require(abs(ratio - 1.0) < 0.125, 'neutral radius is not within an eighth of the published zero-gravity radius')
+
+
 def numerical_vacuum_atom_numbers():
-    """Neutral radius of the Wave 10 galaxy's baryons in the Wave 11 cosmology with constant vacuum energy."""
+    """Neutral radius of the Wave 10 galaxy's baryons in the Wave 11 cosmology with constant vacuum energy.
+
+    Cross-check against the published zero-gravity radius, M = coefficient * R^3. The two radii differ by the cube
+    root of the ratio of the vacuum densities assumed, so they must agree to within an eighth.
+    """
     gm = G_WAVE10 * GALAXY_MB_MSUN * M_SUN_WAVE10
     h0 = 67.36 * 1000.0 / MPC
     vacuum_rate_sq = (1.0 - WAVE11_OMEGA_M) * h0 * h0
     neutral = (gm / vacuum_rate_sq) ** (1.0 / 3.0)
+    published = (GALAXY_MB_MSUN / ZERO_GRAVITY_MSUN_PER_MPC3) ** (1.0 / 3.0)
+    ratio = neutral / MPC / published
+    require_radii_agree(ratio)
+    density = 3.0 / (8.0 * math.pi)
     return {
         'neutral_radius_Mpc': neutral / MPC,
         'newtonian_pull_there_m_s2': gm / neutral ** 2,
         'vacuum_push_there_m_s2': vacuum_rate_sq * neutral,
+        'mass_per_cubic_Mpc_msun': GALAXY_MB_MSUN / (neutral / MPC) ** 3,
+        'published_mass_per_cubic_Mpc_msun': ZERO_GRAVITY_MSUN_PER_MPC3,
+        'radius_from_published_coefficient_Mpc': published,
+        'ratio_to_radius_from_published_coefficient': ratio,
+        'vacuum_density_here_kg_m3': density * vacuum_rate_sq / G_WAVE10,
+        'vacuum_density_of_published_coefficient_kg_m3': density * ZERO_GRAVITY_MSUN_PER_MPC3 * M_SUN_WAVE10 / MPC ** 3,
     }
 
 

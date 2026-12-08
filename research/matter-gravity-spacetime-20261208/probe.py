@@ -23,6 +23,11 @@ WL_SYSTEMATIC_DEX = 0.10          # the mass systematic wave3 assigns to lensing
 WAVE3_CERT = HERE.parents[1] / 'results' / 'wave3_empirical_certificates.json'
 WAVE3_CERT_SHA256 = 'a44b03375f26452e66aac5324199e41aeb77092c668dbc2adf0342caccb32a7c'
 HUBBLE_RATES_KMS_MPC = (67.4, 73.0)     # the two values this repository uses (C-07 and C-08)
+WAVE11_CERT = HERE.parents[1] / 'results' / 'wave11_machian_pairing_certificates.json'
+WAVE11_CERT_SHA256 = 'fed7d58b8959cc68073bbf2020c7dca895fb4bac0b07adb9d95c3bee56d1c94b'
+WAVE11_OMEGA_M = (0.02237 + 0.1200 + 0.00064) / 0.6736 ** 2      # as in wave11_machian_pairing_unification.py
+WAVE11_W0, WAVE11_WA = -0.75, -0.85                              # the inputs of C-29, not a fit
+HBAR = 6.62607015e-34 / (2 * math.pi)                            # exact in the SI since 2019
 SCALE_DIVISORS = (('c H0 / (2 pi)', 2 * math.pi),    # Milgrom's relation (C-07, C-18)
                   ('c H0 / 6', 6.0))                 # Verlinde (2017), Eq. 7.43
 REL_TOL = 1e-9
@@ -119,6 +124,57 @@ def exact_index_algebra():
         'index_series_in_m_over_rho': fr(n_series_u),
         'lapse_times_ruler_polynomial_in_x': fr(lapse_times_ruler),
         'checks': checks,
+    }
+
+
+def poly_add(a, b):
+    n = max(len(a), len(b))
+    return [(a[i] if i < len(a) else 0) + (b[i] if i < len(b) else 0) for i in range(n)]
+
+
+def poly_derivative(a):
+    return [k * c for k, c in enumerate(a)][1:] or [Fraction(0)]
+
+
+def poly_integral_unit(a):
+    """Integral over [0, 1]."""
+    return sum(Fraction(c) / (k + 1) for k, c in enumerate(a))
+
+
+def proper_time_gain(height):
+    """Extra proper time of a clock on the path h(t), 0 <= t <= 1, over one left on the ground.
+
+    Uniform field, first order, units g = T = c = 1: gain = integral of (h - h'^2 / 2). The first
+    term is the faster clock rate higher up; the second is the slowing due to speed.
+    """
+    speed = poly_derivative(height)
+    return poly_integral_unit(height) - poly_integral_unit(pmul(speed, speed)) / 2
+
+
+def exact_proper_time_principle():
+    """Free fall is the path of greatest proper time; no force term is used."""
+    one = Fraction(1)
+    free_fall = [Fraction(0), Fraction(1, 2), Fraction(-1, 2)]            # h = t (1 - t) / 2, h'' = -1
+    best = proper_time_gain(free_fall)
+    scaled = {str(k): str(proper_time_gain([k * c for c in free_fall]))
+              for k in (Fraction(0), Fraction(1, 2), Fraction(9, 10), Fraction(11, 10), Fraction(3, 2), Fraction(2))}
+    eps = Fraction(1, 7)
+    second_variation = {}
+    first_variation_vanishes = True
+    for power in (1, 2, 3, 4):
+        bump = pmul([Fraction(0)] * power + [one], [one, -one])        # t^power (1 - t), zero at both ends
+        up = proper_time_gain(poly_add(free_fall, [eps * c for c in bump]))
+        down = proper_time_gain(poly_add(free_fall, [-eps * c for c in bump]))
+        bump_speed = poly_derivative(bump)
+        loss = eps * eps * poly_integral_unit(pmul(bump_speed, bump_speed)) / 2
+        first_variation_vanishes = first_variation_vanishes and up == down == best - loss
+        second_variation[f't^{power} (1 - t)'] = str(-loss)
+    return {
+        'gain_on_free_fall_path_in_units_g2_T3_over_c2': str(best),
+        'gain_on_rescaled_paths': scaled,
+        'free_fall_beats_every_rescaled_path': all(Fraction(v) < best for v in scaled.values()),
+        'first_variation_vanishes_and_second_is_negative': first_variation_vanishes,
+        'change_for_perturbations_of_size_1_over_7': second_variation,
     }
 
 
@@ -563,6 +619,146 @@ def numerical_clock_rate_field_equation(pressure_weight=3.0):
     return {'compactness_2m_over_R': STAR_KAPPA, 'rows': rows}
 
 
+def integrate_polytrope(pressure_weight=3.0, k_eos=1.0, rho_centre=0.1, step=2.0e-4, max_steps=1000000):
+    """Static star with p = k rho^2, units G = c = 1. Returns the surface state and the track.
+
+    y = (space mass m, density rho, log of unnormalised clock rate nu, time-mass integral I), where
+    dI/dr = 4 pi r^2 (rho + w p) exp(nu) S and w = 3 is what the clock-rate field equation requires.
+    """
+    def rhs(r, y):
+        m, rho, nu, _ = y
+        pressure = k_eos * rho * rho
+        grav = (m + 4 * math.pi * r ** 3 * pressure) / (r * (r - 2 * m))
+        return (4 * math.pi * r * r * rho, -(1 + k_eos * rho) * grav / (2 * k_eos), grav,
+                4 * math.pi * r * r * (rho + pressure_weight * pressure) * math.exp(nu) * math.sqrt(r / (r - 2 * m)))
+
+    def advance(r, y, h):
+        k1 = rhs(r, y)
+        k2 = rhs(r + h / 2, tuple(a + h / 2 * b for a, b in zip(y, k1)))
+        k3 = rhs(r + h / 2, tuple(a + h / 2 * b for a, b in zip(y, k2)))
+        k4 = rhs(r + h, tuple(a + h * b for a, b in zip(y, k3)))
+        return tuple(a + h / 6 * (b + 2 * c + 2 * d + e) for a, b, c, d, e in zip(y, k1, k2, k3, k4))
+
+    r = step * 1e-3
+    p_centre = k_eos * rho_centre ** 2
+    y = (4 * math.pi / 3 * rho_centre * r ** 3, rho_centre, 0.0,
+         4 * math.pi / 3 * (rho_centre + pressure_weight * p_centre) * r ** 3)
+    track = [(r,) + y]
+    for _ in range(max_steps):
+        trial = advance(r, y, step)
+        if trial[1] <= 0:                                        # the surface lies inside this step
+            lo, hi = 0.0, step
+            for _ in range(80):
+                mid = 0.5 * (lo + hi)
+                if advance(r, y, mid)[1] > 0:
+                    lo = mid
+                else:
+                    hi = mid
+            return r + lo, advance(r, y, lo), track
+        r, y = r + step, trial
+        track.append((r,) + y)
+    raise ProbeError('integrate_polytrope: no surface found')
+
+
+def numerical_two_masses(pressure_weight=3.0):
+    """Mass read from space (ruler excess) against mass read from time (flux of clock-rate slope)."""
+    radius, (mass, _, nu_surface, integral), track = integrate_polytrope(pressure_weight)
+    norm = math.sqrt(1 - 2 * mass / radius) / math.exp(nu_surface)     # clock rate matches the exterior
+    time_mass = norm * integral
+    rows = []
+    for fraction in (0.25, 0.5, 0.75):
+        r, m, rho, nu, running = track[int(fraction * len(track))]
+        pressure = rho * rho
+        clock, ruler = norm * math.exp(nu), math.sqrt(r / (r - 2 * m))
+        flux_form = clock * ruler * (m + 4 * math.pi * r ** 3 * pressure)
+        rows.append({
+            'r_over_R': r / radius,
+            'clock_rate_times_radial_ruler': clock * ruler,
+            'time_mass_over_space_mass': norm * running / m,
+            'integral_and_flux_forms_agree_to_1e-9': abs(norm * running - flux_form) < 1e-9 * m,
+        })
+    b_surf = math.sqrt(1 - STAR_KAPPA)
+    uniform = []
+    for r in (0.25, 0.5, 0.75):                                  # uniform star: m_S = kappa r^3 / 2, R = 1
+        a = math.sqrt(1 - STAR_KAPPA * r * r)
+        m_s = STAR_KAPPA * r ** 3 / 2
+        pressure = 3 * STAR_KAPPA / (8 * math.pi) * (a - b_surf) / (3 * b_surf - a)
+        uniform.append((3 * b_surf - a) / (2 * a) * (m_s + 4 * math.pi * r ** 3 * pressure) / m_s)
+    return {
+        'star': 'p = rho^2, central density 0.1, units G = c = 1',
+        'compactness_2M_over_R': 2 * mass / radius,
+        'space_mass_at_surface': mass,
+        'time_mass_at_surface': time_mass,
+        'masses_agree_at_surface_to_1e-10': abs(time_mass / mass - 1) < 1e-10,
+        'inside': rows,
+        'uniform_star_time_mass_equals_space_mass_everywhere': all(abs(v - 1) < 1e-12 for v in uniform),
+    }
+
+
+def numerical_cosmic_time_imprint(pressure_weight=3.0):
+    """Expansion speeds up or slows down with the sign of the sum of (rho + 3 p) over all components."""
+    raw = WAVE11_CERT.read_bytes()
+    require(hashlib.sha256(raw).hexdigest() == WAVE11_CERT_SHA256,
+            'wave11 certificate differs from the pinned file')
+    stored = json.loads(raw)['claim_c29_zero_energy_and_desi_turnaround']
+    omega_m, omega_de = WAVE11_OMEGA_M, 1.0 - WAVE11_OMEGA_M
+
+    def cpl_imprint(a):
+        w = WAVE11_W0 + WAVE11_WA * (1.0 - a)
+        density = a ** (-3.0 * (1.0 + WAVE11_W0 + WAVE11_WA)) * math.exp(3.0 * WAVE11_WA * (a - 1.0))
+        return omega_m / a ** 3 + omega_de * density * (1.0 + pressure_weight * w)
+
+    def root(lo, hi):
+        for _ in range(200):
+            mid = 0.5 * (lo + hi)
+            if (cpl_imprint(mid) > 0) == (cpl_imprint(lo) > 0):
+                lo = mid
+            else:
+                hi = mid
+        return 0.5 * (lo + hi)
+
+    signs = [int(math.copysign(1, cpl_imprint(a))) for a in (0.2, 1.0, 2.5)]
+    require(signs == [1, -1, 1], 'numerical_cosmic_time_imprint: expected slowing, speeding, slowing')
+    a_onset_lcdm = (omega_m / ((pressure_weight - 1.0) * omega_de)) ** (1.0 / 3.0)
+    return {
+        'time_imprint_per_unit_space_imprint': {'cold matter': 1.0, 'radiation': 1.0 + pressure_weight / 3.0,
+                                                'vacuum energy': 1.0 - pressure_weight},
+        'omega_matter': omega_m,
+        'constant_vacuum': {
+            'net_imprint_today': omega_m + (1.0 - pressure_weight) * omega_de,
+            'deceleration_parameter_today': 0.5 * (omega_m + (1.0 - pressure_weight) * omega_de),
+            'speed_up_began_at_scale_factor': a_onset_lcdm,
+            'speed_up_began_at_redshift': 1.0 / a_onset_lcdm - 1.0,
+        },
+        'c29_inputs_w0_wa': [WAVE11_W0, WAVE11_WA],
+        'c29_inputs': {
+            'net_imprint_today': cpl_imprint(1.0),
+            'deceleration_parameter_today': 0.5 * cpl_imprint(1.0),
+            'speed_up_began_at_scale_factor': root(0.2, 1.0),
+            'slow_down_resumes_at_scale_factor': root(1.0, 2.5),
+            'wave11_certificate_slow_down_scale_factor': stored['future_deceleration_onset_scale_factor_a_slow'],
+            'dark_component_alone_changes_sign_at_scale_factor': 1.0 + (WAVE11_W0 + 1.0 / pressure_weight) / WAVE11_WA,
+        },
+    }
+
+
+def numerical_matter_time_numbers():
+    """Illustrative magnitudes. The last block is an identity in which hbar cancels (compare C-18)."""
+    g = GM_EARTH / R_EARTH ** 2
+    mass_earth = GM_EARTH / G_WAVE10
+    planck_time_sq = G_WAVE10 * HBAR / C ** 5
+    compton_rate = mass_earth * C * C / HBAR
+    light_time = R_EARTH / C
+    return {
+        'thrown_clock_gain_seconds_for_one_second_flight': g * g / (24 * C * C),
+        'planck_time_seconds': math.sqrt(planck_time_sq),
+        'earth_compton_angular_rate_per_second': compton_rate,
+        'earth_radius_light_time_seconds': light_time,
+        'clock_slowing_from_time_units_alone': planck_time_sq * compton_rate / light_time,
+        'clock_slowing_GM_over_R_c2': GM_EARTH / (R_EARTH * C * C),
+    }
+
+
 def speed_addition_trial(gm, h0, radius_kpc=10.0):
     """A trial that fails: add the fall speed toward a mass and the Hubble flow as speeds.
 
@@ -720,7 +916,8 @@ def empirical_galactic_half_test():
 # --------------------------------------------------------------------- assembly
 
 def build():
-    exact = {'index_algebra': exact_index_algebra(), 'schur_elimination': exact_schur_elimination()}
+    exact = {'index_algebra': exact_index_algebra(), 'schur_elimination': exact_schur_elimination(),
+             'proper_time_principle': exact_proper_time_principle()}
     numerical = {
         'two_charts_one_bending_angle': numerical_two_charts(),
         'sun_limb': numerical_sun(),
@@ -734,6 +931,9 @@ def build():
         'time_gravity_circle': numerical_time_gravity_circle(),
         'clock_rate_field_equation': numerical_clock_rate_field_equation(),
         'force_free_numbers': numerical_force_free_numbers(),
+        'two_masses': numerical_two_masses(),
+        'cosmic_time_imprint': numerical_cosmic_time_imprint(),
+        'matter_time_numbers': numerical_matter_time_numbers(),
     }
     status = verdicts(exact, numerical)
     return {
@@ -747,6 +947,7 @@ def build():
             'gauss_legendre_nodes': len(GL_NODES),
             'wave3_source_sha256': WAVE3_SHA256, 'lensing_mass_systematic_dex': WL_SYSTEMATIC_DEX,
             'wave3_certificate_sha256': WAVE3_CERT_SHA256, 'hubble_rates_km_s_Mpc': list(HUBBLE_RATES_KMS_MPC),
+            'wave11_certificate_sha256': WAVE11_CERT_SHA256, 'hbar_J_s': HBAR,
         },
         'exact': exact,
         'numerical': numerical,
@@ -768,6 +969,9 @@ def verdicts(exact, numerical):
     rec = numerical['reciprocity_inside_matter']
     exc = numerical['radius_excess']
     scale = numerical['scale_from_hubble_rate_wave3_bins']
+    proper = exact['proper_time_principle']
+    masses = numerical['two_masses']
+    cosmic = numerical['cosmic_time_imprint']
     return {
         'E1_index_factorises_into_equal_first_order_halves': ok(all(alg.values())),
         'E2_eliminating_the_potential_gives_negative_mass_mass_form': ok(
@@ -775,6 +979,21 @@ def verdicts(exact, numerical):
             and sch['inertia_field_block_plus_minus_zero'] == [nodes, 0, 0]
             and sch['inertia_eliminated_form_plus_minus_zero'] == [0, nodes, 0]
             and sch['inertia_joint_form_plus_minus_zero'] == [nodes, nodes, 0]),
+        'E3_free_fall_is_the_path_of_greatest_proper_time': ok(
+            proper['gain_on_free_fall_path_in_units_g2_T3_over_c2'] == '1/24'
+            and proper['free_fall_beats_every_rescaled_path']
+            and proper['first_variation_vanishes_and_second_is_negative']),
+        'N10_mass_read_from_time_equals_mass_read_from_space': ok(
+            masses['masses_agree_at_surface_to_1e-10']
+            and all(r['integral_and_flux_forms_agree_to_1e-9'] for r in masses['inside'])
+            and all(r['time_mass_over_space_mass'] < 0.999 for r in masses['inside'])
+            and masses['uniform_star_time_mass_equals_space_mass_everywhere']),
+        'N11_expansion_changes_pace_where_the_matter_time_imprint_changes_sign': ok(
+            abs(cosmic['c29_inputs']['slow_down_resumes_at_scale_factor']
+                - cosmic['c29_inputs']['wave11_certificate_slow_down_scale_factor']) < 5e-5
+            and cosmic['constant_vacuum']['net_imprint_today'] < cosmic['c29_inputs']['net_imprint_today'] < 0
+            and abs(cosmic['time_imprint_per_unit_space_imprint']['radiation'] - 2.0) < 1e-12
+            and abs(cosmic['time_imprint_per_unit_space_imprint']['vacuum energy'] + 2.0) < 1e-12),
         'N1_medium_and_geodesic_bending_agree': ok(
             all(r['same_bending_to_1e-12'] and r['same_impact_parameter_to_1e-12'] for r in charts)),
         'N2_weak_field_series_matches_through_fourth_order': ok(

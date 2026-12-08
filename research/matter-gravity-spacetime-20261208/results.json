@@ -46,6 +46,25 @@
         "0"
       ]
     },
+    "proper_time_principle": {
+      "change_for_perturbations_of_size_1_over_7": {
+        "t^1 (1 - t)": "-1/294",
+        "t^2 (1 - t)": "-1/735",
+        "t^3 (1 - t)": "-3/3430",
+        "t^4 (1 - t)": "-2/3087"
+      },
+      "first_variation_vanishes_and_second_is_negative": true,
+      "free_fall_beats_every_rescaled_path": true,
+      "gain_on_free_fall_path_in_units_g2_T3_over_c2": "1/24",
+      "gain_on_rescaled_paths": {
+        "0": "0",
+        "1/2": "1/32",
+        "11/10": "33/800",
+        "2": "0",
+        "3/2": "1/32",
+        "9/10": "33/800"
+      }
+    },
     "schur_elimination": {
       "all_mass_mass_entries_negative": true,
       "grid": "3x3x3 cubic grid, potential grounded on the boundary",
@@ -86,12 +105,14 @@
     "c_m_per_s": 299792458.0,
     "galaxy_baryonic_mass_msun": 60000000000.0,
     "gauss_legendre_nodes": 160,
+    "hbar_J_s": 1.0545718176461565e-34,
     "hubble_rates_km_s_Mpc": [
       67.4,
       73.0
     ],
     "lensing_mass_systematic_dex": 0.1,
     "mars_orbit_au": 1.523679,
+    "wave11_certificate_sha256": "fed7d58b8959cc68073bbf2020c7dca895fb4bac0b07adb9d95c3bee56d1c94b",
     "wave3_certificate_sha256": "a44b03375f26452e66aac5324199e41aeb77092c668dbc2adf0342caccb32a7c",
     "wave3_source_sha256": "b60038ff0cec5f2ff108c98b8db04420dbc564abde4350482c225fc4a4d343ba"
   },
@@ -131,6 +152,32 @@
           "r_over_R": 3.0
         }
       ]
+    },
+    "cosmic_time_imprint": {
+      "c29_inputs": {
+        "dark_component_alone_changes_sign_at_scale_factor": 1.4901960784313726,
+        "deceleration_parameter_today": -0.270419562029948,
+        "net_imprint_today": -0.540839124059896,
+        "slow_down_resumes_at_scale_factor": 1.389737985634878,
+        "speed_up_began_at_scale_factor": 0.5643568769963594,
+        "wave11_certificate_slow_down_scale_factor": 1.3897
+      },
+      "c29_inputs_w0_wa": [
+        -0.75,
+        -0.85
+      ],
+      "constant_vacuum": {
+        "deceleration_parameter_today": -0.5272260827065973,
+        "net_imprint_today": -1.0544521654131946,
+        "speed_up_began_at_redshift": 0.6318522766804093,
+        "speed_up_began_at_scale_factor": 0.6128005667487544
+      },
+      "omega_matter": 0.3151826115289352,
+      "time_imprint_per_unit_space_imprint": {
+        "cold matter": 1.0,
+        "radiation": 2.0,
+        "vacuum energy": -2.0
+      }
     },
     "critical_impact_parameter": {
       "exponential_index_closed_form_2e": 5.43656365691809,
@@ -197,6 +244,14 @@
       "flat_speed_wave10_anchor_kms": 175.82,
       "lensing_mass_offset_if_half_dex": 0.6020599913279624,
       "sqrt_pi_rs_over_RH_arcsec": 0.41540976116524214
+    },
+    "matter_time_numbers": {
+      "clock_slowing_GM_over_R_c2": 6.953524676674789e-10,
+      "clock_slowing_from_time_units_alone": 6.953524676674789e-10,
+      "earth_compton_angular_rate_per_second": 5.089759378781444e+75,
+      "earth_radius_light_time_seconds": 0.021275051555833337,
+      "planck_time_seconds": 5.391246448313605e-44,
+      "thrown_clock_gain_seconds_for_one_second_flight": 4.4509992013265983e-17
     },
     "radius_excess": {
       "earth": {
@@ -422,13 +477,44 @@
         "same_impact_parameter_to_1e-12": true,
         "weak_field_series_fourth_order_rad": 8.490045334159395e-06
       }
-    ]
+    ],
+    "two_masses": {
+      "compactness_2M_over_R": 0.26954510654058583,
+      "inside": [
+        {
+          "clock_rate_times_radial_ruler": 0.7389564538146635,
+          "integral_and_flux_forms_agree_to_1e-9": true,
+          "r_over_R": 0.2499792044082925,
+          "time_mass_over_space_mass": 0.9305857030972274
+        },
+        {
+          "clock_rate_times_radial_ruler": 0.8315393723412227,
+          "integral_and_flux_forms_agree_to_1e-9": true,
+          "r_over_R": 0.49995821593151385,
+          "time_mass_over_space_mass": 0.9616847895550199
+        },
+        {
+          "clock_rate_times_radial_ruler": 0.9469200660605136,
+          "integral_and_flux_forms_agree_to_1e-9": true,
+          "r_over_R": 0.7499372274547351,
+          "time_mass_over_space_mass": 0.9917482807527843
+        }
+      ],
+      "masses_agree_at_surface_to_1e-10": true,
+      "space_mass_at_surface": 0.13974391527830743,
+      "star": "p = rho^2, central density 0.1, units G = c = 1",
+      "time_mass_at_surface": 0.1397439152783078,
+      "uniform_star_time_mass_equals_space_mass_everywhere": true
+    }
   },
   "status": {
     "E1_index_factorises_into_equal_first_order_halves": "PASS",
     "E2_eliminating_the_potential_gives_negative_mass_mass_form": "PASS",
+    "E3_free_fall_is_the_path_of_greatest_proper_time": "PASS",
     "F1_wave3_lensing_bins_sit_on_kinematic_relation_not_0.60_dex_off": "PASS",
     "F2_hubble_tied_scale_with_nothing_fitted_stays_within_the_published_systematic": "PASS",
+    "N10_mass_read_from_time_equals_mass_read_from_space": "PASS",
+    "N11_expansion_changes_pace_where_the_matter_time_imprint_changes_sign": "PASS",
     "N1_medium_and_geodesic_bending_agree": "PASS",
     "N2_weak_field_series_matches_through_fourth_order": "PASS",
     "N3_each_half_gives_half_the_solar_bending": "PASS",

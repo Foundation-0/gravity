@@ -16,9 +16,9 @@ import probe  # noqa: E402
 
 
 class Baseline(unittest.TestCase):
-    def test_thirteen_checks_pass(self):
+    def test_sixteen_checks_pass(self):
         status = probe.build()['status']
-        self.assertEqual(len(status), 13)
+        self.assertEqual(len(status), 16)
         self.assertEqual(set(status.values()), {'PASS'})
 
     def test_saved_results_match(self):
@@ -31,7 +31,7 @@ class Baseline(unittest.TestCase):
         out = io.StringIO()
         with contextlib.redirect_stdout(out):
             self.assertEqual(probe.main(['--check']), 0)
-        self.assertEqual(out.getvalue(), 'PASS 13 checks; results.json matches\n')
+        self.assertEqual(out.getvalue(), 'PASS 16 checks; results.json matches\n')
 
 
 class Tampering(unittest.TestCase):
@@ -202,6 +202,51 @@ class BrokenPremises(unittest.TestCase):
         self.assertAlmostEqual(tied['c H0 / 6, H0 = 73.0']['scale_m_s2'] * 1e10, 1.1821, places=4)
         for row in tied.values():
             self.assertGreater(row['chi2_nothing_fitted'], 30.48)      # never below the fitted minimum
+
+    def test_proper_time_without_the_speed_term_has_no_best_path(self):
+        self.swap('proper_time_gain', lambda height: probe.poly_integral_unit(height))
+        self.assertEqual(probe.build()['status']['E3_free_fall_is_the_path_of_greatest_proper_time'], 'FAIL')
+
+    def test_proper_time_gain_values(self):
+        half = Fraction(1, 2)
+        self.assertEqual(probe.proper_time_gain([Fraction(0), half, -half]), Fraction(1, 24))
+        self.assertEqual(probe.proper_time_gain([Fraction(0)]), 0)
+        self.assertEqual(probe.poly_derivative([Fraction(5)]), [Fraction(0)])
+
+    N10 = 'N10_mass_read_from_time_equals_mass_read_from_space'
+
+    def test_time_mass_needs_three_times_the_pressure(self):
+        original = probe.numerical_two_masses
+        for weight in (1.0, 2.0, 4.0):
+            self.swap('numerical_two_masses', lambda weight=weight: original(pressure_weight=weight))
+            self.assertEqual(probe.build()['status'][self.N10], 'FAIL')
+
+    def test_time_mass_lies_below_space_mass_inside_the_polytrope(self):
+        rows = probe.numerical_two_masses()['inside']
+        ratios = [row['time_mass_over_space_mass'] for row in rows]
+        self.assertEqual(ratios, sorted(ratios))
+        self.assertLess(ratios[0], 0.95)
+        self.assertLess(ratios[-1], 1.0)
+
+    N11 = 'N11_expansion_changes_pace_where_the_matter_time_imprint_changes_sign'
+
+    def test_cosmic_pace_needs_three_times_the_pressure(self):
+        original = probe.numerical_cosmic_time_imprint
+        self.swap('numerical_cosmic_time_imprint', lambda: original(pressure_weight=2.0))
+        self.assertEqual(probe.build()['status'][self.N11], 'FAIL')
+
+    def test_no_speeding_epoch_is_refused(self):
+        with self.assertRaises(probe.ProbeError):
+            probe.numerical_cosmic_time_imprint(pressure_weight=1.0)
+
+    def test_changed_wave11_certificate_is_refused(self):
+        self.swap('WAVE11_CERT_SHA256', '0' * 64)
+        with self.assertRaises(probe.ProbeError):
+            probe.numerical_cosmic_time_imprint()
+
+    def test_star_without_a_surface_is_refused(self):
+        with self.assertRaises(probe.ProbeError):
+            probe.integrate_polytrope(max_steps=5)
 
     def test_wrong_flat_speed_anchor_fails(self):
         self.swap('A0_WAVE10', 1.0e-10)

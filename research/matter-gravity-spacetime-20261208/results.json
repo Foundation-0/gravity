@@ -416,6 +416,9 @@
       ]
     },
     "matter_time_numbers": {
+      "clock_as_observer_frequency_hz": 500000000000000.0,
+      "clock_as_observer_metre_seconds_until_fringes_vanish": 9.172470504627647,
+      "clock_as_observer_phase_per_metre_second": 0.34250234459787177,
       "clock_slowing_GM_over_R_c2": 6.953524676674789e-10,
       "clock_slowing_from_time_units_alone": 6.953524676674789e-10,
       "earth_compton_angular_rate_per_second": 5.089759378781444e+75,

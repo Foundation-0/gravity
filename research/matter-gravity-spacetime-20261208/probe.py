@@ -831,6 +831,10 @@ def numerical_matter_time_numbers():
         'earth_radius_light_time_seconds': light_time,
         'clock_slowing_from_time_units_alone': planck_time_sq * compton_rate / light_time,
         'clock_slowing_GM_over_R_c2': GM_EARTH / (R_EARTH * C * C),
+        # a clock carried on two paths at different heights records the path (illustrative optical rate)
+        'clock_as_observer_frequency_hz': 5.0e14,
+        'clock_as_observer_phase_per_metre_second': 2 * math.pi * 5.0e14 * g / (C * C),
+        'clock_as_observer_metre_seconds_until_fringes_vanish': C * C / (2 * 5.0e14 * g),
     }
 
 

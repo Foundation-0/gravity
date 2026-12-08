@@ -133,7 +133,7 @@ For the Earth, `ω = 5.1 × 10⁷⁵ s⁻¹`, `t = 0.021 s`, `t_P = 5.39 × 10�
 | Time in quantum gravity | how time arises from matter used as a clock; whether mass and proper time are conjugate (Greenberger 1970) | none at present |
 | Clocks as quantum matter | what a clock's own mass and energy do to the time around it | laboratory experiments and proposals. A clock's mass must exceed a bound set by its accuracy (Salecker and Wigner 1958). Clocks slow one another, which limits how well time can be measured jointly on neighbouring paths (Castro Ruiz et al. 2017). Interference visibility can witness proper time (Zych et al. 2011; Roura 2020). Decoherence from time dilation is proposed and disputed (Pikovski et al. 2015; Bonder et al. 2016) |
 
-The third row is the one place on this link where experiments can answer now.
+The third row is the one place on this link where experiments can answer now. Its simplest case, a clock carried along the two paths of an interferometer, is worked exactly in `Foundation-0/continuum`, `studies/observer-capture-double-slit` (check `OC-05`): the fringes fade as `cos²` of half the clock's phase difference. For a clock at `5 × 10¹⁴ Hz` near the Earth they vanish when height difference times duration reaches `9.2 m·s` (probe, `matter_time_numbers`).
 
 ## 6. What is and is not new
 

@@ -165,7 +165,7 @@ The repair is to replace volume by flux. Mass is the Gauss charge of the index f
 
 $$\nabla^2 n \;=\; -\,\frac{4\pi(1+\gamma)\,G}{c^2}\,\rho,$$
 
-which is Poisson's equation. In this repository's vocabulary it is the flux law of `C-02`, `4πr²|θ′|^{1+d_s} ∝ M_b`: `d_s = 0` gives the `1/r` tail, `d_s = 1` gives a logarithmic tail, and in general the bending angle scales as `b^{(d_s−1)/(1+d_s)}`.
+which is Poisson's equation. One published displacement model is not blocked by this wall: Verlinde (2017) has matter displace entropy from the dark-energy medium, and the volume removed grows in proportion to radius, `8πGMr/(3a_0)`, where the wall assumes it fixed. How data respond to that model is in [`ANOMALIES.md`](ANOMALIES.md). In this repository's vocabulary the repair is the flux law of `C-02`, `4πr²|θ′|^{1+d_s} ∝ M_b`: `d_s = 0` gives the `1/r` tail, `d_s = 1` gives a logarithmic tail, and in general the bending angle scales as `b^{(d_s−1)/(1+d_s)}`.
 
 ## 8. Where the medium picture is exact, and where it stops
 
@@ -215,7 +215,7 @@ How aletheia's laws were applied: the proposal was recorded before matching (§1
 
 *That gravity is not a force of its own but belongs to space-time: `N0`.* It is the founding step of general relativity.
 
-*The owner's thesis as a whole: not graded.* Matter–gravity and space–time as the two poles of one spectrum, each present where the other is absent, with gravity paired to matter and not identified with space-time, is not the treatment of current physics, and nothing above should be read as grading it `N0`. The closest published relatives found identify matter with geometry instead of opposing them: Clifford (1876), for whom matter is the curvature of small portions of space; Wheeler's "mass without mass" programme (1962); and defect theories in which a particle is space removed or inserted (Katanaev and Volovich 1992; the middle row of the pure cases). No systematic prior-art search on the two-pole form has been made, so no grade is assigned. What would earn one is a formula in which the thesis differs from general relativity. The pole of §6 is the candidate.
+*The owner's thesis as a whole: not graded.* Matter–gravity and space–time as the two poles of one spectrum, each present where the other is absent, with gravity paired to matter and not identified with space-time, is not the treatment of current physics, and nothing above should be read as grading it `N0`. The closest published relatives found identify matter with geometry instead of opposing them: Clifford (1876), for whom matter is the curvature of small portions of space; Wheeler's "mass without mass" programme (1962); and defect theories in which a particle is space removed or inserted (Katanaev and Volovich 1992; the middle row of the pure cases). P3 taken as a mechanism has a closer relative still: Verlinde's (2017) emergent gravity, in which matter displaces the dark-energy medium and the medium's elastic response is the extra pull. The pairing of matter with space and gravity with time appears as an equation of state in Jacobson (1995). No systematic prior-art search on the two-pole form has been made, so no grade is assigned. What would earn one is a formula in which the thesis differs from general relativity. The pole of §6 is the candidate.
 
 The six propositions are the owner's. The pairing of P2 with three known results and the displacement wall as stated are this note's and are unreviewed.
 
@@ -248,6 +248,7 @@ Primary text or abstract read:
 - F. de Felice, Gen. Relativ. Gravit. 2, 347 (1971).
 - J. R. Gott, Astrophys. J. 288, 422 (1985).
 - J. D. Bekenstein and R. H. Sanders, Astrophys. J. 429, 480 (1994), arXiv:astro-ph/9311062.
+- T. Jacobson, Phys. Rev. Lett. 75, 1260 (1995), arXiv:gr-qc/9504004.
 - R. Narayan and M. Bartelmann, *Lectures on Gravitational Lensing*, arXiv:astro-ph/9606001 (1997), Eqs. 42 and 44.
 - H. E. Puthoff, Found. Phys. 32, 927 (2002), arXiv:gr-qc/9909037.
 - B. Bertotti, L. Iess and P. Tortora, Nature 425, 374 (2003).
@@ -258,6 +259,7 @@ Primary text or abstract read:
 - A. J. S. Hamilton and J. P. Lisle, Am. J. Phys. 76, 519 (2008), arXiv:gr-qc/0411060.
 - C. Rovelli and M. Smerlak, Class. Quantum Grav. 28, 075007 (2011), arXiv:1005.2985.
 - B. P. Abbott et al., Astrophys. J. Lett. 848, L13 (2017), arXiv:1710.05834, Eq. 1.
+- E. P. Verlinde, SciPost Phys. 2, 016 (2017), arXiv:1611.02269.
 - M. A. Makukov and E. G. Mychelkin, Phys. Rev. D 98, 064050 (2018), arXiv:1809.05290.
 - Event Horizon Telescope Collaboration, Astrophys. J. Lett. 875, L6 (2019), `δ = −0.01 ± 0.17` for M87*; Astrophys. J. Lett. 930, L17 (2022), `δ = −0.04 (+0.09/−0.10)` and `−0.08 ± 0.09` for Sgr A*.
 - C. Skordis and T. Złośnik, Phys. Rev. Lett. 127, 161302 (2021), arXiv:2007.00082.

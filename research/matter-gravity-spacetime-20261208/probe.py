@@ -23,6 +23,8 @@ WL_SYSTEMATIC_DEX = 0.10          # the mass systematic wave3 assigns to lensing
 WAVE3_CERT = HERE.parents[1] / 'results' / 'wave3_empirical_certificates.json'
 WAVE3_CERT_SHA256 = 'a44b03375f26452e66aac5324199e41aeb77092c668dbc2adf0342caccb32a7c'
 HUBBLE_RATES_KMS_MPC = (67.4, 73.0)     # the two values this repository uses (C-07 and C-08)
+SCALE_DIVISORS = (('c H0 / (2 pi)', 2 * math.pi),    # Milgrom's relation (C-07, C-18)
+                  ('c H0 / 6', 6.0))                 # Verlinde (2017), Eq. 7.43
 REL_TOL = 1e-9
 ABS_TOL = 1e-14
 
@@ -632,7 +634,7 @@ def rar_chi2(bins, a0, newtonian=False):
 
 
 def empirical_scale_from_hubble_rate(hubble_rates=HUBBLE_RATES_KMS_MPC):
-    """Fix the acceleration scale to c H0 / (2 pi), fit nothing, and score the galaxy bins."""
+    """Fix the acceleration scale to c H0 over a published constant, fit nothing, score the bins."""
     (bins,) = wave3_tables('SPARC_RAR_BINS')
     raw = WAVE3_CERT.read_bytes()
     require(hashlib.sha256(raw).hexdigest() == WAVE3_CERT_SHA256,
@@ -653,17 +655,18 @@ def empirical_scale_from_hubble_rate(hubble_rates=HUBBLE_RATES_KMS_MPC):
         'hubble_rate_implied_by_fitted_scale_km_s_Mpc': 2 * math.pi * best_a0 / C * MPC / 1000.0,
         'hubble_tied': {},
     }
-    for h0 in hubble_rates:
-        a0 = C * h0 * 1000.0 / MPC / (2 * math.pi)
-        residuals = [lo - math.log10(10.0 ** lb / -math.expm1(-math.sqrt(10.0 ** lb / a0)))
-                     for lb, lo, _, _ in bins]
-        out['hubble_tied'][f'H0 = {h0}'] = {
-            'scale_m_s2': a0,
-            'ratio_to_fitted_scale': a0 / best_a0,
-            'chi2_nothing_fitted': rar_chi2(bins, a0),
-            'rms_residual_dex': math.sqrt(sum(r * r for r in residuals) / len(residuals)),
-            'mean_residual_dex': sum(residuals) / len(residuals),
-        }
+    for label, divisor in SCALE_DIVISORS:
+        for h0 in hubble_rates:
+            a0 = C * h0 * 1000.0 / MPC / divisor
+            residuals = [lo - math.log10(10.0 ** lb / -math.expm1(-math.sqrt(10.0 ** lb / a0)))
+                         for lb, lo, _, _ in bins]
+            out['hubble_tied'][f'{label}, H0 = {h0}'] = {
+                'scale_m_s2': a0,
+                'ratio_to_fitted_scale': a0 / best_a0,
+                'chi2_nothing_fitted': rar_chi2(bins, a0),
+                'rms_residual_dex': math.sqrt(sum(r * r for r in residuals) / len(residuals)),
+                'mean_residual_dex': sum(residuals) / len(residuals),
+            }
     return out
 
 
@@ -803,7 +806,7 @@ def verdicts(exact, numerical):
             abs(scale['fitted_scale_m_s2'] * 1e10 - scale['wave3_certificate_fitted_scale_1e10']) < 5e-4
             and abs(scale['fitted_scale_chi2'] - scale['wave3_certificate_fitted_chi2']) < 5e-4
             and abs(scale['baryons_only_newtonian_chi2'] - scale['wave3_certificate_newtonian_chi2']) < 0.06
-            and len(scale['hubble_tied']) == 2
+            and len(scale['hubble_tied']) == 4
             and all(abs(v['ratio_to_fitted_scale'] - 1) < scale['published_systematic_on_scale_fraction']
                     and v['chi2_nothing_fitted'] < scale['baryons_only_newtonian_chi2'] / 300
                     for v in scale['hubble_tied'].values())),

@@ -195,9 +195,13 @@ class BrokenPremises(unittest.TestCase):
 
     def test_hubble_tied_scale_values(self):
         tied = probe.empirical_scale_from_hubble_rate()['hubble_tied']
-        self.assertAlmostEqual(tied['H0 = 67.4']['scale_m_s2'] * 1e10, 1.0422, places=4)
-        self.assertAlmostEqual(tied['H0 = 73.0']['scale_m_s2'] * 1e10, 1.1288, places=4)
-        self.assertLess(tied['H0 = 73.0']['chi2_nothing_fitted'], tied['H0 = 67.4']['chi2_nothing_fitted'])
+        self.assertEqual(len(tied), 4)
+        self.assertAlmostEqual(tied['c H0 / (2 pi), H0 = 67.4']['scale_m_s2'] * 1e10, 1.0422, places=4)
+        self.assertAlmostEqual(tied['c H0 / (2 pi), H0 = 73.0']['scale_m_s2'] * 1e10, 1.1288, places=4)
+        self.assertAlmostEqual(tied['c H0 / 6, H0 = 67.4']['scale_m_s2'] * 1e10, 1.0914, places=4)
+        self.assertAlmostEqual(tied['c H0 / 6, H0 = 73.0']['scale_m_s2'] * 1e10, 1.1821, places=4)
+        for row in tied.values():
+            self.assertGreater(row['chi2_nothing_fitted'], 30.48)      # never below the fitted minimum
 
     def test_wrong_flat_speed_anchor_fails(self):
         self.swap('A0_WAVE10', 1.0e-10)

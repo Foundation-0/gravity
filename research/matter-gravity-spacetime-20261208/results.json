@@ -249,19 +249,33 @@
       "fitted_scale_m_s2": 1.179e-10,
       "hubble_rate_implied_by_fitted_scale_km_s_Mpc": 76.24713256251056,
       "hubble_tied": {
-        "H0 = 67.4": {
+        "c H0 / (2 pi), H0 = 67.4": {
           "chi2_nothing_fitted": 83.37314132144456,
           "mean_residual_dex": 0.015864440366875066,
           "ratio_to_fitted_scale": 0.8839676684856664,
           "rms_residual_dex": 0.025600866802677525,
           "scale_m_s2": 1.0421978811446008e-10
         },
-        "H0 = 73.0": {
+        "c H0 / (2 pi), H0 = 73.0": {
           "chi2_nothing_fitted": 37.165545480040976,
           "mean_residual_dex": 0.00506911039741872,
           "ratio_to_fitted_scale": 0.9574130534043569,
           "rms_residual_dex": 0.01858433908561718,
           "scale_m_s2": 1.1287899899637368e-10
+        },
+        "c H0 / 6, H0 = 67.4": {
+          "chi2_nothing_fitted": 51.369476591534166,
+          "mean_residual_dex": 0.009647713471155228,
+          "ratio_to_fitted_scale": 0.9256887777751559,
+          "rms_residual_dex": 0.021046600743558318,
+          "scale_m_s2": 1.0913870689969088e-10
+        },
+        "c H0 / 6, H0 = 73.0": {
+          "chi2_nothing_fitted": 30.50797432244852,
+          "mean_residual_dex": -0.0012465083577491193,
+          "ratio_to_fitted_scale": 1.0026006050087,
+          "rms_residual_dex": 0.017091810306455357,
+          "scale_m_s2": 1.1820661133052572e-10
         }
       },
       "published_systematic_on_scale_fraction": 0.2,

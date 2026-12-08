@@ -39,7 +39,7 @@ Every mechanism is `N0` ([§10](#10-novelty-and-sources)).
 
 Check `N14`, numerical, on the model star of the matter–time note.
 
-A body at rest balances its pressure against the slope of the clock rate: `dp = −(ρ + p) d ln N`. For cold matter this is the same as saying that the chemical potential multiplied by the clock rate is the same everywhere.
+A body at rest balances its pressure against the slope of the clock rate: `dp = −(ρ + p) d ln N`. For cold matter this is the same as saying that the chemical potential multiplied by the clock rate is the same everywhere (Klein 1949).
 
 | | Centre | Surface |
 |---|---:|---:|
@@ -49,10 +49,10 @@ A body at rest balances its pressure against the slope of the clock rate: `dp = 
 
 The product is uniform to one part in `10⁹` at all 5,185 points of the integration.
 
-For heat the textbook result has the same form: temperature multiplied by clock rate is uniform. So a column of gas in equilibrium is hotter at the bottom, by `1.1` parts in `10¹⁶` per metre at the Earth's surface.
+For heat the result has the same form: temperature multiplied by clock rate is uniform (Tolman 1930; Tolman and Ehrenfest 1930). Tolman remarks that uniform temperature had until then been regarded as an inescapable conclusion of thermodynamics. So a column of gas in equilibrium is hotter at the bottom, by `1.1` parts in `10¹⁶` per metre at the Earth's surface.
 
 - **Why this form.** Temperature and chemical potential are rates, as mass is ([matter–time note](MATTER_TIME.md)). Equilibrium means every local rate agrees once it is referred to one clock. It is set on the time link.
-- **Where it ends.** Pressure is itself a source of the clock-rate slope (`N9`), so there is a compactness beyond which no pressure holds the body up. Past it the only outcome is the mirror.
+- **Where it ends.** Pressure is itself a source of the clock-rate slope (`N9`), so there is a compactness beyond which no pressure holds the body up: `2GM/Rc² ≤ 8/9` for a body whose pressure is the same in all directions and whose density does not rise outward (Buchdahl 1959). Past it the only outcome is the mirror.
 
 ## 4. Matter against the vacuum: balance that does not hold
 
@@ -63,7 +63,7 @@ Check `E9`, exact. The [counterparts note](COUNTERPARTS.md) found that matter an
 | A mass in vacuum energy | the neutral radius | falls in | recedes | `Λ` |
 | A universe of dust and vacuum energy | dust density twice the vacuum's | collapses | expands faster | `Λ` |
 
-- **Both are exact and both are unstable.** A body at the neutral radius, nudged, leaves. A universe at the balanced density, nudged, runs away.
+- **Both are exact and both are unstable.** A body at the neutral radius, nudged, leaves. A universe at the balanced density, nudged, runs away. The first is the zero-gravity radius of Chernin and co-workers. The second is Einstein's static universe, whose condition `Λ = 4πGρ = 1/R²` is the one found here, and whose instability is Eddington's (1930). A later analysis finds that instability for disturbances that are the same everywhere, and not necessarily for uneven ones (Barrow et al. 2003).
 - **They fall away at one rate**, the square root of the vacuum's `Λ`, because they are the same equation. In the Wave 11 cosmology a disturbance grows by a factor `e` every `10.1` billion years.
 - **The universe has been through this balance and did not stay.** Its time charges summed to zero at `z = 0.63` (`N11`), and the expansion has sped up since.
 
@@ -75,8 +75,8 @@ Negative control: with the vacuum's pressure counted any way but three times, th
 
 Check `E10`, exact, in units `G = c = ħ = k = 1`.
 
-- **Detailed balance.** On the ladder of the [mirror note](MIRROR_ENTANGLEMENT.md), one side gives up a quantum `1/4` as readily as it takes one. That ratio is the Boltzmann factor. Exchange across the mirror is balanced level by level.
-- **A heavier hole is colder.** Temperature times mass is the same for every mass, `8πTM = 1`. Give the hole energy and it cools; take energy away and it heats.
+- **Detailed balance.** On the ladder of the [mirror note](MIRROR_ENTANGLEMENT.md), one side gives up a quantum `1/4` as readily as it takes one. That ratio is the Boltzmann factor. Exchange across the mirror is balanced level by level. A condition of this kind is what defines thermal equilibrium in quantum theory (Haag, Hugenholtz and Winnink 1967, by later accounts).
+- **A heavier hole is colder.** Temperature times mass is the same for every mass, `8πTM = 1`. Give the hole energy and it cools; take energy away and it heats. All bodies held together by their own gravity behave this way (Lynden-Bell and Wood 1968).
 - **So in open space the balance runs away.** Surroundings colder than the hole drain it, it heats, and it drains faster. Surroundings hotter than the hole feed it without limit.
 - **In a closed box there is a margin.** Total entropy is stationary when hole and radiation are at one temperature. Whether that is a maximum depends on how the energy is shared:
 
@@ -86,9 +86,14 @@ Check `E10`, exact, in units `G = c = ħ = k = 1`.
 | `1/4` | `0` | marginal |
 | `1/3` | `+32/9` | unstable |
 
-The margin is a hole holding four fifths of the energy.
+The margin is a hole holding four fifths of the energy. This is Hawking's result (1976): a hole cannot be in stable thermal equilibrium "except when the additional energy available is less than 1/4 the mass of the black hole".
 
 A hole of one solar mass is at `6.2 × 10⁻⁸ K`. The vacuum's own horizon, by the same formula, is at `2.2 × 10⁻³⁰ K`, 22 orders of magnitude colder. Left alone with it, the hole loses energy and heats further.
+
+Two published statements bear on what equilibrium means here.
+
+- **Every state is in equilibrium for its own clock.** In the algebraic account, a state is thermal with respect to the flow it itself generates (Connes and Rovelli 1994). On that view equilibrium is not something a horizon's state reaches. It is what defines the time in which the state is described.
+- **The state of greatest entropy is empty space.** For the horizon of an expanding universe, with an observer included, Chandrasekaran, Longo, Penington and Witten (2023) find a maximum-entropy state, and it is space with nothing in it. On that account the end of the runaway is not a balance between matter and space-time. It is space-time alone.
 
 Negative control: with the entropy of radiation set to anything but four thirds of its energy over its temperature, equal temperatures no longer make the entropy stationary.
 
@@ -106,14 +111,14 @@ The ruler half of the map stretches radial lengths around matter. A ball then ho
 | Radius of the flat ball of equal volume, over the same | `GM/5c²` |
 | Surface lost at equal volume | `(8π/5)(GM/c²)R` |
 
-For a uniform ball of the Earth's mass and radius the surface lost is `0.14 km²`. The same value follows from the general small-ball formula in terms of the field equation's left side.
+For a uniform ball of the Earth's mass and radius the surface lost is `0.14 km²`. The same value follows from Jacobson's small-ball formula (2016, Eq. 7), `δA = −(4π/15) ℓ⁴ G₀₀` in four dimensions. He notes that the loss at fixed radius differs from the loss at fixed volume by a factor `5/3`, which is the ratio of the first two rows.
 
 This is P3 in its exact form: mass displaces space, and the measure of the displacement is surface lost at fixed volume.
 
 ### The two records
 
 - **The boundary's record** falls by a quarter of the lost area (the quarter of `E8`).
-- **The matter's record** rises by `2π` times its energy, weighted by `(R² − r²)/2R`. This is the first law of the mirror note (`N13`) for a ball.
+- **The matter's record** rises by `2π` times its energy, weighted by `(R² − r²)/2R`. This is the first law of the mirror note (`N13`) for a ball, with the weighting of Casini, Huerta and Myers (2011, Eq. 2.20).
 
 | Density profile | Matter adds | Boundary loses | Sum |
 |---|---:|---:|---:|
@@ -130,7 +135,15 @@ This is P3 in its exact form: mass displaces space, and the measure of the displ
 - **The ball fixes only the product of the two.** Half the ruler stretch with twice the share of area would also cancel. The measured radius excess (`N5`) breaks the tie: it is `GM/3c²`, not `GM/6c²`.
 - **So the balance is the equality of the two halves.** Given the quarter, matter's record and its boundary's record balance exactly when space is stretched as much as time is slowed. That equality is `γ = 1`, the first result of the [map](README.md), measured to about 2 parts in `10⁵`.
 
-Jacobson (1995) ran this in the other direction: demand the balance `δQ = T dS` at every local horizon and the field equation follows ([scorecard](ANOMALIES.md) §7). On that reading the field equation is not a law about a force. It is the condition that this boundary stays in equilibrium.
+Jacobson ran this in the other direction. In 1995: demand the balance `δQ = T dS` at every local horizon and the field equation follows ([scorecard](ANOMALIES.md) §7). In 2016: the entanglement of a small ball is stationary at fixed volume if and only if the field equation holds. On that reading the field equation is not a law about a force. It is the condition that this boundary stays in equilibrium.
+
+Three points where the published argument differs from the check here:
+
+- **The quarter is not put in.** Jacobson assumes the record per unit area is one universal number and defines Newton's constant from it. Both halves of the map then come out with that one constant, which is the equality above reached from the other side.
+- **It is narrower.** It is for small balls, first-order changes and matter without a scale of its own. For other matter it rests on a conjecture, and he says the field equation "does not appear to follow from it in all generality".
+- **The check here is wider in one respect and is this note's own.** It finds the cancellation for uneven spherical profiles as well as the uniform one.
+
+Verlinde (2017) starts from the same picture: space-time emerging from entanglement, with "an entropy displacement caused by matter" ([scorecard](ANOMALIES.md)).
 
 Scope: the check is first order in the field, for spherical bodies at rest. The matter's record takes the stated form for matter without a scale of its own, in its lowest-energy state.
 
@@ -147,7 +160,7 @@ Scope: the check is first order in the field, for spherical bodies at rest. The 
 | Ratio | `1.8 × 10⁻⁴⁵` | `1` |
 
 - **For an electron the two sides are 45 orders of magnitude apart.** Its mirror would lie that far inside its own wave. On this scale matter has no boundary of the mirror kind, and the wave description of the double-slit study is the whole account.
-- **They meet at the Planck mass.** That is where the map's two readings of mass, a rate of ticking and a length of displaced space, describe the same size.
+- **They meet at the Planck mass.** That is where the map's two readings of mass, a rate of ticking and a length of displaced space, describe the same size (Carr 2014 draws the two lines and their crossing).
 - **Below `4.3 × 10⁻⁹ kg` there is no thermal balance.** A hole's energy is worth `8π(M/m_P)²` quanta of its own radiation, twice its entropy: `2.1 × 10⁷⁷` for a solar mass. At the Planck mass over `√(8π)` the count is one. A hole that small would be a single quantum of its own heat.
 - **Not known:** whether the record balance of §6 holds quantum by quantum or only on average. The size of fluctuations about it is not computed here.
 
@@ -171,16 +184,28 @@ Scope: the check is first order in the field, for spherical bodies at rest. The 
 
 ## 10. Novelty and sources
 
-**`N0` throughout.** Hydrostatic balance, the uniform products of §3, the instability of the balanced universe, the negative heat capacity and the box margin, and the field equation as an equation of state are all published. This note's own contributions, all unreviewed, are the sorting of equilibrium into four forms on three boundaries, the observation that both balance points share one rate, the reading of P3 as the record balance, and the reading of `γ = 1` as its condition.
+**`N0` throughout.** Hydrostatic balance, the uniform products of §3, the instability of the balanced universe, the negative heat capacity and the box margin, the record balance of a small uniform ball, and the field equation as an equation of state are all published. This note's own contributions, all unreviewed, are the sorting of equilibrium into four forms on three boundaries, the observation that both balance points share one rate, the extension of the record balance to uneven spherical profiles, the reading of P3 as that balance, and the reading of `γ = 1` as its condition.
 
-Checked for the companion notes on 8 December 2026 and used here as checked there:
+Checked on 8 December 2026. "Text" means the primary text was read; "abstract" means the publisher's abstract or an index record of it.
 
-- R. P. Feynman, R. B. Leighton and M. Sands, *The Feynman Lectures on Physics*, vol. II, ch. 42, Eq. 42.3 (radius excess; read from quotations).
-- S. W. Hawking, Commun. Math. Phys. 43, 199 (1975).
-- T. Jacobson, Phys. Rev. Lett. 75, 1260 (1995), arXiv:gr-qc/9504004.
-- A. D. Chernin et al., arXiv:0902.3871 (2009) (the neutral radius).
+- R. C. Tolman, Phys. Rev. 35, 904 (1930); R. C. Tolman and P. Ehrenfest, Phys. Rev. 36, 1791 (1930). Abstracts.
+- A. S. Eddington, Mon. Not. R. Astron. Soc. 90, 668 (1930). Record only; the result and its qualification from Barrow, Ellis, Maartens and Tsagas, Class. Quantum Grav. 20, L155, arXiv:gr-qc/0302094, text. The balance condition is Einstein's as quoted in arXiv:1701.07261; "dust at twice the vacuum's density" is a one-step restatement, not found word for word.
+- O. Klein, Rev. Mod. Phys. 21, 531 (1949). Abstract.
+- H. A. Buchdahl, Phys. Rev. 116, 1027 (1959). Abstract, which does not state the bound; that from H. Andréasson, J. Differ. Equ. 245, 2243, arXiv:gr-qc/0702137, text.
+- R. P. Feynman, R. B. Leighton and M. Sands, *The Feynman Lectures on Physics*, vol. II, ch. 42, Eq. 42.3 (radius excess; read from quotations, as in the map).
+- R. Haag, N. M. Hugenholtz and M. Winnink, Commun. Math. Phys. 5, 215 (1967). Abstract. That the condition they discuss defines thermal equilibrium, from later accounts.
+- D. Lynden-Bell and R. Wood, Mon. Not. R. Astron. Soc. 138, 495 (1968), abstract; D. Lynden-Bell, Physica A 263, 293 (1999), arXiv:cond-mat/9812172, text.
+- S. W. Hawking, Commun. Math. Phys. 43, 199 (1975); Phys. Rev. D 13, 191 (1976). Abstracts.
+- A. Connes and C. Rovelli, Class. Quantum Grav. 11, 2899 (1994), arXiv:gr-qc/9406019, §3.1. Text.
+- T. Jacobson, Phys. Rev. Lett. 75, 1260 (1995), arXiv:gr-qc/9504004; Phys. Rev. Lett. 116, 201101 (2016), arXiv:1505.04753, Eqs. 5 to 8, 16, 19 and 27, text.
+- A. D. Chernin et al., arXiv:0902.3871 (2009), as checked for the counterparts note.
+- H. Casini, M. Huerta and R. C. Myers, JHEP 05 (2011) 036, arXiv:1102.0440, Eq. 2.20. Text. Jacobson cites Hislop and Longo (1982) for the same weighting; that paper was not read.
+- B. J. Carr, arXiv:1402.1427, in Springer Proc. Phys. 170, 159 (2016). Text.
+- E. P. Verlinde, SciPost Phys. 2, 016 (2017), arXiv:1611.02269. Abstract.
+- V. Chandrasekaran, R. Longo, G. Penington and E. Witten, JHEP 02 (2023) 082, arXiv:2206.10780. Text. Their entropy is defined up to a constant, in the limit of weak gravity.
+- Planck mass and Planck time: NIST, CODATA 2022 values, `2.176 434 × 10⁻⁸ kg` and `5.391 247 × 10⁻⁴⁴ s`. The probe computes them from the 2018 value of `G` and agrees to the digits shown.
 
-This revision cites nothing else from outside the project. The outside results it states without citation are textbook physics: the uniform products of §3 and the limit of compactness, the balanced universe and its instability, the cooling of a hole that gains energy and the box margin, the temperature of the vacuum's horizon, the small-ball formula and the form of the matter's record in §6, and the Planck-scale values of §7. Their sources are being checked and will be added.
+Not source-checked: the temperature of the vacuum's horizon, stated in §5 by the same formula as a hole's; and the mass at which a hole is worth one quantum of its own heat, which is derived here.
 
 ## 11. Reproduce
 

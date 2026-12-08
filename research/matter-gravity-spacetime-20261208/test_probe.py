@@ -16,9 +16,9 @@ import probe  # noqa: E402
 
 
 class Baseline(unittest.TestCase):
-    def test_sixteen_checks_pass(self):
+    def test_twenty_checks_pass(self):
         status = probe.build()['status']
-        self.assertEqual(len(status), 16)
+        self.assertEqual(len(status), 20)
         self.assertEqual(set(status.values()), {'PASS'})
 
     def test_saved_results_match(self):
@@ -31,7 +31,7 @@ class Baseline(unittest.TestCase):
         out = io.StringIO()
         with contextlib.redirect_stdout(out):
             self.assertEqual(probe.main(['--check']), 0)
-        self.assertEqual(out.getvalue(), 'PASS 16 checks; results.json matches\n')
+        self.assertEqual(out.getvalue(), 'PASS 20 checks; results.json matches\n')
 
 
 class Tampering(unittest.TestCase):
@@ -247,6 +247,48 @@ class BrokenPremises(unittest.TestCase):
     def test_star_without_a_surface_is_refused(self):
         with self.assertRaises(probe.ProbeError):
             probe.integrate_polytrope(max_steps=5)
+
+    E4 = 'E4_the_horizon_is_a_mirror_with_the_same_space_and_reversed_time'
+
+    def test_a_clock_rate_without_the_mirror_symmetry_fails(self):
+        self.swap('isotropic_clock_rate', lambda x: 1 - 2 * x)       # weak-field form only
+        self.assertEqual(probe.build()['status'][self.E4], 'FAIL')
+
+    def test_mirror_values(self):
+        self.assertEqual(probe.isotropic_clock_rate(Fraction(1, 3)), Fraction(1, 2))
+        self.assertEqual(probe.isotropic_clock_rate(Fraction(3)), Fraction(-1, 2))
+        self.assertEqual(probe.isotropic_clock_rate(Fraction(-1, 3)), Fraction(2))
+
+    E5 = 'E5_matter_and_vacuum_are_opposite_charges_for_time_and_like_charges_for_space'
+
+    def test_vacuum_time_charge_needs_three_times_the_pressure(self):
+        original = probe.exact_vacuum_atom
+        for weight in (0, 1, 2, 4):
+            self.swap('exact_vacuum_atom', lambda weight=weight: original(pressure_weight=weight))
+            self.assertEqual(probe.build()['status'][self.E5], 'FAIL')
+
+    N12 = 'N12_gravitational_energy_is_negative_and_newtonian_in_the_weak_field'
+
+    def test_weak_field_energy_needs_the_newtonian_three_fifths(self):
+        original = probe.numerical_gravitational_energy
+        for coefficient in (0.5, 0.7):
+            self.swap('numerical_gravitational_energy',
+                      lambda coefficient=coefficient: original(newtonian_coefficient=coefficient))
+            self.assertEqual(probe.build()['status'][self.N12], 'FAIL')
+
+    F3 = 'F3_measured_gravitational_susceptibility_is_negative_and_bounded'
+
+    def test_bins_with_screening_instead_of_anti_screening_fail(self):
+        (bins,) = probe.wave3_tables('SPARC_RAR_BINS')
+        flipped = [(lgb, lgb - 0.1, sd, n) for lgb, lgo, sd, n in bins]      # observed pull below the visible one
+        original = probe.wave3_tables
+        self.swap('wave3_tables', lambda *names: [flipped] if names == ('SPARC_RAR_BINS',) else original(*names))
+        self.assertEqual(probe.build()['status'][self.F3], 'FAIL')
+
+    def test_susceptibility_runs_from_near_minus_one_to_near_zero(self):
+        rows = probe.empirical_gravitational_susceptibility()['rows']
+        self.assertLess(rows[0]['susceptibility_measured'], -0.85)
+        self.assertGreater(rows[-1]['susceptibility_measured'], -0.05)
 
     def test_wrong_flat_speed_anchor_fails(self):
         self.swap('A0_WAVE10', 1.0e-10)

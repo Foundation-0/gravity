@@ -1,6 +1,6 @@
 # Matter–gravity as the counterpart of space–time: a refraction map of gravitational lensing
 
-**Status:** research map. Not a new theory and not an observational result. Written by an AI agent (Claude Code) at the project owner's request, 8 December 2026. Not yet reviewed by a person. Every mechanism used below is already in the published literature ([§11](#11-novelty-and-sources)); what this note adds is the arrangement, two obstructions, one bin-level comparison on data already in this repository, and an executable probe. The owner's thesis as a whole is a different matter: it is not how current physics treats gravity, and it is left ungraded (§6, §11). How the observations without an agreed explanation respond to the propositions is scored in the companion [`ANOMALIES.md`](ANOMALIES.md). The one pairing this map does not develop, matter with time, is taken up in [`MATTER_TIME.md`](MATTER_TIME.md).
+**Status:** research map. Not a new theory and not an observational result. Written by an AI agent (Claude Code) at the project owner's request, 8 December 2026. Not yet reviewed by a person. Every mechanism used below is already in the published literature ([§11](#11-novelty-and-sources)); what this note adds is the arrangement, two obstructions, one bin-level comparison on data already in this repository, and an executable probe. The owner's thesis as a whole is a different matter: it is not how current physics treats gravity, and it is left ungraded (§6, §11). How the observations without an agreed explanation respond to the propositions is scored in the companion [`ANOMALIES.md`](ANOMALIES.md). The one pairing this map does not develop, matter with time, is taken up in [`MATTER_TIME.md`](MATTER_TIME.md). The owner's later proposal that the two pairs are counterparts like protons and electrons, or like particles and antiparticles, is tested in [`COUNTERPARTS.md`](COUNTERPARTS.md).
 
 ## 1. The idea in its own terms
 
@@ -12,6 +12,7 @@ Recorded first, before any literature matching (aletheia's Own-Terms-First rule)
 - **P4.** Light refracts when the density of its medium changes.
 - **P5.** This causes the phenomenon identified as gravitational lensing.
 - **P6.** (Added in reply to the first version.) Formulaically, gravitational force should not be represented as its own entity but on the same spectrum as space-time. Current physics treats it quite differently.
+- **P7.** (Added later; tested in [`COUNTERPARTS.md`](COUNTERPARTS.md).) Matter–gravity and space–time are counterparts in the way protons and electrons are, or perhaps particles and antiparticles.
 
 ## 2. Result in brief
 
@@ -25,6 +26,7 @@ Recorded first, before any literature matching (aletheia's Own-Terms-First rule)
 | P3 as a mechanism | Open. The index is kinematics. A literal displacement of volume gives the wrong field ([§7](#7-two-obstructions)); what survives is a flux law, which is Poisson's equation. | `CONJECTURE` |
 | Unexplained data | As formalised the propositions are general relativity, so no anomaly responds. Three added departures are scored against the data in [`ANOMALIES.md`](ANOMALIES.md): good on single galaxies, bad on clusters, silent on the cosmological tensions. | `EMPIRICAL-FIT`, check `F2` |
 | Matter and time | The fourth link. Matter enters time with its pressure and space without it; a body has two masses, read from space and from time; free fall is the path of greatest proper time; cosmic acceleration is a statement about this link ([`MATTER_TIME.md`](MATTER_TIME.md)). | `COMPUTED`, checks `E3`, `N9`, `N10`, `N11` |
+| P7 | Two analogies, scored. Opposite charges: holds for energy bookkeeping and, on the time link, for matter against vacuum energy, where a mass has an exact neutral radius. Mirror partners: holds as a reflection through the horizon that keeps space and reverses time. Neither holds as two kinds of stuff ([`COUNTERPARTS.md`](COUNTERPARTS.md)). | `COMPUTED`, checks `E4`, `E5`, `N12`, `F3` |
 | Galaxy scale | The lensing bins already in this repository sit on its kinematic relation (offset `−0.004 ± 0.107 dex`); a medium reaching light through only one half would put them `+0.60 dex` off. | `EMPIRICAL-FIT`, `k = 1`, check `F1` |
 
 ## 3. The map
@@ -295,9 +297,9 @@ python3 -I -O -B research/matter-gravity-spacetime-20261208/probe.py --check
 python3 -I -B -W error research/matter-gravity-spacetime-20261208/probe.py --check
 ```
 
-Each prints `PASS 16 checks; results.json matches`. Without `--check` the probe rewrites `results.json`. The `exact` block (checks `E1`, `E2`) uses only `int` and `Fraction` and is compared exactly; the `numerical` block is deterministic `float64` quadrature compared at relative tolerance `1e-9`. The probe reads the Wave 3 bin tables through Python's syntax tree after checking the file's SHA-256, and never runs that script.
+Each prints `PASS 20 checks; results.json matches`. Without `--check` the probe rewrites `results.json`. The `exact` block (checks `E1`, `E2`) uses only `int` and `Fraction` and is compared exactly; the `numerical` block is deterministic `float64` quadrature compared at relative tolerance `1e-9`. The probe reads the Wave 3 bin tables through Python's syntax tree after checking the file's SHA-256, and never runs that script.
 
-`test_probe.py` holds 44 tests, most of them negative controls. Each of the sixteen checks is shown to fail when its premise is broken: a one-half medium against the geodesic, lensing speeds divided by `√2`, a flipped field sign (which gives repulsion), the reciprocity formula without its pressure term, a geodesic without its ruler term, a clock-rate source with the wrong pressure weight.
+`test_probe.py` holds 50 tests, most of them negative controls. Each of the twenty checks is shown to fail when its premise is broken: a one-half medium against the geodesic, lensing speeds divided by `√2`, a flipped field sign (which gives repulsion), the reciprocity formula without its pressure term, a geodesic without its ruler term, a clock-rate source with the wrong pressure weight.
 
 ```sh
 python3 -I -B research/matter-gravity-spacetime-20261208/test_probe.py

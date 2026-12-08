@@ -1,5 +1,37 @@
 {
   "exact": {
+    "horizon_mirror": {
+      "clock_rate": [
+        "3/4",
+        "1/2",
+        "3/7",
+        "1/7",
+        "-3/7",
+        "-4/5"
+      ],
+      "clock_rate_after_inversion": [
+        "-3/4",
+        "-1/2",
+        "-3/7",
+        "-1/7",
+        "3/7",
+        "4/5"
+      ],
+      "fixed_surface_areal_radius_over_m": "2",
+      "fixed_surface_clock_rate": "0",
+      "inversion_preserves_areal_radius": true,
+      "inversion_preserves_radial_length": true,
+      "inversion_reverses_clock_rate": true,
+      "mass_reversal_gives_reciprocal_clock_rate": true,
+      "sample_x": [
+        "1/7",
+        "1/3",
+        "2/5",
+        "3/4",
+        "5/2",
+        "9"
+      ]
+    },
     "index_algebra": {
       "checks": {
         "areal_lapse_squared_matches_(1-x)^2/(1+x)^2": true,
@@ -90,6 +122,18 @@
       "pair_energy_opposite_corners": "-5/5712",
       "schur_is_minus_half_inverse_laplacian": true,
       "self_energy_centre_node": "-11/102"
+    },
+    "vacuum_atom": {
+      "clock_rate_squared_at_neutral_radius": "1/4",
+      "mass": "1/2",
+      "neutral_radius": "2",
+      "neutral_radius_cubed_equals_M_R_squared": true,
+      "space_mass_at_neutral_radius_over_M": "3/2",
+      "space_mass_is_M_plus_vacuum_energy": true,
+      "time_mass_at_neutral_radius": "0",
+      "time_mass_beyond_neutral_radius_is_negative": true,
+      "time_mass_is_M_minus_twice_vacuum_energy": true,
+      "vacuum_horizon_radius": "4"
     }
   },
   "inputs": {
@@ -270,6 +314,106 @@
       "flat_speed_wave10_anchor_kms": 175.82,
       "lensing_mass_offset_if_half_dex": 0.6020599913279624,
       "sqrt_pi_rs_over_RH_arcsec": 0.41540976116524214
+    },
+    "gravitational_energy": {
+      "polytrope_compactness": 0.26954510654058583,
+      "polytrope_deficit_fraction": 0.12403971582702855,
+      "uniform_star_compactness": 0.3,
+      "uniform_star_deficit_fraction": 0.10806255105693041,
+      "weak_field_compactness": 0.0001,
+      "weak_field_deficit_over_newtonian": 1.0000535748622141
+    },
+    "gravitational_susceptibility_wave3_bins": {
+      "all_between_minus_one_and_zero": true,
+      "earth_surface_exponent_sqrt_g_over_a0": 288284.0657678686,
+      "largest_gap_to_fitted_relation": 0.05637633226048404,
+      "never_falls_as_g_bar_rises": true,
+      "rows": [
+        {
+          "log10_g_bar": -11.69,
+          "points": 75,
+          "susceptibility_measured": -0.8851846378503117,
+          "susceptibility_of_fitted_relation": -0.8766949997663348
+        },
+        {
+          "log10_g_bar": -11.48,
+          "points": 191,
+          "susceptibility_measured": -0.8340413092562444,
+          "susceptibility_of_fitted_relation": -0.845702133694104
+        },
+        {
+          "log10_g_bar": -11.26,
+          "points": 308,
+          "susceptibility_measured": -0.7958262055330468,
+          "susceptibility_of_fitted_relation": -0.8058197030193675
+        },
+        {
+          "log10_g_bar": -11.05,
+          "points": 323,
+          "susceptibility_measured": -0.7601167080980515,
+          "susceptibility_of_fitted_relation": -0.7596152131137643
+        },
+        {
+          "log10_g_bar": -10.84,
+          "points": 283,
+          "susceptibility_measured": -0.704879077333361,
+          "susceptibility_of_fitted_relation": -0.7045886620251319
+        },
+        {
+          "log10_g_bar": -10.62,
+          "points": 229,
+          "susceptibility_measured": -0.6451866107664239,
+          "susceptibility_of_fitted_relation": -0.6369468142624468
+        },
+        {
+          "log10_g_bar": -10.41,
+          "points": 242,
+          "susceptibility_measured": -0.5831306165296654,
+          "susceptibility_of_fitted_relation": -0.5630212454936069
+        },
+        {
+          "log10_g_bar": -10.19,
+          "points": 229,
+          "susceptibility_measured": -0.4871386160086342,
+          "susceptibility_of_fitted_relation": -0.477104665850386
+        },
+        {
+          "log10_g_bar": -9.98,
+          "points": 204,
+          "susceptibility_measured": -0.3974404139256431,
+          "susceptibility_of_fitted_relation": -0.38968483995432196
+        },
+        {
+          "log10_g_bar": -9.76,
+          "points": 177,
+          "susceptibility_measured": -0.3081690290810637,
+          "susceptibility_of_fitted_relation": -0.2969866062138515
+        },
+        {
+          "log10_g_bar": -9.55,
+          "points": 137,
+          "susceptibility_measured": -0.22375288337131038,
+          "susceptibility_of_fitted_relation": -0.21307317198718617
+        },
+        {
+          "log10_g_bar": -9.34,
+          "points": 104,
+          "susceptibility_measured": -0.10874906186625588,
+          "susceptibility_of_fitted_relation": -0.1395980401957505
+        },
+        {
+          "log10_g_bar": -9.12,
+          "points": 85,
+          "susceptibility_measured": -0.022762779044188886,
+          "susceptibility_of_fitted_relation": -0.07913911130467292
+        },
+        {
+          "log10_g_bar": -8.91,
+          "points": 43,
+          "susceptibility_measured": -0.022762779044188886,
+          "susceptibility_of_fitted_relation": -0.039545562711190516
+        }
+      ]
     },
     "matter_time_numbers": {
       "clock_slowing_GM_over_R_c2": 6.953524676674789e-10,
@@ -531,16 +675,25 @@
       "star": "p = rho^2, central density 0.1, units G = c = 1",
       "time_mass_at_surface": 0.1397439152783078,
       "uniform_star_time_mass_equals_space_mass_everywhere": true
+    },
+    "vacuum_atom_numbers": {
+      "neutral_radius_Mpc": 0.43629695163271476,
+      "newtonian_pull_there_m_s2": 4.3934993808581405e-14,
+      "vacuum_push_there_m_s2": 4.3934993808581026e-14
     }
   },
   "status": {
     "E1_index_factorises_into_equal_first_order_halves": "PASS",
     "E2_eliminating_the_potential_gives_negative_mass_mass_form": "PASS",
     "E3_free_fall_is_the_path_of_greatest_proper_time": "PASS",
+    "E4_the_horizon_is_a_mirror_with_the_same_space_and_reversed_time": "PASS",
+    "E5_matter_and_vacuum_are_opposite_charges_for_time_and_like_charges_for_space": "PASS",
     "F1_wave3_lensing_bins_sit_on_kinematic_relation_not_0.60_dex_off": "PASS",
     "F2_hubble_tied_scale_with_nothing_fitted_stays_within_the_published_systematic": "PASS",
+    "F3_measured_gravitational_susceptibility_is_negative_and_bounded": "PASS",
     "N10_mass_read_from_time_equals_mass_read_from_space": "PASS",
     "N11_expansion_changes_pace_where_the_matter_time_imprint_changes_sign": "PASS",
+    "N12_gravitational_energy_is_negative_and_newtonian_in_the_weak_field": "PASS",
     "N1_medium_and_geodesic_bending_agree": "PASS",
     "N2_weak_field_series_matches_through_fourth_order": "PASS",
     "N3_each_half_gives_half_the_solar_bending": "PASS",

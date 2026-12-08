@@ -181,6 +181,70 @@ def exact_proper_time_principle():
     }
 
 
+def isotropic_clock_rate(x):
+    """Schwarzschild clock rate in the isotropic chart, x = m / (2 rho)."""
+    return (1 - x) / (1 + x)
+
+
+def exact_horizon_mirror():
+    """Two exact reflections of the field outside a mass.
+
+    Mass reversal, x -> -x, turns the clock rate into its reciprocal. Inversion through the horizon,
+    x -> 1/x, leaves every length unchanged and reverses the sign of the clock rate.
+    """
+    def areal(x):                                              # areal radius over m
+        return (1 + x) ** 2 / (2 * x)
+
+    def radial(x):                                             # proper radial length per unit of x, over m
+        return (1 + x) ** 2 / (2 * x * x)
+
+    samples = [Fraction(1, 7), Fraction(1, 3), Fraction(2, 5), Fraction(3, 4), Fraction(5, 2), Fraction(9)]
+    clock = isotropic_clock_rate
+    return {
+        'mass_reversal_gives_reciprocal_clock_rate': all(clock(-x) * clock(x) == 1 for x in samples),
+        'inversion_reverses_clock_rate': all(clock(1 / x) == -clock(x) for x in samples),
+        'inversion_preserves_areal_radius': all(areal(1 / x) == areal(x) for x in samples),
+        'inversion_preserves_radial_length': all(radial(1 / x) / (x * x) == radial(x) for x in samples),
+        'fixed_surface_clock_rate': str(clock(Fraction(1))),
+        'fixed_surface_areal_radius_over_m': str(areal(Fraction(1))),
+        'sample_x': fr(samples),
+        'clock_rate': fr([clock(x) for x in samples]),
+        'clock_rate_after_inversion': fr([clock(1 / x) for x in samples]),
+    }
+
+
+def exact_vacuum_atom(pressure_weight=3):
+    """A mass M in vacuum energy (Schwarzschild-de Sitter), units G = c = 1.
+
+    N^2 = 1 - 2M/r - r^2/R^2. The mass read from space is (r/2)(1 - N^2); the mass read from time is
+    (r^2/2) d(N^2)/dr. With rho V = r^3 / (2 R^2) the vacuum energy inside r, the first should be
+    M + rho V and the second M + (1 - w) rho V, where w = 3 counts the vacuum's pressure, p = -rho.
+    """
+    mass, horizon = Fraction(1, 2), Fraction(4)
+    r_times_n2 = [-2 * mass, Fraction(1), Fraction(0), -1 / horizon ** 2]            # polynomial r N^2
+    space_mass = [c / 2 for c in poly_add([Fraction(0), Fraction(1)], [-c for c in r_times_n2])]
+    slope = poly_derivative(r_times_n2)                                             # d(r N^2)/dr
+    time_mass = [c / 2 for c in poly_add(pmul([Fraction(0), Fraction(1)], slope), [-c for c in r_times_n2])]
+    vacuum = [Fraction(0), Fraction(0), Fraction(0), 1 / (2 * horizon ** 2)]          # rho V
+    neutral = Fraction(2)                                                           # neutral^3 = M R^2
+
+    def value(poly, r):
+        return sum(c * r ** k for k, c in enumerate(poly))
+
+    return {
+        'mass': str(mass), 'vacuum_horizon_radius': str(horizon),
+        'space_mass_is_M_plus_vacuum_energy': space_mass == poly_add([mass], vacuum),
+        'time_mass_is_M_minus_twice_vacuum_energy':
+            time_mass == poly_add([mass], [(1 - pressure_weight) * c for c in vacuum]),
+        'neutral_radius': str(neutral),
+        'neutral_radius_cubed_equals_M_R_squared': neutral ** 3 == mass * horizon ** 2,
+        'time_mass_at_neutral_radius': str(value(time_mass, neutral)),
+        'space_mass_at_neutral_radius_over_M': str(value(space_mass, neutral) / mass),
+        'clock_rate_squared_at_neutral_radius': str(value(r_times_n2, neutral) / neutral),
+        'time_mass_beyond_neutral_radius_is_negative': value(time_mass, neutral + Fraction(1, 2)) < 0,
+    }
+
+
 def grid_laplacian(side):
     """Dirichlet-grounded Laplacian of a side^3 cubic grid, integer entries."""
     idx = {}
@@ -625,15 +689,18 @@ def numerical_clock_rate_field_equation(pressure_weight=3.0):
 def integrate_polytrope(pressure_weight=3.0, k_eos=1.0, rho_centre=0.1, step=2.0e-4, max_steps=1000000):
     """Static star with p = k rho^2, units G = c = 1. Returns the surface state and the track.
 
-    y = (space mass m, density rho, log of unnormalised clock rate nu, time-mass integral I), where
-    dI/dr = 4 pi r^2 (rho + w p) exp(nu) S and w = 3 is what the clock-rate field equation requires.
+    y = (space mass m, density rho, log of unnormalised clock rate nu, time-mass integral I,
+    proper mass-energy J), where dI/dr = 4 pi r^2 (rho + w p) exp(nu) S, w = 3 is what the
+    clock-rate field equation requires, and dJ/dr = 4 pi r^2 rho S counts the matter put in.
     """
     def rhs(r, y):
-        m, rho, nu, _ = y
+        m, rho, nu = y[0], y[1], y[2]
         pressure = k_eos * rho * rho
         grav = (m + 4 * math.pi * r ** 3 * pressure) / (r * (r - 2 * m))
+        ruler = math.sqrt(r / (r - 2 * m))
         return (4 * math.pi * r * r * rho, -(1 + k_eos * rho) * grav / (2 * k_eos), grav,
-                4 * math.pi * r * r * (rho + pressure_weight * pressure) * math.exp(nu) * math.sqrt(r / (r - 2 * m)))
+                4 * math.pi * r * r * (rho + pressure_weight * pressure) * math.exp(nu) * ruler,
+                4 * math.pi * r * r * rho * ruler)
 
     def advance(r, y, h):
         k1 = rhs(r, y)
@@ -645,7 +712,8 @@ def integrate_polytrope(pressure_weight=3.0, k_eos=1.0, rho_centre=0.1, step=2.0
     r = step * 1e-3
     p_centre = k_eos * rho_centre ** 2
     y = (4 * math.pi / 3 * rho_centre * r ** 3, rho_centre, 0.0,
-         4 * math.pi / 3 * (rho_centre + pressure_weight * p_centre) * r ** 3)
+         4 * math.pi / 3 * (rho_centre + pressure_weight * p_centre) * r ** 3,
+         4 * math.pi / 3 * rho_centre * r ** 3)
     track = [(r,) + y]
     for _ in range(max_steps):
         trial = advance(r, y, step)
@@ -665,12 +733,12 @@ def integrate_polytrope(pressure_weight=3.0, k_eos=1.0, rho_centre=0.1, step=2.0
 
 def numerical_two_masses(pressure_weight=3.0):
     """Mass read from space (ruler excess) against mass read from time (flux of clock-rate slope)."""
-    radius, (mass, _, nu_surface, integral), track = integrate_polytrope(pressure_weight)
+    radius, (mass, _, nu_surface, integral, _), track = integrate_polytrope(pressure_weight)
     norm = math.sqrt(1 - 2 * mass / radius) / math.exp(nu_surface)     # clock rate matches the exterior
     time_mass = norm * integral
     rows = []
     for fraction in (0.25, 0.5, 0.75):
-        r, m, rho, nu, running = track[int(fraction * len(track))]
+        r, m, rho, nu, running, _ = track[int(fraction * len(track))]
         pressure = rho * rho
         clock, ruler = norm * math.exp(nu), math.sqrt(r / (r - 2 * m))
         flux_form = clock * ruler * (m + 4 * math.pi * r ** 3 * pressure)
@@ -763,6 +831,62 @@ def numerical_matter_time_numbers():
         'earth_radius_light_time_seconds': light_time,
         'clock_slowing_from_time_units_alone': planck_time_sq * compton_rate / light_time,
         'clock_slowing_GM_over_R_c2': GM_EARTH / (R_EARTH * C * C),
+    }
+
+
+def numerical_gravitational_energy(newtonian_coefficient=0.6):
+    """The mass seen from outside is less than the matter put in; the difference is gravity's.
+
+    For a uniform ball the Newtonian value of the deficit is (3/5) G M^2 / R.
+    """
+    def uniform_deficit(kappa):                                 # (matter put in - mass outside) / mass outside
+        put_in = integrate(lambda r: 1.5 * kappa * r * r / math.sqrt(1 - kappa * r * r), 0.0, 1.0)
+        return put_in / (kappa / 2) - 1
+
+    weak = 1.0e-4
+    radius, state, _ = integrate_polytrope()
+    return {
+        'uniform_star_compactness': STAR_KAPPA,
+        'uniform_star_deficit_fraction': uniform_deficit(STAR_KAPPA),
+        'weak_field_compactness': weak,
+        'weak_field_deficit_over_newtonian': uniform_deficit(weak) / (newtonian_coefficient * weak / 2),
+        'polytrope_compactness': 2 * state[0] / radius,
+        'polytrope_deficit_fraction': state[4] / state[0] - 1,
+    }
+
+
+def empirical_gravitational_susceptibility():
+    """The galaxy bins read as a dielectric: g_bar = (1 + chi) g_obs, so chi = g_bar / g_obs - 1."""
+    (bins,) = wave3_tables('SPARC_RAR_BINS')
+    fitted = 1.179e-10
+    rows = []
+    for log_gbar, log_gobs, _, points in bins:
+        rows.append({
+            'log10_g_bar': log_gbar, 'points': points,
+            'susceptibility_measured': 10.0 ** (log_gbar - log_gobs) - 1.0,
+            'susceptibility_of_fitted_relation': -math.exp(-math.sqrt(10.0 ** log_gbar / fitted)),
+        })
+    measured = [row['susceptibility_measured'] for row in rows]
+    return {
+        'rows': rows,
+        'all_between_minus_one_and_zero': all(-1.0 < v < 0.0 for v in measured),
+        'never_falls_as_g_bar_rises': all(a <= b for a, b in zip(measured, measured[1:])),
+        'largest_gap_to_fitted_relation': max(abs(row['susceptibility_measured']
+                                                  - row['susceptibility_of_fitted_relation']) for row in rows),
+        'earth_surface_exponent_sqrt_g_over_a0': math.sqrt(GM_EARTH / R_EARTH ** 2 / fitted),
+    }
+
+
+def numerical_vacuum_atom_numbers():
+    """Neutral radius of the Wave 10 galaxy's baryons in the Wave 11 cosmology with constant vacuum energy."""
+    gm = G_WAVE10 * GALAXY_MB_MSUN * M_SUN_WAVE10
+    h0 = 67.36 * 1000.0 / MPC
+    vacuum_rate_sq = (1.0 - WAVE11_OMEGA_M) * h0 * h0
+    neutral = (gm / vacuum_rate_sq) ** (1.0 / 3.0)
+    return {
+        'neutral_radius_Mpc': neutral / MPC,
+        'newtonian_pull_there_m_s2': gm / neutral ** 2,
+        'vacuum_push_there_m_s2': vacuum_rate_sq * neutral,
     }
 
 
@@ -924,7 +1048,8 @@ def empirical_galactic_half_test():
 
 def build():
     exact = {'index_algebra': exact_index_algebra(), 'schur_elimination': exact_schur_elimination(),
-             'proper_time_principle': exact_proper_time_principle()}
+             'proper_time_principle': exact_proper_time_principle(),
+             'horizon_mirror': exact_horizon_mirror(), 'vacuum_atom': exact_vacuum_atom()}
     numerical = {
         'two_charts_one_bending_angle': numerical_two_charts(),
         'sun_limb': numerical_sun(),
@@ -941,6 +1066,9 @@ def build():
         'two_masses': numerical_two_masses(),
         'cosmic_time_imprint': numerical_cosmic_time_imprint(),
         'matter_time_numbers': numerical_matter_time_numbers(),
+        'gravitational_energy': numerical_gravitational_energy(),
+        'gravitational_susceptibility_wave3_bins': empirical_gravitational_susceptibility(),
+        'vacuum_atom_numbers': numerical_vacuum_atom_numbers(),
     }
     status = verdicts(exact, numerical)
     return {
@@ -979,6 +1107,10 @@ def verdicts(exact, numerical):
     proper = exact['proper_time_principle']
     masses = numerical['two_masses']
     cosmic = numerical['cosmic_time_imprint']
+    mirror = exact['horizon_mirror']
+    atom = exact['vacuum_atom']
+    energy = numerical['gravitational_energy']
+    suscept = numerical['gravitational_susceptibility_wave3_bins']
     return {
         'E1_index_factorises_into_equal_first_order_halves': ok(all(alg.values())),
         'E2_eliminating_the_potential_gives_negative_mass_mass_form': ok(
@@ -1003,6 +1135,21 @@ def verdicts(exact, numerical):
             and len(cosmic['published_dark_sector_time_imprint_today']) == 4
             and abs(cosmic['time_imprint_per_unit_space_imprint']['radiation'] - 2.0) < 1e-12
             and abs(cosmic['time_imprint_per_unit_space_imprint']['vacuum energy'] + 2.0) < 1e-12),
+        'E4_the_horizon_is_a_mirror_with_the_same_space_and_reversed_time': ok(
+            mirror['mass_reversal_gives_reciprocal_clock_rate'] and mirror['inversion_reverses_clock_rate']
+            and mirror['inversion_preserves_areal_radius'] and mirror['inversion_preserves_radial_length']
+            and mirror['fixed_surface_clock_rate'] == '0' and mirror['fixed_surface_areal_radius_over_m'] == '2'),
+        'E5_matter_and_vacuum_are_opposite_charges_for_time_and_like_charges_for_space': ok(
+            atom['space_mass_is_M_plus_vacuum_energy'] and atom['time_mass_is_M_minus_twice_vacuum_energy']
+            and atom['neutral_radius_cubed_equals_M_R_squared'] and atom['time_mass_at_neutral_radius'] == '0'
+            and atom['space_mass_at_neutral_radius_over_M'] == '3/2'
+            and atom['time_mass_beyond_neutral_radius_is_negative']),
+        'N12_gravitational_energy_is_negative_and_newtonian_in_the_weak_field': ok(
+            energy['uniform_star_deficit_fraction'] > 0 and energy['polytrope_deficit_fraction'] > 0
+            and abs(energy['weak_field_deficit_over_newtonian'] - 1) < 1e-3),
+        'F3_measured_gravitational_susceptibility_is_negative_and_bounded': ok(
+            suscept['all_between_minus_one_and_zero'] and suscept['never_falls_as_g_bar_rises']
+            and len(suscept['rows']) == 14 and suscept['largest_gap_to_fitted_relation'] < 0.06),
         'N1_medium_and_geodesic_bending_agree': ok(
             all(r['same_bending_to_1e-12'] and r['same_impact_parameter_to_1e-12'] for r in charts)),
         'N2_weak_field_series_matches_through_fourth_order': ok(

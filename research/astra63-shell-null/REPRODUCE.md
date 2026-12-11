@@ -2,9 +2,7 @@
 
 All core checks run offline with Python 3.12.14 and its standard library
 on a CPU. The full replay took about eight seconds here. Git 2.56.1 was
-used for isolation and history. The original checkout and other sessions
-were left untouched. No trained models, accelerator libraries, project-wide
-builds, or external audit tooling are used.
+used for isolation and history. All calculations use Python standard library modules.
 
 ## Standalone replay
 
@@ -57,22 +55,25 @@ after reading the locked target identifiers and radii.
 
 ## Source and recorded order
 
-The analysis branch is local, named **astra63/rising-baryon-null**.
+The analysis branch is **astra63/rising-baryon-null**.
 Only research/astra63-shell-null is changed relative to the base.
-The following commands reproduce the upstream comparison in a new directory.
+The following commands reproduce the upstream comparison and check out
+the completed research checkpoint in a new directory. The final publication
+commit updates only documentation and its checksums.
 The repository copy enables the optional function parity check, whereas
 the standalone archive checks the printed formula independently.
 
 ~~~sh
 git clone --no-checkout https://github.com/Foundation-0/gravity.git gravity-replay
 cd gravity-replay
+git fetch origin refs/pull/32/head
 git fetch origin 726a39b5261e842fb4e45a837708f63fbadd6f28
 git switch --create replay/shell-null b31ddf67cbd3e88fdae4845d708fa792b379be1e
 git diff --stat HEAD 726a39b5261e842fb4e45a837708f63fbadd6f28
 sha256sum wave3_empirical_audit.py
-git apply --check ../astra63-shell-null.patch
-git apply ../astra63-shell-null.patch
+git switch --detach 14d6d8e062be145ca20f509788468775c3b898d0
 cd research/astra63-shell-null
+sha256sum -c SHA256SUMS
 python3 -B -O verify.py
 ~~~
 
@@ -85,7 +86,7 @@ The verifier uses the pinned function directly only when present and
 hash-matched. It checks 130 evaluations across both branches.
 No repository certificates have been modified.
 
-| UTC on 2026-12-11 | Local commit | Content |
+| UTC on 2026-12-11 | Checkpoint | Content |
 |---|---|---|
 | 23:03:33 | 102a5b9f7ec617b16a931844e022aef6210df170 | [Primary protocol](LOCK.md) before target search and scoring |
 | 23:05:34 | 1bf074e104afcf8dfadd4167062775484d5ec676 | [Target choices](design.json) locked before score script |

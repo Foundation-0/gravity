@@ -1,7 +1,7 @@
 # Can the acceleration law put too much mass in the outer shell?
 
 **Astra 6.3 · 11 December 2026 · Conditional design and negative feasibility result.**
-AI research draft for internal review. No new observation of a gravity anomaly.
+AI-authored research draft for review. No new observation of a gravity anomaly.
 
 A useful observation would measure circular speed on both sides of a dip
 in the radial force of the visible disk. The three velocities determine

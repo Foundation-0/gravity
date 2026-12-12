@@ -1,0 +1,206 @@
+{
+  "flrw_tracking": {
+    "endpoints": [
+      0,
+      0,
+      0
+    ],
+    "centres": [
+      0,
+      0,
+      0
+    ]
+  },
+  "flrw_gradient": {
+    "endpoints": [
+      256,
+      1024,
+      4096
+    ],
+    "centres": [
+      256,
+      1024,
+      4096
+    ]
+  },
+  "aest_uv": {
+    "endpoints": [
+      0,
+      0,
+      0
+    ],
+    "centres": [
+      0,
+      0,
+      0
+    ]
+  },
+  "aest_luminal": {
+    "endpoints": [
+      0,
+      0,
+      0
+    ],
+    "centres": [
+      0,
+      0,
+      0
+    ]
+  },
+  "aest_ir": {
+    "endpoints": [
+      256,
+      1024,
+      4096
+    ],
+    "centres": [
+      256,
+      1024,
+      4096
+    ]
+  },
+  "aest_yukawa": {
+    "endpoints": [
+      256,
+      1024,
+      4096
+    ],
+    "centres": [
+      256,
+      1024,
+      4096
+    ]
+  },
+  "aest_crossing": {
+    "endpoints": [
+      64,
+      247,
+      969
+    ],
+    "centres": [
+      58,
+      238,
+      951
+    ]
+  },
+  "aest_roundoff": {
+    "endpoints": [
+      0,
+      0,
+      0
+    ],
+    "centres": [
+      0,
+      0,
+      0
+    ]
+  },
+  "aest_thin": {
+    "endpoints": [
+      1,
+      1,
+      1
+    ],
+    "centres": [
+      0,
+      0,
+      0
+    ]
+  },
+  "aest_superluminal": {
+    "endpoints": [
+      0,
+      0,
+      0
+    ],
+    "centres": [
+      0,
+      0,
+      0
+    ]
+  },
+  "aest_gradient": {
+    "endpoints": [
+      256,
+      1024,
+      4096
+    ],
+    "centres": [
+      256,
+      1024,
+      4096
+    ]
+  },
+  "aest_tachyon": {
+    "endpoints": [
+      256,
+      1024,
+      4096
+    ],
+    "centres": [
+      256,
+      1024,
+      4096
+    ]
+  },
+  "coupled_ir": {
+    "endpoints": [
+      256,
+      1024,
+      4096
+    ],
+    "centres": [
+      256,
+      1024,
+      4096
+    ]
+  },
+  "coupled_uv": {
+    "endpoints": [
+      256,
+      1024,
+      4096
+    ],
+    "centres": [
+      256,
+      1024,
+      4096
+    ]
+  },
+  "wave10_pressure": {
+    "endpoints": [
+      0,
+      0,
+      0
+    ],
+    "centres": [
+      0,
+      0,
+      0
+    ]
+  },
+  "wave10_crossing": {
+    "endpoints": [
+      64,
+      250,
+      986
+    ],
+    "centres": [
+      60,
+      242,
+      970
+    ]
+  },
+  "wave10_roundoff": {
+    "endpoints": [
+      0,
+      0,
+      0
+    ],
+    "centres": [
+      0,
+      0,
+      0
+    ]
+  }
+}

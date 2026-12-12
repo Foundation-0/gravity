@@ -1,0 +1,2451 @@
+{
+  "B": 16383,
+  "comparisons": [
+    {
+      "blocks": 4,
+      "bootstrap_lower_median": [
+        "-244437289/1000000000",
+        "0"
+      ],
+      "delta_mae": "-9044033213/42000000000",
+      "estimator": "chords",
+      "groups": 124,
+      "holm": "45/8192",
+      "joint_radius": "80754449/3475000",
+      "mae_range": [
+        "-41501084581/126000000000",
+        "-122551673/8400000000"
+      ],
+      "overlap_radius": "81746949/6950000",
+      "p": "1/16384",
+      "pair": [
+        "hill",
+        "null"
+      ],
+      "sample": "groups",
+      "source_swap_p": "1/2",
+      "winner": "hill"
+    },
+    {
+      "blocks": 4,
+      "bootstrap_lower_median": [
+        "-817633/1000000000",
+        "17981739/500000000"
+      ],
+      "delta_mae": "144576571/7000000000",
+      "estimator": "chords",
+      "groups": 124,
+      "holm": "1",
+      "joint_radius": "80754449/3475000",
+      "mae_range": [
+        "-142239941/1575000000",
+        "191193627/1400000000"
+      ],
+      "overlap_radius": "255828057/27800000",
+      "p": "3839/16384",
+      "pair": [
+        "hill",
+        "power"
+      ],
+      "sample": "groups",
+      "source_swap_p": "1/8",
+      "winner": null
+    },
+    {
+      "blocks": 4,
+      "bootstrap_lower_median": [
+        "-21998171/250000000",
+        "0"
+      ],
+      "delta_mae": "-3236883571/31500000000",
+      "estimator": "chords",
+      "groups": 124,
+      "holm": "45/8192",
+      "joint_radius": "80754449/3475000",
+      "mae_range": [
+        "-3224598053/15750000000",
+        "281768017/3500000000"
+      ],
+      "overlap_radius": "81746949/6950000",
+      "p": "1/16384",
+      "pair": [
+        "hill",
+        "thomas_fermi"
+      ],
+      "sample": "groups",
+      "source_swap_p": "1/2",
+      "winner": "hill"
+    },
+    {
+      "blocks": 4,
+      "bootstrap_lower_median": [
+        "0",
+        "0"
+      ],
+      "delta_mae": "-17996603/2250000000",
+      "estimator": "chords",
+      "groups": 124,
+      "holm": "1",
+      "joint_radius": "80754449/3475000",
+      "mae_range": [
+        "-3110021927/31500000000",
+        "216425689/1800000000"
+      ],
+      "overlap_radius": "459532049/45200000",
+      "p": "5377/8192",
+      "pair": [
+        "hill",
+        "trapped_dust"
+      ],
+      "sample": "groups",
+      "source_swap_p": "7/8",
+      "winner": null
+    },
+    {
+      "blocks": 4,
+      "bootstrap_lower_median": [
+        "0",
+        "0"
+      ],
+      "delta_mae": "-1757192849/126000000000",
+      "estimator": "chords",
+      "groups": 124,
+      "holm": "1",
+      "joint_radius": "80754449/3475000",
+      "mae_range": [
+        "-13350893989/126000000000",
+        "2986405553/25200000000"
+      ],
+      "overlap_radius": "122829859/11120000",
+      "p": "475/1024",
+      "pair": [
+        "hill",
+        "wave10"
+      ],
+      "sample": "groups",
+      "source_swap_p": "7/8",
+      "winner": null
+    },
+    {
+      "blocks": 4,
+      "bootstrap_lower_median": [
+        "110749667/1000000000",
+        "55674807/250000000"
+      ],
+      "delta_mae": "9911492639/42000000000",
+      "estimator": "chords",
+      "groups": 124,
+      "holm": "45/8192",
+      "joint_radius": "38062/5505",
+      "mae_range": [
+        "12535903243/126000000000",
+        "36631687583/126000000000"
+      ],
+      "overlap_radius": "25215201/6887500",
+      "p": "1/16384",
+      "pair": [
+        "null",
+        "power"
+      ],
+      "sample": "groups",
+      "source_swap_p": "1/2",
+      "winner": "power"
+    },
+    {
+      "blocks": 4,
+      "bootstrap_lower_median": [
+        "0",
+        "0"
+      ],
+      "delta_mae": "2836913071/25200000000",
+      "estimator": "chords",
+      "groups": 124,
+      "holm": "45/8192",
+      "joint_radius": "38062/5505",
+      "mae_range": [
+        "7996279423/126000000000",
+        "19689944441/126000000000"
+      ],
+      "overlap_radius": "130441717/22040000",
+      "p": "1/16384",
+      "pair": [
+        "null",
+        "thomas_fermi"
+      ],
+      "sample": "groups",
+      "source_swap_p": "1/2",
+      "winner": "thomas_fermi"
+    },
+    {
+      "blocks": 4,
+      "bootstrap_lower_median": [
+        "0",
+        "213030337/1000000000"
+      ],
+      "delta_mae": "26124289871/126000000000",
+      "estimator": "chords",
+      "groups": 124,
+      "holm": "45/8192",
+      "joint_radius": "38062/5505",
+      "mae_range": [
+        "802806083/6000000000",
+        "1946009497/8400000000"
+      ],
+      "overlap_radius": "177911961/55100000",
+      "p": "1/16384",
+      "pair": [
+        "null",
+        "trapped_dust"
+      ],
+      "sample": "groups",
+      "source_swap_p": "1/2",
+      "winner": "trapped_dust"
+    },
+    {
+      "blocks": 4,
+      "bootstrap_lower_median": [
+        "0",
+        "100835463/500000000"
+      ],
+      "delta_mae": "2537490679/12600000000",
+      "estimator": "chords",
+      "groups": 124,
+      "holm": "45/8192",
+      "joint_radius": "38062/5505",
+      "mae_range": [
+        "4161396299/31500000000",
+        "126227269/562500000"
+      ],
+      "overlap_radius": "1290439/400000",
+      "p": "1/16384",
+      "pair": [
+        "null",
+        "wave10"
+      ],
+      "sample": "groups",
+      "source_swap_p": "3/8",
+      "winner": "wave10"
+    },
+    {
+      "blocks": 4,
+      "bootstrap_lower_median": [
+        "-142442921/1000000000",
+        "-42283107/500000000"
+      ],
+      "delta_mae": "-7774956281/63000000000",
+      "estimator": "chords",
+      "groups": 124,
+      "holm": "45/8192",
+      "joint_radius": "57000717/11020000",
+      "mae_range": [
+        "-4857968561/31500000000",
+        "-146392337/9000000000"
+      ],
+      "overlap_radius": "71159739/27800000",
+      "p": "1/16384",
+      "pair": [
+        "power",
+        "thomas_fermi"
+      ],
+      "sample": "groups",
+      "source_swap_p": "1/2",
+      "winner": "power"
+    },
+    {
+      "blocks": 4,
+      "bootstrap_lower_median": [
+        "-1166891/25000000",
+        "-21006701/1000000000"
+      ],
+      "delta_mae": "-1805094023/63000000000",
+      "estimator": "chords",
+      "groups": 124,
+      "holm": "45/8192",
+      "joint_radius": "67189739/13900000",
+      "mae_range": [
+        "-930193141/15750000000",
+        "8646049/252000000"
+      ],
+      "overlap_radius": "58367749/45200000",
+      "p": "1/16384",
+      "pair": [
+        "power",
+        "trapped_dust"
+      ],
+      "sample": "groups",
+      "source_swap_p": "1/2",
+      "winner": "power"
+    },
+    {
+      "blocks": 4,
+      "bootstrap_lower_median": [
+        "-67352873/1000000000",
+        "-21006701/1000000000"
+      ],
+      "delta_mae": "-4359571127/126000000000",
+      "estimator": "chords",
+      "groups": 124,
+      "holm": "45/8192",
+      "joint_radius": "67189739/13900000",
+      "mae_range": [
+        "-2785593109/42000000000",
+        "4109681953/126000000000"
+      ],
+      "overlap_radius": "102493181/55600000",
+      "p": "1/16384",
+      "pair": [
+        "power",
+        "wave10"
+      ],
+      "sample": "groups",
+      "source_swap_p": "1/2",
+      "winner": "power"
+    },
+    {
+      "blocks": 4,
+      "bootstrap_lower_median": [
+        "0",
+        "21151547/250000000"
+      ],
+      "delta_mae": "994977043/10500000000",
+      "estimator": "chords",
+      "groups": 124,
+      "holm": "45/8192",
+      "joint_radius": "57000717/11020000",
+      "mae_range": [
+        "882217391/31500000000",
+        "1483397677/12600000000"
+      ],
+      "overlap_radius": "296384663/110200000",
+      "p": "1/16384",
+      "pair": [
+        "thomas_fermi",
+        "trapped_dust"
+      ],
+      "sample": "groups",
+      "source_swap_p": "1/2",
+      "winner": "trapped_dust"
+    },
+    {
+      "blocks": 4,
+      "bootstrap_lower_median": [
+        "0",
+        "70754261/1000000000"
+      ],
+      "delta_mae": "319724041/3600000000",
+      "estimator": "chords",
+      "groups": 124,
+      "holm": "45/8192",
+      "joint_radius": "57000717/11020000",
+      "mae_range": [
+        "1087479959/42000000000",
+        "1995975673/18000000000"
+      ],
+      "overlap_radius": "593385281/220400000",
+      "p": "1/16384",
+      "pair": [
+        "thomas_fermi",
+        "wave10"
+      ],
+      "sample": "groups",
+      "source_swap_p": "3/8",
+      "winner": "wave10"
+    },
+    {
+      "blocks": 4,
+      "bootstrap_lower_median": [
+        "-242401/200000000",
+        "0"
+      ],
+      "delta_mae": "-749383081/126000000000",
+      "estimator": "chords",
+      "groups": 124,
+      "holm": "59/8192",
+      "joint_radius": "88811037/27800000",
+      "mae_range": [
+        "-915234199/126000000000",
+        "-213342547/126000000000"
+      ],
+      "overlap_radius": "2846237/2780000",
+      "p": "1/8192",
+      "pair": [
+        "trapped_dust",
+        "wave10"
+      ],
+      "sample": "groups",
+      "source_swap_p": "3/4",
+      "winner": "trapped_dust"
+    },
+    {
+      "blocks": 4,
+      "bootstrap_lower_median": [
+        "-94102233/500000000",
+        "0"
+      ],
+      "delta_mae": "-929059193/4500000000",
+      "estimator": "huber",
+      "groups": 124,
+      "holm": "45/8192",
+      "joint_radius": "38062/5505",
+      "mae_range": [
+        "-569089099/2250000000",
+        "-775750581/7000000000"
+      ],
+      "overlap_radius": "640102527/220400000",
+      "p": "1/16384",
+      "pair": [
+        "hill",
+        "null"
+      ],
+      "sample": "groups",
+      "source_swap_p": "1/2",
+      "winner": "hill"
+    },
+    {
+      "blocks": 4,
+      "bootstrap_lower_median": [
+        "8442721/1000000000",
+        "36521237/1000000000"
+      ],
+      "delta_mae": "235681913/9000000000",
+      "estimator": "huber",
+      "groups": 124,
+      "holm": "697/8192",
+      "joint_radius": "104492763/27800000",
+      "mae_range": [
+        "-2750741747/63000000000",
+        "1047877741/15750000000"
+      ],
+      "overlap_radius": "169876821/156400000",
+      "p": "17/8192",
+      "pair": [
+        "hill",
+        "power"
+      ],
+      "sample": "groups",
+      "source_swap_p": "1/2",
+      "winner": null
+    },
+    {
+      "blocks": 4,
+      "bootstrap_lower_median": [
+        "-5077527/250000000",
+        "0"
+      ],
+      "delta_mae": "-3029533697/42000000000",
+      "estimator": "huber",
+      "groups": 124,
+      "holm": "45/8192",
+      "joint_radius": "34190000/8089011",
+      "mae_range": [
+        "-2907617999/25200000000",
+        "300439379/42000000000"
+      ],
+      "overlap_radius": "63355789/27550000",
+      "p": "1/16384",
+      "pair": [
+        "hill",
+        "thomas_fermi"
+      ],
+      "sample": "groups",
+      "source_swap_p": "1/2",
+      "winner": "hill"
+    },
+    {
+      "blocks": 4,
+      "bootstrap_lower_median": [
+        "0",
+        "0"
+      ],
+      "delta_mae": "-113858509/25200000000",
+      "estimator": "huber",
+      "groups": 124,
+      "holm": "1",
+      "joint_radius": "67824517/20800314",
+      "mae_range": [
+        "-3794605951/126000000000",
+        "2822927993/126000000000"
+      ],
+      "overlap_radius": "150876639/224600000",
+      "p": "3559/8192",
+      "pair": [
+        "hill",
+        "trapped_dust"
+      ],
+      "sample": "groups",
+      "source_swap_p": "1/8",
+      "winner": null
+    },
+    {
+      "blocks": 4,
+      "bootstrap_lower_median": [
+        "0",
+        "0"
+      ],
+      "delta_mae": "-319375307/63000000000",
+      "estimator": "huber",
+      "groups": 124,
+      "holm": "1",
+      "joint_radius": "67824517/20800314",
+      "mae_range": [
+        "-1957065283/63000000000",
+        "187632751/7875000000"
+      ],
+      "overlap_radius": "51998369/55600000",
+      "p": "6443/16384",
+      "pair": [
+        "hill",
+        "wave10"
+      ],
+      "sample": "groups",
+      "source_swap_p": "1/2",
+      "winner": null
+    },
+    {
+      "blocks": 4,
+      "bootstrap_lower_median": [
+        "12111417/125000000",
+        "48058181/200000000"
+      ],
+      "delta_mae": "697933433/3000000000",
+      "estimator": "huber",
+      "groups": 124,
+      "holm": "45/8192",
+      "joint_radius": "38062/5505",
+      "mae_range": [
+        "448013749/4500000000",
+        "645886669/2250000000"
+      ],
+      "overlap_radius": "157120959/44080000",
+      "p": "1/16384",
+      "pair": [
+        "null",
+        "power"
+      ],
+      "sample": "groups",
+      "source_swap_p": "1/2",
+      "winner": "power"
+    },
+    {
+      "blocks": 4,
+      "bootstrap_lower_median": [
+        "0",
+        "0"
+      ],
+      "delta_mae": "16925056313/126000000000",
+      "estimator": "huber",
+      "groups": 124,
+      "holm": "45/8192",
+      "joint_radius": "38062/5505",
+      "mae_range": [
+        "152422979/1680000000",
+        "20764004719/126000000000"
+      ],
+      "overlap_radius": "1146948839/220400000",
+      "p": "1/16384",
+      "pair": [
+        "null",
+        "thomas_fermi"
+      ],
+      "sample": "groups",
+      "source_swap_p": "1/2",
+      "winner": "thomas_fermi"
+    },
+    {
+      "blocks": 4,
+      "bootstrap_lower_median": [
+        "0",
+        "210859113/1000000000"
+      ],
+      "delta_mae": "2827151651/14000000000",
+      "estimator": "huber",
+      "groups": 124,
+      "holm": "45/8192",
+      "joint_radius": "38062/5505",
+      "mae_range": [
+        "16295958071/126000000000",
+        "28564863973/126000000000"
+      ],
+      "overlap_radius": "712188249/220400000",
+      "p": "1/16384",
+      "pair": [
+        "null",
+        "trapped_dust"
+      ],
+      "sample": "groups",
+      "source_swap_p": "1/2",
+      "winner": "trapped_dust"
+    },
+    {
+      "blocks": 4,
+      "bootstrap_lower_median": [
+        "0",
+        "100835463/500000000"
+      ],
+      "delta_mae": "2537490679/12600000000",
+      "estimator": "huber",
+      "groups": 124,
+      "holm": "45/8192",
+      "joint_radius": "38062/5505",
+      "mae_range": [
+        "4161396299/31500000000",
+        "126227269/562500000"
+      ],
+      "overlap_radius": "1290439/400000",
+      "p": "1/16384",
+      "pair": [
+        "null",
+        "wave10"
+      ],
+      "sample": "groups",
+      "source_swap_p": "3/8",
+      "winner": "wave10"
+    },
+    {
+      "blocks": 4,
+      "bootstrap_lower_median": [
+        "-110367849/1000000000",
+        "-46951649/1000000000"
+      ],
+      "delta_mae": "-12388147873/126000000000",
+      "estimator": "huber",
+      "groups": 124,
+      "holm": "45/8192",
+      "joint_radius": "34190000/8089011",
+      "mae_range": [
+        "-17212376039/126000000000",
+        "231355249/42000000000"
+      ],
+      "overlap_radius": "112432763/55600000",
+      "p": "1/16384",
+      "pair": [
+        "power",
+        "thomas_fermi"
+      ],
+      "sample": "groups",
+      "source_swap_p": "1/2",
+      "winner": "power"
+    },
+    {
+      "blocks": 4,
+      "bootstrap_lower_median": [
+        "-7572921/200000000",
+        "-1693357/100000000"
+      ],
+      "delta_mae": "-1289613109/42000000000",
+      "estimator": "huber",
+      "groups": 124,
+      "holm": "45/8192",
+      "joint_radius": "104492763/27800000",
+      "mae_range": [
+        "-7604789491/126000000000",
+        "3751573099/126000000000"
+      ],
+      "overlap_radius": "169876821/156400000",
+      "p": "1/16384",
+      "pair": [
+        "power",
+        "trapped_dust"
+      ],
+      "sample": "groups",
+      "source_swap_p": "1/2",
+      "winner": "power"
+    },
+    {
+      "blocks": 4,
+      "bootstrap_lower_median": [
+        "-20210997/500000000",
+        "-27670799/1000000000"
+      ],
+      "delta_mae": "-984574349/31500000000",
+      "estimator": "huber",
+      "groups": 124,
+      "holm": "45/8192",
+      "joint_radius": "104492763/27800000",
+      "mae_range": [
+        "-15664177/250000000",
+        "128162507/3937500000"
+      ],
+      "overlap_radius": "36303233/27800000",
+      "p": "1/16384",
+      "pair": [
+        "power",
+        "wave10"
+      ],
+      "sample": "groups",
+      "source_swap_p": "1/2",
+      "winner": "power"
+    },
+    {
+      "blocks": 4,
+      "bootstrap_lower_median": [
+        "0",
+        "5226243/250000000"
+      ],
+      "delta_mae": "608522039/9000000000",
+      "estimator": "huber",
+      "groups": 124,
+      "holm": "45/8192",
+      "joint_radius": "34190000/8089011",
+      "mae_range": [
+        "372493567/31500000000",
+        "698444977/7875000000"
+      ],
+      "overlap_radius": "43476059/22040000",
+      "p": "1/16384",
+      "pair": [
+        "thomas_fermi",
+        "trapped_dust"
+      ],
+      "sample": "groups",
+      "source_swap_p": "1/2",
+      "winner": "trapped_dust"
+    },
+    {
+      "blocks": 4,
+      "bootstrap_lower_median": [
+        "0",
+        "19484579/1000000000"
+      ],
+      "delta_mae": "8449850477/126000000000",
+      "estimator": "huber",
+      "groups": 124,
+      "holm": "45/8192",
+      "joint_radius": "34190000/8089011",
+      "mae_range": [
+        "1779010691/126000000000",
+        "1563679231/18000000000"
+      ],
+      "overlap_radius": "8718339/4408000",
+      "p": "1/16384",
+      "pair": [
+        "thomas_fermi",
+        "wave10"
+      ],
+      "sample": "groups",
+      "source_swap_p": "3/8",
+      "winner": "wave10"
+    },
+    {
+      "blocks": 4,
+      "bootstrap_lower_median": [
+        "-8879/40000000",
+        "0"
+      ],
+      "delta_mae": "-69458069/126000000000",
+      "estimator": "huber",
+      "groups": 124,
+      "holm": "1",
+      "joint_radius": "88811037/27800000",
+      "mae_range": [
+        "-289955717/126000000000",
+        "932339/336000000"
+      ],
+      "overlap_radius": "2846237/2780000",
+      "p": "4441/8192",
+      "pair": [
+        "trapped_dust",
+        "wave10"
+      ],
+      "sample": "groups",
+      "source_swap_p": "3/4",
+      "winner": null
+    },
+    {
+      "blocks": 4,
+      "bootstrap_lower_median": [
+        "-103810983/500000000",
+        "0"
+      ],
+      "delta_mae": "-101509831/492187500",
+      "estimator": "wls",
+      "groups": 124,
+      "holm": "45/8192",
+      "joint_radius": "38062/5505",
+      "mae_range": [
+        "-5202032263/21000000000",
+        "-621918503/5250000000"
+      ],
+      "overlap_radius": "619946241/220400000",
+      "p": "1/16384",
+      "pair": [
+        "hill",
+        "null"
+      ],
+      "sample": "groups",
+      "source_swap_p": "1/2",
+      "winner": "hill"
+    },
+    {
+      "blocks": 4,
+      "bootstrap_lower_median": [
+        "1031051/500000000",
+        "20255421/500000000"
+      ],
+      "delta_mae": "389681891/15750000000",
+      "estimator": "wls",
+      "groups": 124,
+      "holm": "595/4096",
+      "joint_radius": "107659487/27800000",
+      "mae_range": [
+        "-2924860703/63000000000",
+        "4127939909/63000000000"
+      ],
+      "overlap_radius": "90211527/78200000",
+      "p": "17/4096",
+      "pair": [
+        "hill",
+        "power"
+      ],
+      "sample": "groups",
+      "source_swap_p": "1/2",
+      "winner": null
+    },
+    {
+      "blocks": 4,
+      "bootstrap_lower_median": [
+        "-5417727/500000000",
+        "0"
+      ],
+      "delta_mae": "-3003955837/42000000000",
+      "estimator": "wls",
+      "groups": 124,
+      "holm": "45/8192",
+      "joint_radius": "34190000/8089011",
+      "mae_range": [
+        "-14355112567/126000000000",
+        "471676199/126000000000"
+      ],
+      "overlap_radius": "27422651/11600000",
+      "p": "1/16384",
+      "pair": [
+        "hill",
+        "thomas_fermi"
+      ],
+      "sample": "groups",
+      "source_swap_p": "1/2",
+      "winner": "hill"
+    },
+    {
+      "blocks": 4,
+      "bootstrap_lower_median": [
+        "0",
+        "0"
+      ],
+      "delta_mae": "-269262911/63000000000",
+      "estimator": "wls",
+      "groups": 124,
+      "holm": "1",
+      "joint_radius": "88811037/27800000",
+      "mae_range": [
+        "-1779116741/63000000000",
+        "133690127/7000000000"
+      ],
+      "overlap_radius": "65207349/112300000",
+      "p": "6799/16384",
+      "pair": [
+        "hill",
+        "trapped_dust"
+      ],
+      "sample": "groups",
+      "source_swap_p": "1/8",
+      "winner": null
+    },
+    {
+      "blocks": 4,
+      "bootstrap_lower_median": [
+        "0",
+        "0"
+      ],
+      "delta_mae": "-101934991/21000000000",
+      "estimator": "wls",
+      "groups": 124,
+      "holm": "1",
+      "joint_radius": "32499961/10400157",
+      "mae_range": [
+        "-1801513517/63000000000",
+        "596320709/31500000000"
+      ],
+      "overlap_radius": "11775561/13900000",
+      "p": "741/2048",
+      "pair": [
+        "hill",
+        "wave10"
+      ],
+      "sample": "groups",
+      "source_swap_p": "1/2",
+      "winner": null
+    },
+    {
+      "blocks": 4,
+      "bootstrap_lower_median": [
+        "89217349/1000000000",
+        "243722821/1000000000"
+      ],
+      "delta_mae": "3637996483/15750000000",
+      "estimator": "wls",
+      "groups": 124,
+      "holm": "45/8192",
+      "joint_radius": "38062/5505",
+      "mae_range": [
+        "70585559/700000000",
+        "5973165907/21000000000"
+      ],
+      "overlap_radius": "3336473/950000",
+      "p": "1/16384",
+      "pair": [
+        "null",
+        "power"
+      ],
+      "sample": "groups",
+      "source_swap_p": "1/2",
+      "winner": "power"
+    },
+    {
+      "blocks": 4,
+      "bootstrap_lower_median": [
+        "0",
+        "0"
+      ],
+      "delta_mae": "678985969/5040000000",
+      "estimator": "wls",
+      "groups": 124,
+      "holm": "45/8192",
+      "joint_radius": "38062/5505",
+      "mae_range": [
+        "464276893/5040000000",
+        "2294208773/14000000000"
+      ],
+      "overlap_radius": "114097661/22040000",
+      "p": "1/16384",
+      "pair": [
+        "null",
+        "thomas_fermi"
+      ],
+      "sample": "groups",
+      "source_swap_p": "1/2",
+      "winner": "thomas_fermi"
+    },
+    {
+      "blocks": 4,
+      "bootstrap_lower_median": [
+        "0",
+        "25742453/125000000"
+      ],
+      "delta_mae": "1413777273/7000000000",
+      "estimator": "wls",
+      "groups": 124,
+      "holm": "45/8192",
+      "joint_radius": "38062/5505",
+      "mae_range": [
+        "4143397681/31500000000",
+        "2841283573/12600000000"
+      ],
+      "overlap_radius": "5556712/1721875",
+      "p": "1/16384",
+      "pair": [
+        "null",
+        "trapped_dust"
+      ],
+      "sample": "groups",
+      "source_swap_p": "1/2",
+      "winner": "trapped_dust"
+    },
+    {
+      "blocks": 4,
+      "bootstrap_lower_median": [
+        "0",
+        "100835463/500000000"
+      ],
+      "delta_mae": "2537490679/12600000000",
+      "estimator": "wls",
+      "groups": 124,
+      "holm": "45/8192",
+      "joint_radius": "38062/5505",
+      "mae_range": [
+        "4161396299/31500000000",
+        "126227269/562500000"
+      ],
+      "overlap_radius": "1290439/400000",
+      "p": "1/16384",
+      "pair": [
+        "null",
+        "wave10"
+      ],
+      "sample": "groups",
+      "source_swap_p": "3/8",
+      "winner": "wave10"
+    },
+    {
+      "blocks": 4,
+      "bootstrap_lower_median": [
+        "-113890677/1000000000",
+        "-49333049/1000000000"
+      ],
+      "delta_mae": "-1732760377/18000000000",
+      "estimator": "wls",
+      "groups": 124,
+      "holm": "45/8192",
+      "joint_radius": "34190000/8089011",
+      "mae_range": [
+        "-17091387331/126000000000",
+        "114541793/18000000000"
+      ],
+      "overlap_radius": "115599487/55600000",
+      "p": "1/16384",
+      "pair": [
+        "power",
+        "thomas_fermi"
+      ],
+      "sample": "groups",
+      "source_swap_p": "1/2",
+      "winner": "power"
+    },
+    {
+      "blocks": 4,
+      "bootstrap_lower_median": [
+        "-6677133/200000000",
+        "-726717/31250000"
+      ],
+      "delta_mae": "-73119619/2520000000",
+      "estimator": "wls",
+      "groups": 124,
+      "holm": "59/8192",
+      "joint_radius": "107659487/27800000",
+      "mae_range": [
+        "-232067491/3937500000",
+        "483523763/15750000000"
+      ],
+      "overlap_radius": "90211527/78200000",
+      "p": "1/8192",
+      "pair": [
+        "power",
+        "trapped_dust"
+      ],
+      "sample": "groups",
+      "source_swap_p": "1/2",
+      "winner": "power"
+    },
+    {
+      "blocks": 4,
+      "bootstrap_lower_median": [
+        "-2148851/62500000",
+        "-25320189/1000000000"
+      ],
+      "delta_mae": "-266361791/9000000000",
+      "estimator": "wls",
+      "groups": 124,
+      "holm": "59/8192",
+      "joint_radius": "107659487/27800000",
+      "mae_range": [
+        "-3782043593/63000000000",
+        "7695673/246093750"
+      ],
+      "overlap_radius": "7577319/5560000",
+      "p": "1/8192",
+      "pair": [
+        "power",
+        "wave10"
+      ],
+      "sample": "groups",
+      "source_swap_p": "1/2",
+      "winner": "power"
+    },
+    {
+      "blocks": 4,
+      "bootstrap_lower_median": [
+        "0",
+        "3861721/250000000"
+      ],
+      "delta_mae": "8473341689/126000000000",
+      "estimator": "wls",
+      "groups": 124,
+      "holm": "45/8192",
+      "joint_radius": "34190000/8089011",
+      "mae_range": [
+        "354283547/25200000000",
+        "3653402479/42000000000"
+      ],
+      "overlap_radius": "214858737/110200000",
+      "p": "1/16384",
+      "pair": [
+        "thomas_fermi",
+        "trapped_dust"
+      ],
+      "sample": "groups",
+      "source_swap_p": "1/2",
+      "winner": "trapped_dust"
+    },
+    {
+      "blocks": 4,
+      "bootstrap_lower_median": [
+        "0",
+        "15917073/1000000000"
+      ],
+      "delta_mae": "80002453/1200000000",
+      "estimator": "wls",
+      "groups": 124,
+      "holm": "45/8192",
+      "joint_radius": "34190000/8089011",
+      "mae_range": [
+        "24419833/1680000000",
+        "722280313/8400000000"
+      ],
+      "overlap_radius": "429944721/220400000",
+      "p": "1/16384",
+      "pair": [
+        "thomas_fermi",
+        "wave10"
+      ],
+      "sample": "groups",
+      "source_swap_p": "3/8",
+      "winner": "wave10"
+    },
+    {
+      "blocks": 4,
+      "bootstrap_lower_median": [
+        "-328893/1000000000",
+        "0"
+      ],
+      "delta_mae": "-18271031/31500000000",
+      "estimator": "wls",
+      "groups": 124,
+      "holm": "1",
+      "joint_radius": "88811037/27800000",
+      "mae_range": [
+        "-68963737/63000000000",
+        "8999309/15750000000"
+      ],
+      "overlap_radius": "2846237/2780000",
+      "p": "1503/4096",
+      "pair": [
+        "trapped_dust",
+        "wave10"
+      ],
+      "sample": "groups",
+      "source_swap_p": "7/8",
+      "winner": null
+    },
+    {
+      "blocks": 1,
+      "bootstrap_lower_median": [
+        "104503103/1000000000",
+        "261373839/500000000"
+      ],
+      "delta_mae": "358377079/1000000000",
+      "estimator": "chords",
+      "groups": 14,
+      "holm": "159/8192",
+      "joint_radius": "690000000/8547043",
+      "mae_range": [
+        "485178969/1400000000",
+        "1288378239/3500000000"
+      ],
+      "overlap_radius": "720027145/17094086",
+      "p": "3/8192",
+      "pair": [
+        "baryonic",
+        "mls"
+      ],
+      "sample": "rar",
+      "source_swap_p": "1",
+      "winner": "mls"
+    },
+    {
+      "blocks": 1,
+      "bootstrap_lower_median": [
+        "98827519/1000000000",
+        "510251799/1000000000"
+      ],
+      "delta_mae": "4663212963/14000000000",
+      "estimator": "chords",
+      "groups": 14,
+      "holm": "301/4096",
+      "joint_radius": "690000000/8547043",
+      "mae_range": [
+        "650641499/2000000000",
+        "4792109027/14000000000"
+      ],
+      "overlap_radius": "340512590/8547043",
+      "p": "7/4096",
+      "pair": [
+        "baryonic",
+        "power"
+      ],
+      "sample": "rar",
+      "source_swap_p": "1",
+      "winner": null
+    },
+    {
+      "blocks": 1,
+      "bootstrap_lower_median": [
+        "820851/8000000",
+        "522028027/1000000000"
+      ],
+      "delta_mae": "62163301/175000000",
+      "estimator": "chords",
+      "groups": 14,
+      "holm": "75/2048",
+      "joint_radius": "690000000/8547043",
+      "mae_range": [
+        "8593949/25000000",
+        "2558193171/7000000000"
+      ],
+      "overlap_radius": "353544007/8547043",
+      "p": "3/4096",
+      "pair": [
+        "baryonic",
+        "simple"
+      ],
+      "sample": "rar",
+      "source_swap_p": "1",
+      "winner": "simple"
+    },
+    {
+      "blocks": 1,
+      "bootstrap_lower_median": [
+        "57962119/1000000000",
+        "478015537/1000000000"
+      ],
+      "delta_mae": "655461031/2000000000",
+      "estimator": "chords",
+      "groups": 14,
+      "holm": "59/8192",
+      "joint_radius": "690000000/8547043",
+      "mae_range": [
+        "4430682183/14000000000",
+        "675039031/2000000000"
+      ],
+      "overlap_radius": "393602955/8547043",
+      "p": "1/8192",
+      "pair": [
+        "baryonic",
+        "standard"
+      ],
+      "sample": "rar",
+      "source_swap_p": "1",
+      "winner": "standard"
+    },
+    {
+      "blocks": 1,
+      "bootstrap_lower_median": [
+        "820851/8000000",
+        "522028027/1000000000"
+      ],
+      "delta_mae": "62163301/175000000",
+      "estimator": "chords",
+      "groups": 14,
+      "holm": "75/2048",
+      "joint_radius": "690000000/8547043",
+      "mae_range": [
+        "8593949/25000000",
+        "2558193171/7000000000"
+      ],
+      "overlap_radius": "353544007/8547043",
+      "p": "3/4096",
+      "pair": [
+        "baryonic",
+        "superfluid"
+      ],
+      "sample": "rar",
+      "source_swap_p": "1",
+      "winner": "superfluid"
+    },
+    {
+      "blocks": 1,
+      "bootstrap_lower_median": [
+        "-16322483/500000000",
+        "-88681/15625000"
+      ],
+      "delta_mae": "-354066143/14000000000",
+      "estimator": "chords",
+      "groups": 14,
+      "holm": "3503/8192",
+      "joint_radius": "145050388/16774843",
+      "mae_range": [
+        "-109556087/2800000000",
+        "-110922691/14000000000"
+      ],
+      "overlap_radius": "153825019/33549686",
+      "p": "113/8192",
+      "pair": [
+        "mls",
+        "power"
+      ],
+      "sample": "rar",
+      "source_swap_p": "1",
+      "winner": null
+    },
+    {
+      "blocks": 1,
+      "bootstrap_lower_median": [
+        "-5645249/500000000",
+        "-719651/1000000000"
+      ],
+      "delta_mae": "-22107513/7000000000",
+      "estimator": "chords",
+      "groups": 14,
+      "holm": "1",
+      "joint_radius": "30027145/8547043",
+      "mae_range": [
+        "-50318797/7000000000",
+        "2433273/1400000000"
+      ],
+      "overlap_radius": "1276937/1198432",
+      "p": "949/4096",
+      "pair": [
+        "mls",
+        "simple"
+      ],
+      "sample": "rar",
+      "source_swap_p": "1",
+      "winner": null
+    },
+    {
+      "blocks": 1,
+      "bootstrap_lower_median": [
+        "-5817623/125000000",
+        "-2240187/125000000"
+      ],
+      "delta_mae": "-61293127/2000000000",
+      "estimator": "chords",
+      "groups": 14,
+      "holm": "697/8192",
+      "joint_radius": "97205910/8547043",
+      "mae_range": [
+        "-545470103/14000000000",
+        "-303877143/14000000000"
+      ],
+      "overlap_radius": "67178765/17094086",
+      "p": "17/8192",
+      "pair": [
+        "mls",
+        "standard"
+      ],
+      "sample": "rar",
+      "source_swap_p": "1",
+      "winner": null
+    },
+    {
+      "blocks": 1,
+      "bootstrap_lower_median": [
+        "-5645249/500000000",
+        "-719651/1000000000"
+      ],
+      "delta_mae": "-22107513/7000000000",
+      "estimator": "chords",
+      "groups": 14,
+      "holm": "1",
+      "joint_radius": "30027145/8547043",
+      "mae_range": [
+        "-50318797/7000000000",
+        "2433273/1400000000"
+      ],
+      "overlap_radius": "1276937/1198432",
+      "p": "949/4096",
+      "pair": [
+        "mls",
+        "superfluid"
+      ],
+      "sample": "rar",
+      "source_swap_p": "1",
+      "winner": null
+    },
+    {
+      "blocks": 1,
+      "bootstrap_lower_median": [
+        "20301/125000000",
+        "10175747/500000000"
+      ],
+      "delta_mae": "309851117/14000000000",
+      "estimator": "chords",
+      "groups": 14,
+      "holm": "1071/4096",
+      "joint_radius": "145050388/16774843",
+      "mae_range": [
+        "61751961/14000000000",
+        "74378043/2000000000"
+      ],
+      "overlap_radius": "170802781/33549686",
+      "p": "63/8192",
+      "pair": [
+        "power",
+        "simple"
+      ],
+      "sample": "rar",
+      "source_swap_p": "1",
+      "winner": null
+    },
+    {
+      "blocks": 1,
+      "bootstrap_lower_median": [
+        "-204327/5000000",
+        "1361603/250000000"
+      ],
+      "delta_mae": "-37492873/7000000000",
+      "estimator": "chords",
+      "groups": 14,
+      "holm": "1",
+      "joint_radius": "97205910/8547043",
+      "mae_range": [
+        "-7469919/350000000",
+        "337977/43750000"
+      ],
+      "overlap_radius": "53090365/8547043",
+      "p": "3047/4096",
+      "pair": [
+        "power",
+        "standard"
+      ],
+      "sample": "rar",
+      "source_swap_p": "1",
+      "winner": null
+    },
+    {
+      "blocks": 1,
+      "bootstrap_lower_median": [
+        "20301/125000000",
+        "10175747/500000000"
+      ],
+      "delta_mae": "309851117/14000000000",
+      "estimator": "chords",
+      "groups": 14,
+      "holm": "1071/4096",
+      "joint_radius": "145050388/16774843",
+      "mae_range": [
+        "61751961/14000000000",
+        "74378043/2000000000"
+      ],
+      "overlap_radius": "170802781/33549686",
+      "p": "63/8192",
+      "pair": [
+        "power",
+        "superfluid"
+      ],
+      "sample": "rar",
+      "source_swap_p": "1",
+      "winner": null
+    },
+    {
+      "blocks": 1,
+      "bootstrap_lower_median": [
+        "-12505143/250000000",
+        "-695481/62500000"
+      ],
+      "delta_mae": "-384836863/14000000000",
+      "estimator": "chords",
+      "groups": 14,
+      "holm": "3915/8192",
+      "joint_radius": "97205910/8547043",
+      "mae_range": [
+        "-568040881/14000000000",
+        "-205001501/14000000000"
+      ],
+      "overlap_radius": "18387533/3894904",
+      "p": "135/8192",
+      "pair": [
+        "simple",
+        "standard"
+      ],
+      "sample": "rar",
+      "source_swap_p": "1",
+      "winner": null
+    },
+    {
+      "blocks": 1,
+      "bootstrap_lower_median": [
+        "0",
+        "0"
+      ],
+      "delta_mae": "0",
+      "estimator": "chords",
+      "groups": 14,
+      "holm": "1",
+      "joint_radius": "44355097/14100480",
+      "mae_range": [
+        "0",
+        "0"
+      ],
+      "overlap_radius": "0",
+      "p": "1",
+      "pair": [
+        "simple",
+        "superfluid"
+      ],
+      "sample": "rar",
+      "source_swap_p": "1",
+      "winner": null
+    },
+    {
+      "blocks": 1,
+      "bootstrap_lower_median": [
+        "1597713/1000000000",
+        "1395133/31250000"
+      ],
+      "delta_mae": "384836863/14000000000",
+      "estimator": "chords",
+      "groups": 14,
+      "holm": "3915/8192",
+      "joint_radius": "97205910/8547043",
+      "mae_range": [
+        "205001501/14000000000",
+        "568040881/14000000000"
+      ],
+      "overlap_radius": "18387533/3894904",
+      "p": "135/8192",
+      "pair": [
+        "standard",
+        "superfluid"
+      ],
+      "sample": "rar",
+      "source_swap_p": "1",
+      "winner": null
+    },
+    {
+      "blocks": 1,
+      "bootstrap_lower_median": [
+        "6587443/62500000",
+        "131698549/250000000"
+      ],
+      "delta_mae": "144000323/400000000",
+      "estimator": "huber",
+      "groups": 14,
+      "holm": "159/8192",
+      "joint_radius": "690000000/8547043",
+      "mae_range": [
+        "973404447/2800000000",
+        "1031601721/2800000000"
+      ],
+      "overlap_radius": "358707038/8547043",
+      "p": "3/8192",
+      "pair": [
+        "baryonic",
+        "mls"
+      ],
+      "sample": "rar",
+      "source_swap_p": "1",
+      "winner": "mls"
+    },
+    {
+      "blocks": 1,
+      "bootstrap_lower_median": [
+        "88166993/1000000000",
+        "259095513/500000000"
+      ],
+      "delta_mae": "2329957753/7000000000",
+      "estimator": "huber",
+      "groups": 14,
+      "holm": "301/4096",
+      "joint_radius": "690000000/8547043",
+      "mae_range": [
+        "569096261/1750000000",
+        "478881157/1400000000"
+      ],
+      "overlap_radius": "336718266/8547043",
+      "p": "7/4096",
+      "pair": [
+        "baryonic",
+        "power"
+      ],
+      "sample": "rar",
+      "source_swap_p": "1",
+      "winner": null
+    },
+    {
+      "blocks": 1,
+      "bootstrap_lower_median": [
+        "101195169/1000000000",
+        "264299169/500000000"
+      ],
+      "delta_mae": "4990622471/14000000000",
+      "estimator": "huber",
+      "groups": 14,
+      "holm": "75/2048",
+      "joint_radius": "690000000/8547043",
+      "mae_range": [
+        "4794101731/14000000000",
+        "5144029811/14000000000"
+      ],
+      "overlap_radius": "712627859/17094086",
+      "p": "3/4096",
+      "pair": [
+        "baryonic",
+        "simple"
+      ],
+      "sample": "rar",
+      "source_swap_p": "1",
+      "winner": "simple"
+    },
+    {
+      "blocks": 1,
+      "bootstrap_lower_median": [
+        "51877889/1000000000",
+        "505893/1000000"
+      ],
+      "delta_mae": "585106639/1750000000",
+      "estimator": "huber",
+      "groups": 14,
+      "holm": "59/8192",
+      "joint_radius": "690000000/8547043",
+      "mae_range": [
+        "2270193763/7000000000",
+        "2396852909/7000000000"
+      ],
+      "overlap_radius": "378866815/8547043",
+      "p": "1/8192",
+      "pair": [
+        "baryonic",
+        "standard"
+      ],
+      "sample": "rar",
+      "source_swap_p": "1",
+      "winner": "standard"
+    },
+    {
+      "blocks": 1,
+      "bootstrap_lower_median": [
+        "101195169/1000000000",
+        "264299169/500000000"
+      ],
+      "delta_mae": "4990622471/14000000000",
+      "estimator": "huber",
+      "groups": 14,
+      "holm": "75/2048",
+      "joint_radius": "690000000/8547043",
+      "mae_range": [
+        "4794101731/14000000000",
+        "5144029811/14000000000"
+      ],
+      "overlap_radius": "712627859/17094086",
+      "p": "3/4096",
+      "pair": [
+        "baryonic",
+        "superfluid"
+      ],
+      "sample": "rar",
+      "source_swap_p": "1",
+      "winner": "superfluid"
+    },
+    {
+      "blocks": 1,
+      "bootstrap_lower_median": [
+        "-2645729/100000000",
+        "-860317/100000000"
+      ],
+      "delta_mae": "-380095799/14000000000",
+      "estimator": "huber",
+      "groups": 14,
+      "holm": "1147/8192",
+      "joint_radius": "145958274/16774843",
+      "mae_range": [
+        "-557958893/14000000000",
+        "-125490289/14000000000"
+      ],
+      "overlap_radius": "153954853/33549686",
+      "p": "31/8192",
+      "pair": [
+        "mls",
+        "power"
+      ],
+      "sample": "rar",
+      "source_swap_p": "1",
+      "winner": null
+    },
+    {
+      "blocks": 1,
+      "bootstrap_lower_median": [
+        "-360559/62500000",
+        "902071/500000000"
+      ],
+      "delta_mae": "-24694417/7000000000",
+      "estimator": "huber",
+      "groups": 14,
+      "holm": "1",
+      "joint_radius": "27414076/8547043",
+      "mae_range": [
+        "-23492607/3500000000",
+        "707113/1400000000"
+      ],
+      "overlap_radius": "16442289/21572774",
+      "p": "1287/8192",
+      "pair": [
+        "mls",
+        "simple"
+      ],
+      "sample": "rar",
+      "source_swap_p": "1",
+      "winner": null
+    },
+    {
+      "blocks": 1,
+      "bootstrap_lower_median": [
+        "-2915153/62500000",
+        "-12904003/1000000000"
+      ],
+      "delta_mae": "-359158193/14000000000",
+      "estimator": "huber",
+      "groups": 14,
+      "holm": "1147/8192",
+      "joint_radius": "67733630/8547043",
+      "mae_range": [
+        "-93298861/2800000000",
+        "-32063313/2000000000"
+      ],
+      "overlap_radius": "57084621/21046088",
+      "p": "31/8192",
+      "pair": [
+        "mls",
+        "standard"
+      ],
+      "sample": "rar",
+      "source_swap_p": "1",
+      "winner": null
+    },
+    {
+      "blocks": 1,
+      "bootstrap_lower_median": [
+        "-360559/62500000",
+        "902071/500000000"
+      ],
+      "delta_mae": "-24694417/7000000000",
+      "estimator": "huber",
+      "groups": 14,
+      "holm": "1",
+      "joint_radius": "27414076/8547043",
+      "mae_range": [
+        "-23492607/3500000000",
+        "707113/1400000000"
+      ],
+      "overlap_radius": "16442289/21572774",
+      "p": "1287/8192",
+      "pair": [
+        "mls",
+        "superfluid"
+      ],
+      "sample": "rar",
+      "source_swap_p": "1",
+      "winner": null
+    },
+    {
+      "blocks": 1,
+      "bootstrap_lower_median": [
+        "536751/125000000",
+        "26244923/1000000000"
+      ],
+      "delta_mae": "66141393/2800000000",
+      "estimator": "huber",
+      "groups": 14,
+      "holm": "897/8192",
+      "joint_radius": "145958274/16774843",
+      "mae_range": [
+        "11282639/2000000000",
+        "73938773/2000000000"
+      ],
+      "overlap_radius": "172213211/33549686",
+      "p": "23/8192",
+      "pair": [
+        "power",
+        "simple"
+      ],
+      "sample": "rar",
+      "source_swap_p": "1",
+      "winner": null
+    },
+    {
+      "blocks": 1,
+      "bootstrap_lower_median": [
+        "-2268069/62500000",
+        "-5809607/1000000000"
+      ],
+      "delta_mae": "10468803/7000000000",
+      "estimator": "huber",
+      "groups": 14,
+      "holm": "1",
+      "joint_radius": "145958274/16774843",
+      "mae_range": [
+        "-54378313/3500000000",
+        "105012469/7000000000"
+      ],
+      "overlap_radius": "114839557/23154388",
+      "p": "7603/8192",
+      "pair": [
+        "power",
+        "standard"
+      ],
+      "sample": "rar",
+      "source_swap_p": "1",
+      "winner": null
+    },
+    {
+      "blocks": 1,
+      "bootstrap_lower_median": [
+        "536751/125000000",
+        "26244923/1000000000"
+      ],
+      "delta_mae": "66141393/2800000000",
+      "estimator": "huber",
+      "groups": 14,
+      "holm": "897/8192",
+      "joint_radius": "145958274/16774843",
+      "mae_range": [
+        "11282639/2000000000",
+        "73938773/2000000000"
+      ],
+      "overlap_radius": "172213211/33549686",
+      "p": "23/8192",
+      "pair": [
+        "power",
+        "superfluid"
+      ],
+      "sample": "rar",
+      "source_swap_p": "1",
+      "winner": null
+    },
+    {
+      "blocks": 1,
+      "bootstrap_lower_median": [
+        "-308233/6250000",
+        "-2020723/200000000"
+      ],
+      "delta_mae": "-309769359/14000000000",
+      "estimator": "huber",
+      "groups": 14,
+      "holm": "5859/8192",
+      "joint_radius": "67733630/8547043",
+      "mae_range": [
+        "-13530441/400000000",
+        "-130472763/14000000000"
+      ],
+      "overlap_radius": "33358351/10523044",
+      "p": "217/8192",
+      "pair": [
+        "simple",
+        "standard"
+      ],
+      "sample": "rar",
+      "source_swap_p": "1",
+      "winner": null
+    },
+    {
+      "blocks": 1,
+      "bootstrap_lower_median": [
+        "0",
+        "0"
+      ],
+      "delta_mae": "0",
+      "estimator": "huber",
+      "groups": 14,
+      "holm": "1",
+      "joint_radius": "9023215/2820096",
+      "mae_range": [
+        "0",
+        "0"
+      ],
+      "overlap_radius": "0",
+      "p": "1",
+      "pair": [
+        "simple",
+        "superfluid"
+      ],
+      "sample": "rar",
+      "source_swap_p": "1",
+      "winner": null
+    },
+    {
+      "blocks": 1,
+      "bootstrap_lower_median": [
+        "-144997/20000000",
+        "45105771/1000000000"
+      ],
+      "delta_mae": "309769359/14000000000",
+      "estimator": "huber",
+      "groups": 14,
+      "holm": "5859/8192",
+      "joint_radius": "67733630/8547043",
+      "mae_range": [
+        "130472763/14000000000",
+        "13530441/400000000"
+      ],
+      "overlap_radius": "33358351/10523044",
+      "p": "217/8192",
+      "pair": [
+        "standard",
+        "superfluid"
+      ],
+      "sample": "rar",
+      "source_swap_p": "1",
+      "winner": null
+    },
+    {
+      "blocks": 1,
+      "bootstrap_lower_median": [
+        "51988881/500000000",
+        "132379763/250000000"
+      ],
+      "delta_mae": "1258864011/3500000000",
+      "estimator": "wls",
+      "groups": 14,
+      "holm": "159/8192",
+      "joint_radius": "690000000/8547043",
+      "mae_range": [
+        "1219794573/3500000000",
+        "2570272083/7000000000"
+      ],
+      "overlap_radius": "715563957/17094086",
+      "p": "3/8192",
+      "pair": [
+        "baryonic",
+        "mls"
+      ],
+      "sample": "rar",
+      "source_swap_p": "1",
+      "winner": "mls"
+    },
+    {
+      "blocks": 1,
+      "bootstrap_lower_median": [
+        "108229297/1000000000",
+        "518999757/1000000000"
+      ],
+      "delta_mae": "673093229/2000000000",
+      "estimator": "wls",
+      "groups": 14,
+      "holm": "121/2048",
+      "joint_radius": "690000000/8547043",
+      "mae_range": [
+        "4584126577/14000000000",
+        "4840548667/14000000000"
+      ],
+      "overlap_radius": "3283636/82981",
+      "p": "11/8192",
+      "pair": [
+        "baryonic",
+        "power"
+      ],
+      "sample": "rar",
+      "source_swap_p": "1",
+      "winner": null
+    },
+    {
+      "blocks": 1,
+      "bootstrap_lower_median": [
+        "1279777/12500000",
+        "32872453/62500000"
+      ],
+      "delta_mae": "356289043/1000000000",
+      "estimator": "wls",
+      "groups": 14,
+      "holm": "75/2048",
+      "joint_radius": "690000000/8547043",
+      "mae_range": [
+        "2402767719/7000000000",
+        "2566309581/7000000000"
+      ],
+      "overlap_radius": "355213241/8547043",
+      "p": "3/4096",
+      "pair": [
+        "baryonic",
+        "simple"
+      ],
+      "sample": "rar",
+      "source_swap_p": "1",
+      "winner": "simple"
+    },
+    {
+      "blocks": 1,
+      "bootstrap_lower_median": [
+        "13138033/250000000",
+        "10322971/20000000"
+      ],
+      "delta_mae": "4726914621/14000000000",
+      "estimator": "wls",
+      "groups": 14,
+      "holm": "59/8192",
+      "joint_radius": "690000000/8547043",
+      "mae_range": [
+        "4586409511/14000000000",
+        "967231487/2800000000"
+      ],
+      "overlap_radius": "377525566/8547043",
+      "p": "1/8192",
+      "pair": [
+        "baryonic",
+        "standard"
+      ],
+      "sample": "rar",
+      "source_swap_p": "1",
+      "winner": "standard"
+    },
+    {
+      "blocks": 1,
+      "bootstrap_lower_median": [
+        "1279777/12500000",
+        "32872453/62500000"
+      ],
+      "delta_mae": "356289043/1000000000",
+      "estimator": "wls",
+      "groups": 14,
+      "holm": "75/2048",
+      "joint_radius": "690000000/8547043",
+      "mae_range": [
+        "2402767719/7000000000",
+        "2566309581/7000000000"
+      ],
+      "overlap_radius": "355213241/8547043",
+      "p": "3/4096",
+      "pair": [
+        "baryonic",
+        "superfluid"
+      ],
+      "sample": "rar",
+      "source_swap_p": "1",
+      "winner": "superfluid"
+    },
+    {
+      "blocks": 1,
+      "bootstrap_lower_median": [
+        "-13881659/500000000",
+        "96667/125000000"
+      ],
+      "delta_mae": "-323803441/14000000000",
+      "estimator": "wls",
+      "groups": 14,
+      "holm": "1905/4096",
+      "joint_radius": "134371569/16774843",
+      "mae_range": [
+        "-515418089/14000000000",
+        "-637033/112000000"
+      ],
+      "overlap_radius": "3084881/729341",
+      "p": "127/8192",
+      "pair": [
+        "mls",
+        "power"
+      ],
+      "sample": "rar",
+      "source_swap_p": "1",
+      "winner": null
+    },
+    {
+      "blocks": 1,
+      "bootstrap_lower_median": [
+        "-166909/31250000",
+        "44707/15625000"
+      ],
+      "delta_mae": "-23704721/7000000000",
+      "estimator": "wls",
+      "groups": 14,
+      "holm": "1",
+      "joint_radius": "8911381/2820096",
+      "mae_range": [
+        "-45036711/7000000000",
+        "2126391/3500000000"
+      ],
+      "overlap_radius": "8437152/10786387",
+      "p": "1471/8192",
+      "pair": [
+        "mls",
+        "simple"
+      ],
+      "sample": "rar",
+      "source_swap_p": "1",
+      "winner": null
+    },
+    {
+      "blocks": 1,
+      "bootstrap_lower_median": [
+        "-11538411/250000000",
+        "-623411/62500000"
+      ],
+      "delta_mae": "-308541423/14000000000",
+      "estimator": "wls",
+      "groups": 14,
+      "holm": "35/128",
+      "joint_radius": "65051132/8547043",
+      "mae_range": [
+        "-59719257/2000000000",
+        "-179120713/14000000000"
+      ],
+      "overlap_radius": "7762317/3006584",
+      "p": "35/4096",
+      "pair": [
+        "mls",
+        "standard"
+      ],
+      "sample": "rar",
+      "source_swap_p": "1",
+      "winner": null
+    },
+    {
+      "blocks": 1,
+      "bootstrap_lower_median": [
+        "-166909/31250000",
+        "44707/15625000"
+      ],
+      "delta_mae": "-23704721/7000000000",
+      "estimator": "wls",
+      "groups": 14,
+      "holm": "1",
+      "joint_radius": "8911381/2820096",
+      "mae_range": [
+        "-45036711/7000000000",
+        "2126391/3500000000"
+      ],
+      "overlap_radius": "8437152/10786387",
+      "p": "1471/8192",
+      "pair": [
+        "mls",
+        "superfluid"
+      ],
+      "sample": "rar",
+      "source_swap_p": "1",
+      "winner": null
+    },
+    {
+      "blocks": 1,
+      "bootstrap_lower_median": [
+        "-2592557/500000000",
+        "2307369/125000000"
+      ],
+      "delta_mae": "39484857/2000000000",
+      "estimator": "wls",
+      "groups": 14,
+      "holm": "1",
+      "joint_radius": "134371569/16774843",
+      "mae_range": [
+        "43754223/14000000000",
+        "469725133/14000000000"
+      ],
+      "overlap_radius": "80097811/16774843",
+      "p": "43/1024",
+      "pair": [
+        "power",
+        "simple"
+      ],
+      "sample": "rar",
+      "source_swap_p": "1",
+      "winner": null
+    },
+    {
+      "blocks": 1,
+      "bootstrap_lower_median": [
+        "-8070707/200000000",
+        "-2851207/1000000000"
+      ],
+      "delta_mae": "7631009/7000000000",
+      "estimator": "wls",
+      "groups": 14,
+      "holm": "1",
+      "joint_radius": "134371569/16774843",
+      "mae_range": [
+        "-55807091/3500000000",
+        "110560033/7000000000"
+      ],
+      "overlap_radius": "5956747/1218652",
+      "p": "7739/8192",
+      "pair": [
+        "power",
+        "standard"
+      ],
+      "sample": "rar",
+      "source_swap_p": "1",
+      "winner": null
+    },
+    {
+      "blocks": 1,
+      "bootstrap_lower_median": [
+        "-2592557/500000000",
+        "2307369/125000000"
+      ],
+      "delta_mae": "39484857/2000000000",
+      "estimator": "wls",
+      "groups": 14,
+      "holm": "1",
+      "joint_radius": "134371569/16774843",
+      "mae_range": [
+        "43754223/14000000000",
+        "469725133/14000000000"
+      ],
+      "overlap_radius": "80097811/16774843",
+      "p": "43/1024",
+      "pair": [
+        "power",
+        "superfluid"
+      ],
+      "sample": "rar",
+      "source_swap_p": "1",
+      "winner": null
+    },
+    {
+      "blocks": 1,
+      "bootstrap_lower_median": [
+        "-12457507/250000000",
+        "-513237/500000000"
+      ],
+      "delta_mae": "-261131981/14000000000",
+      "estimator": "wls",
+      "groups": 14,
+      "holm": "1",
+      "joint_radius": "65051132/8547043",
+      "mae_range": [
+        "-426540363/14000000000",
+        "-89047291/14000000000"
+      ],
+      "overlap_radius": "9173791/3006584",
+      "p": "447/8192",
+      "pair": [
+        "simple",
+        "standard"
+      ],
+      "sample": "rar",
+      "source_swap_p": "1",
+      "winner": null
+    },
+    {
+      "blocks": 1,
+      "bootstrap_lower_median": [
+        "0",
+        "0"
+      ],
+      "delta_mae": "0",
+      "estimator": "wls",
+      "groups": 14,
+      "holm": "1",
+      "joint_radius": "8911381/2820096",
+      "mae_range": [
+        "0",
+        "0"
+      ],
+      "overlap_radius": "0",
+      "p": "1",
+      "pair": [
+        "simple",
+        "superfluid"
+      ],
+      "sample": "rar",
+      "source_swap_p": "1",
+      "winner": null
+    },
+    {
+      "blocks": 1,
+      "bootstrap_lower_median": [
+        "-431233/62500000",
+        "892493/20000000"
+      ],
+      "delta_mae": "261131981/14000000000",
+      "estimator": "wls",
+      "groups": 14,
+      "holm": "1",
+      "joint_radius": "65051132/8547043",
+      "mae_range": [
+        "89047291/14000000000",
+        "426540363/14000000000"
+      ],
+      "overlap_radius": "9173791/3006584",
+      "p": "447/8192",
+      "pair": [
+        "standard",
+        "superfluid"
+      ],
+      "sample": "rar",
+      "source_swap_p": "1",
+      "winner": null
+    }
+  ],
+  "empirical_sha256": "757d1e2b81d9961ca31b8ecfeb1a0bb5e7b6d9a99b09ecc347c648dde902b5ab",
+  "m": 90,
+  "seed": 20261212,
+  "slope_bounds": {
+    "groups": {
+      "by_replacements": [
+        [
+          "404810000/529834563",
+          "404810000/529834563"
+        ],
+        [
+          "153707500/207702793",
+          "29514000/37423009"
+        ],
+        [
+          "191450000/267117759",
+          "726640000/894945709"
+        ],
+        [
+          "471730000/677378797",
+          "87040000/103876887"
+        ],
+        [
+          "289665000/427940803",
+          "270865000/311730133"
+        ],
+        [
+          "222100000/340337149",
+          "78850000/87763483"
+        ],
+        [
+          "11925000/19004357",
+          "100370000/107842303"
+        ],
+        [
+          "39456875/65310719",
+          "685880000/714668067"
+        ],
+        [
+          "11267500/19446737",
+          "27460000/27655413"
+        ],
+        [
+          "6649750/11998321",
+          "79945000/77581769"
+        ],
+        [
+          "561270000/1075062569",
+          "56250000/53008253"
+        ],
+        [
+          "124065000/256440949",
+          "329070000/297729739"
+        ],
+        [
+          "16737500/37947181",
+          "14462000/12569083"
+        ],
+        [
+          "263890000/665274501",
+          "72655000/60322213"
+        ],
+        [
+          "5087500/14242919",
+          "1045760000/828253267"
+        ],
+        [
+          "31990000/102917641",
+          "1362360000/1026201877"
+        ],
+        [
+          "96910000/361212557",
+          "532960000/381107619"
+        ],
+        [
+          "22880000/100335929",
+          "13420000/9095861"
+        ],
+        [
+          "160040000/841002817",
+          "139375000/88643009"
+        ],
+        [
+          "5277000/37319257",
+          "6667600/3983683"
+        ],
+        [
+          "73560000/813481109",
+          "24971000/13867941"
+        ],
+        [
+          "29370000/682908701",
+          "49820400/25971103"
+        ],
+        [
+          "-7550000/839996337",
+          "204120000/100464967"
+        ],
+        [
+          "-5049000/74390797",
+          "735645000/336081539"
+        ],
+        [
+          "-23800000/176091259",
+          "744050000/311667967"
+        ],
+        [
+          "-18220000/83281157",
+          "137212000/53417167"
+        ],
+        [
+          "-1623000/5185831",
+          "385627500/140076311"
+        ],
+        [
+          "-175080000/406787981",
+          "326605000/110592599"
+        ],
+        [
+          "-1068500/1834539",
+          "23227400/7297271"
+        ],
+        [
+          "-54982500/73480477",
+          "18973000/5404709"
+        ],
+        [
+          "-382880000/383624877",
+          "252140000/65639457"
+        ],
+        [
+          "-62460000/45204527",
+          "153830000/35512471"
+        ],
+        [
+          "-4405600/2396601",
+          "679510000/135323683"
+        ],
+        [
+          "-4160800/1501441",
+          "65060000/11184167"
+        ],
+        [
+          "-29714500/6967713",
+          "602060000/83418299"
+        ],
+        [
+          "-18280000/2514289",
+          "51950000/4975221"
+        ],
+        [
+          "-18132000/928981",
+          "838850000/39064023"
+        ]
+      ],
+      "nonvertical": 7861,
+      "rows": 126
+    },
+    "rar": {
+      "by_replacements": [
+        [
+          "43/65",
+          "43/65"
+        ],
+        [
+          "7/11",
+          "132/193"
+        ],
+        [
+          "5/8",
+          "61/85"
+        ],
+        [
+          "13/22",
+          "16/21"
+        ]
+      ],
+      "nonvertical": 91,
+      "rows": 14
+    },
+    "rar_low": {
+      "by_replacements": [
+        [
+          "53/86",
+          "53/86"
+        ],
+        [
+          "58/107",
+          "54/85"
+        ]
+      ],
+      "nonvertical": 21,
+      "rows": 7
+    }
+  },
+  "status": "EMPIRICAL-FIT"
+}

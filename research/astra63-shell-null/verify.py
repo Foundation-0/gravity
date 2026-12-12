@@ -6,6 +6,14 @@ import json
 import math
 import runpy
 import sys
+from pathlib import Path
+
+if __name__ == '__main__':
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from sweep import verify_sweeps
+from witness import verify_witnesses
+from certify import verify_certificates
 
 from shell import ROOT, SI, BRANCHES, design, distance, dump, wave
 from score import scores
@@ -156,6 +164,9 @@ def main():
         if file=='gasmap':
             require(abs(fresh['fine']['error']-fresh['nominal']['error'])<.001,'gas quadrature')
         print('PASS complete replay ' + file)
+    verify_witnesses()
+    verify_certificates()
+    verify_sweeps()
     print('PASS all checks')
 
 

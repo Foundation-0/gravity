@@ -111,7 +111,7 @@ the competing fits. They are bounds on whole prediction sets. Comparing
 two fits at one common, arbitrarily selected nuisance point can overstate
 the separation.
 
-For example, NGC 1003 has $c=(0.23953356,-1,0.71470566)$,
+For illustration only, rounded values for NGC 1003 are $c=(0.23953356,-1,0.71470566)$,
 $s\in[0.85804629,1.14633658]$ and the three $b$ intervals
 $[90.447,104.578]$, $[42.978,49.810]$, $[58.667,66.551]$. The largest
 possible baryonic contrast is 29.636 before multiplying by $s$.
@@ -172,6 +172,87 @@ The analytic guarantee does not rely on simulation. No uncertainty
 allowance has been spent for *estimated* nuisance limits. If those are
 statistical confidence bounds, reserve a separate failure budget and
 recompute the decision thresholds before confirmation.
+
+## Conservative numerical decisions
+
+The archive retains its original rounded diagnostics. For decisions use
+the two certified tables in [README](README.md) or [decide.py](decide.py).
+They use the same conservative halo set. Write $D_n(x)=\lfloor nx\rfloor/n$
+and $C_n(x)=-D_n(-x)$. Take $N=10^9$ and $J=10^{12}$.
+
+1. Use the catalogue decimals as rationals. Enclose $s_-$ below by
+   $s_l=D_J(s_-)$ and $s_+$ above by $s_h=C_J(s_+)$. With the adverse
+   baryonic corner for H set $U'=C_N(s_h c\cdot b_H)$. The three cases
+   in the table have positive ceilings. Thus the rescaling argument applies.
+2. At the opposite W corner use $v_i=\sqrt{s_l R_i F(b_{W,i})}$.
+   Round down with $D_N$ for positive coefficients and up with $C_N$ for
+   negative ones. This can only decrease $P(t)$. In each branch take a
+   grid value $m_j$ satisfying $P(m_j)>U'$ and $P(m_j+1/N)\le U'$.
+   Use $m'=\min_j m_j$. The rational pairs $(U',m')$ in table order are
+   $(33972763675,519001053)/N$, $(133087566022,3253980940)/N$ and
+   $(172869033746,102542799)/N$.
+3. Use upper quantiles $(q',q'_{90})$ of $(2865260239,2128045235)/N$
+   for three rings and $(2734368787,1959963985)/N$ for two. The first
+   table uses $D_{10000}$ on $m'$, $m'/(q'+q'_{90})$ and $m'/2$.
+4. For the instrument examples use $h=C_{10000}(\delta+q'\sigma)$
+   and $w=D_{10000}(m'-\delta-q'\sigma)$. A lower power bound for
+   either direction uses $g=\min(m'-h,w)-\delta$ and rounds
+   $\max(0,1-2k[1-\Phi(g/\sigma)])$ down. The calculator uses $J$
+   in place of 10000 for these cutoffs and returns zero-noise power
+   one only when $g>0$.
+
+Each test uses distance to $T\le U'$. Since $P$ is continuous and
+strictly decreasing for $t\ge0$, rejecting H requires $P(h)>U'$.
+Rejecting W requires **both** $w>0$ and $P(w)<U'$. These exact sign
+tests resolve equality without trusting either endpoint of a numerical
+root. The output fields `M` and `M_upper` bracket that root or zero.
+On the event that the per-ring perturbation is at most
+$\delta+q'\sigma$, the Lipschitz argument protects the true hypothesis
+under these cutoffs. Rounding cannot add a rejection on that event.
+The conditional statistical risk and calibration assumptions still apply.
+
+**Regression example.** At the adverse UGC 731 branch with $d=1$,
+the speeds are approximately (32.77873220837122, 73.85891289722250).
+With $\sigma=0$ and $\delta=1.626995$, both errors of
+(34.40572720, 72.23191790) are admissible. The original distance
+was approximately 1.6269859474652094. Using 3.2540 as a lower bound
+incorrectly rejected W below 1.627005. The new calculator cutoff is
+1.626985940 and both hypotheses survive. The error concerned the
+printed rule. Recomputing the original margin already retained W here.
+
+### Arithmetic and scope
+
+[The rational routines](exact.py) enclose π by Machin's formula and
+alternating arctangent sums, sine by adjacent Taylor sums and square
+roots by integer squaring. For $u$ check the integer powers for exponents
+$47/97$ and $1/2$, then bound $e^{-u}$ by alternating sums after range
+reduction. Directed squaring restores the scale. Integrating an odd-degree
+Taylor lower polynomial for $e^{-z}$ at $z=t^2/2$ bounds the Gaussian
+CDF from below for the positive arguments used here. The calculator
+caps this argument at 5 and uses a trivial zero power bound for $g\le0$.
+
+For three abscissae define $a=X_2-X_1$, $b=X_3-X_2$,
+$q=(b,-a-b,a)$, $L=q\cdot Y$, $D_{ij}=4(X_j-X_i)(Y_j-Y_i)$.
+Expansion gives $\Delta_{13}=\sum_i q_i(D_{1i}-D_{3i})=4(a+b)L$.
+Concavity requires $L\le0$. The weighted variance of the two slopes
+with weights $a,b$ is $L^2/[ab(a+b)]$ before normalizing by total weight.
+Its square loses the sign, so the verifier keeps the signed probe.
+
+[The sweep](sweep.py) intersects the affine constraints below twice,
+with inner and outer rational intervals. Equality of nested feasible
+sets follows from equal counts. It checks single contrasts separately
+from joint feasibility and certifies positive margins before comparing
+archived rankings. [Witness checks](witness.py) bracket first contact,
+reconstruct every stress example and bracket the NFW roots using
+$\log(1+x)=2\operatorname{atanh}(x/(2+x))$ with a geometric tail bound.
+Rounded contact estimates below are descriptive.
+
+For each gas variant the exact test covers all ratios in the saved
+eight-place rounding cells. The mismatch stays above 5%. As a separate
+shape check, substituting the reconstructed gas force for $H$ gives a
+positive chord defect for every variant. Gas in a disk has no spherical
+halo constraint. This check certifies arithmetic on the archived ratios.
+Pixel reduction and quadrature remain numerical and are replayed separately.
 
 ## When the prediction sets actually coincide
 
@@ -245,7 +326,7 @@ They are unrelated to the observed archive velocities.
   The different calibrations are observationally unresolved possibilities.
   No claim is made that these parameters are typical cosmological draws.
 
-The other branch and full precision examples are in [overlap.json](overlap.json).
+The other branch and eight-place examples are in [overlap.json](overlap.json).
 With a shared noise law, coincident means yield identical data distributions.
 Against that particular alternative no test can have power above its size.
 This obstruction concerns these rings and the stated interval model.

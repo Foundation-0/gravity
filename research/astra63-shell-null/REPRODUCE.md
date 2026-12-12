@@ -1,8 +1,10 @@
 # Reproduction and provenance
 
-All core checks run offline with Python 3.12.14 and its standard library
-on a CPU. The full replay took about eight seconds here. Git 2.56.1 was
-used for isolation and history. All calculations use Python standard library modules.
+The Python verifier runs offline on a CPU using the standard library.
+The original archive used Python 3.12.14. Its five JSON files, public data
+and protocol locks are unchanged. Replaying those historical computations
+uses floating point. The additional [certificate](METHOD.md#conservative-numerical-decisions)
+uses rational enclosures and independently checks the decision tables.
 
 ## Standalone replay
 
@@ -50,18 +52,69 @@ The first rejects the cusp ceiling and the second rejects the two local
 laws under the hypothetical bounds. The software cannot establish the
 observational preconditions. Actual input must be newly obtained,
 independently calibrated circular speeds at the frozen angular labels in
-the common catalogue convention. The calculator uses full precision
-after reading the locked target identifiers and radii.
+the common catalogue convention. The calculator parses decimal arguments
+exactly and derives the coefficients from the locked radii. Use the
+returned decisions, never the rounded reference fields in the archive.
+
+## Exact replay and independent integer check
+
+Run from here in the repository. A successful comparison is silent.
+The C11 verifier requires GCC with `__int128`. The second build disables
+inlining to reduce compiler memory during sanitizer instrumentation.
+
+~~~sh
+export CUDA_VISIBLE_DEVICES=""
+tmp=$(mktemp -d)
+python3 -I -B verify.py > "$tmp/plain"
+python3 -I -O -B verify.py > "$tmp/optimized"
+python3 -I -B -W error verify.py > "$tmp/warnings"
+cmp "$tmp/plain" "$tmp/optimized"
+cmp "$tmp/plain" "$tmp/warnings"
+src=../../c/shell_envelope_verify.c
+gcc -std=c11 -O3 -Wall -Wextra -Werror "$src" -o "$tmp/check"
+python3 -I -B certify.py --export > "$tmp/certificate"
+"$tmp/check" < "$tmp/certificate"
+python3 -I -B certify.py --c "$tmp/check"
+gcc -std=c11 -O3 -Wall -Wextra -Werror -fno-inline -fno-omit-frame-pointer \
+    -fsanitize=address,undefined -fno-sanitize-recover=all -no-pie "$src" -o "$tmp/san"
+python3 -I -B -W error certify.py --c "$tmp/san"
+python3 -I -B decide.py UGC00731 34.40572720 72.23191790 --sigma 0 --bias 1.626995
+~~~
+
+The last command must retain both hypotheses. The verifier also checks
+a root exactly at both cutoffs and perturbations of $10^{-22}$ km/s.
+The two readers must reject 69 altered certificates at the intended checks.
+The changes include inward rounding, an increased or zeroed separation,
+inverted slopes, decreasing mass, a blocked chord, shifted calibration,
+branch substitution, and inconsistent speeds, baryons or gas mismatch.
+These are data mutations. A crash or a generic parse error fails the test.
+
+The stream has space-separated integers and one record per line. Indices
+start at zero. The table and branch records follow README order.
+
+| Tag | Contents in order |
+|---|---|
+| T | Case, lower and upper scales × $10^{12}$, ceiling and two upper quantiles × $10^9$, then margin, noise, bias, halo cutoff, law cutoff and power fraction × $10^4$ |
+| B | Branch, powers $u$ floored at $10^{15}$, adverse speeds and lower margin × $10^9$ |
+| X | Two observed speeds, bias and former printed margin × $10^9$ |
+| P, E | Point ordinates, then interval lows and highs at radii 1, 2, 3 |
+| S | Witness index, both scales, H and halo baryons × $10^8$, power floors × $10^{15}$, speeds × $10^8$ |
+| G | Variant index, second and third relative force ratios and mismatch × $10^8$ |
+
+Python checks the complete search, archived sources, NFW fits and
+published text. C independently reconstructs the three operational
+cases from the five fixed catalogue rows. It checks the enclosures,
+strict inequalities, shell constraints, stress records and gas arithmetic.
+It takes the exported gas ratios as inputs. It does not read the FITS
+image, repeat the full search or authenticate the stream. Use the repository
+checksum manifest for the C source and the local one for this dossier.
 
 ## Source and recorded order
 
-The analysis branch is **astra63/rising-baryon-null**.
-Only research/astra63-shell-null is changed relative to the base.
-The following commands reproduce the upstream comparison and check out
-the completed research checkpoint in a new directory. The final publication
-commit updates only documentation and its checksums.
-The repository copy enables the optional function parity check, whereas
-the standalone archive checks the printed formula independently.
+These commands describe the original research checkpoint, before
+the conservative threshold correction. The repository copy enables the
+optional function parity check. The standalone archive checks the printed
+formula independently.
 
 ~~~sh
 git clone --no-checkout https://github.com/Foundation-0/gravity.git gravity-replay
@@ -155,8 +208,11 @@ radial structure to test acceleration laws. Spherical, decreasing
 density is a familiar [halo modeling assumption](https://academic.oup.com/mnras/article/443/4/3712/1014379).
 The proposed contribution in this dossier is the finite-ring feasibility
 criterion combined with explicit calibration limits, velocity-distance
-power bounds and target-level counterexamples. No literature priority
-or new law of nature is claimed.
+power bounds and target-level counterexamples. The concave envelope, signed second
+difference, weighted variance, interval arithmetic and Lipschitz argument
+are standard tools. The correction concerns their application to the locked
+numbers and a reproducible false rejection. No literature priority or new
+law of nature is claimed.
 
 The [SPARC error discussion](https://arxiv.org/pdf/1610.08981#page=3)
 uses roughly 10% H I calibration and 25% stellar mass-to-light scatter.

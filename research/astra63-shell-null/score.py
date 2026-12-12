@@ -8,12 +8,12 @@ LOCK = '337a2016ae9bea978b4838b5274fb8a42fc923e88c96f10d33e4dbad0b67cd2c'
 DESIGN = '0042d2c092328e3b00455a94b81f9dfc4bb75f740563ec5835111681d69416d1'
 
 
-def targets():
+def targets(*, parse_float=float):
     for path,pin in [('LOCK.md',LOCK),('design.json',DESIGN)]:
         raw = (ROOT/path).read_bytes()
         if hashlib.sha256(raw).hexdigest() != pin:
             raise ValueError('analysis lock changed at '+path)
-    return json.loads(raw)['targets']
+    return json.loads(raw, parse_float=parse_float)['targets']
 
 
 def forecast(m,k):

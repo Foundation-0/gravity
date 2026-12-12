@@ -1,6 +1,6 @@
 # Can the acceleration law put too much mass in the outer shell?
 
-**Astra 6.3 · 11 December 2026 · Conditional design and negative feasibility result.**
+**11 December 2026 · Conditional design and negative feasibility result.**
 AI-authored research draft for review. No new observation of a gravity anomaly.
 
 A useful observation would measure circular speed on both sides of a dip
@@ -29,18 +29,23 @@ hypotheses. A more precise rotation curve alone cannot guarantee an answer.
 | Dark halo | Any spherical decreasing or constant density | Spherical NFW, unrestricted scale and amplitude |
 | Radii in catalogue kpc | 18.65, 26.08, 30.24 | 2.73, 8.19 |
 | Angular labels in arcsec | 337.44, 471.88, 547.14 | 45.05, 135.14 |
-| Coefficients in radial order | 0.239534, −1, 0.714706 | −1, 1 |
-| Maximum halo-model contrast | 33.973 | 133.088 |
-| Minimum Wave 3 contrast at d = 0.94 | 42.520 | 273.225 |
-| Minimum Wave 3 contrast at d = 1 | 42.072 | 272.503 |
-| Guaranteed separation m in km/s | 0.5190 | 3.2540 |
-| Sufficient 90% power, zero bias, σ below | 0.1039 km/s | 0.6932 km/s |
-| Maximum tolerable bias even at zero noise | <0.2595 km/s | <1.6270 km/s |
+| Approximate coefficients in radial order | 0.239534, −1, 0.714706 | −1, 1 |
 
-The contrast is $T=\sum c_j V_j^2/R_j$ in (km/s)²/kpc. The table bounds
-apply to noise-free speeds in the catalogue convention. The velocity gap
-is a lower bound on how far apart the vectors must be in at least one ring.
-Use full coefficients from [the design](design.json).
+The contrast is $T=\sum c_j V_j^2/R_j$ in (km/s)²/kpc. Compute the
+coefficients from the catalogue radii using [the formulas](METHOD.md).
+The angular labels, coefficients and historical JSON numbers are rounded
+for reference. Use [the calculator](decide.py) for decisions.
+
+| Certified case | Halo ceiling U | Separation m at least | σ below for 90% power at δ = 0 | δ below at σ = 0 |
+|---|---:|---:|---:|---:|
+| NGC 1003 | 33.972763675 | 0.5190 | 0.1039 | 0.2595 |
+| UGC 731 | 133.087566022 | 3.2539 | 0.6931 | 1.6269 |
+| UGC 731, wider map | 172.869033746 | 0.1025 | 0.0218 | 0.0512 |
+
+Here m, σ and δ are in km/s. Separation means that at least one ring
+differs by at least m between any two noise-free predictions. The last row
+is a sensitivity calculation with ±10% distance, ±5° inclination and the
+wider map errors. Only the first two rows are prospective designs.
 
 Both tests require the true distance within ±10% of the catalogue distance,
 one inclination within ±3° of the catalogue value, and per-ring effective
@@ -60,7 +65,7 @@ pairs. The cusp condition separates in 322 pairs from 11 galaxies.
 Zero candidates pass in the wider search. Repeated tuples are correlated
 and the counts carry no significance level.
 
-| Baseline and subset | Best galaxy | Design m | Archive T | Archive M in km/s | Reported speed errors in km/s |
+| Baseline and subset | Best galaxy | Approximate design m | Archive T | Archive M in km/s | Reported speed errors in km/s |
 |---|---|---:|---:|---:|---|
 | Broad, engineering | D564-8 | 0 | −187.79 | 0 | 1.53, 1.41 |
 | Broad, replay | NGC 1003 | 0.519 | 1.20 | 0 | 3.90, 2.40, 1.60 |
@@ -101,18 +106,12 @@ cannot demonstrate the needed accuracy.
   including material beyond the last ring, with warp, thickness and beam
   effects propagated. Under the wider map errors, even perfect knowledge of
   distance and inclination leaves identical predictions possible.
-  With the narrow box, allowing just ±0.993% independent deviations in
-  total acceleration already admits overlap for d = 1. This is a demanding
-  test of the deterministic extension.
+  The [contact calculation](overlap.json) illustrates the sensitivity
+  to small deviations from a deterministic pointwise law.
 * **UGC 731** would benefit first from an independent resolved-star distance
-  and a two-sided, beam-convolved H I and optical velocity field. With the
-  wider map errors and ±5° inclination, a distance interval centered on
-  12.50 Mpc must have fractional half-width below about 11.20% to guarantee
-  noiseless separation for both branches. Even ±10% then yields only
-  0.103 km/s margin and needs σ below 0.022 km/s at zero bias for the
-  conservative 90% guarantee. Improving the map and inclination to the
-  narrow box raises that margin to 3.254 km/s. A cored halo can evade
-  this pair test.
+  and a two-sided, beam-convolved H I and optical velocity field. The
+  wider-map calculation shows how little separation remains even with
+  a ±10% distance bound. A cored halo can evade this pair test.
 * Before looking at new outcomes, validate the effective force intervals,
   angular assignment, distance and common geometry using independent
   information. Model pressure support, center, streaming, warp, beam
@@ -137,8 +136,15 @@ specified systematics, intrinsic scatter or selection on new outcomes.
 
 | Hypothetical qualified instrument performance | Reject halo above M | Reject laws below M | Guaranteed power both ways |
 |---|---:|---:|---:|
-| NGC 1003, δ = 0.05, σ = 0.08 km/s | 0.2792 | 0.2398 | ≥94.69% |
+| NGC 1003, δ = 0.05, σ = 0.08 km/s | 0.2793 | 0.2397 | ≥94.68% |
 | UGC 731, δ = 0.50, σ = 0.45 km/s | 1.7305 | 1.5235 | ≥95.41% |
+
+Use strict comparisons. Retain the corresponding hypothesis on equality.
+The tables round the halo cutoff up and the law cutoff down. The example
+power bounds include that rounding. The calculator uses finer certified
+limits, so it may resolve a case left open by these tables. Its M and
+M_upper enclose the distance to the stated conservative ceiling. The
+[certificate checks](certify.py) verify both tables against the data.
 
 These are precision targets. [Seeded synthetic controls](diagnostics.json)
 are illustrations of the error rule. See [the exact commands, data

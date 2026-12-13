@@ -1,0 +1,38 @@
+name: Robust acceleration and exact stability
+
+on:
+  pull_request:
+    paths:
+      - 'research/robust-spectral-stability-202612/**'
+      - '.github/workflows/robust-spectral-stability.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'research/robust-spectral-stability-202612/**'
+      - '.github/workflows/robust-spectral-stability.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      CUDA_VISIBLE_DEVICES: ''
+      WEIGHTS: '0'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: '3.14'
+      - name: Install GMP headers if missing
+        run: |
+          if ! dpkg -s libgmp-dev >/dev/null 2>&1; then
+            sudo apt-get update
+            sudo apt-get install -y libgmp-dev
+          fi
+      - name: Regenerate and independently verify reports
+        working-directory: research/robust-spectral-stability-202612
+        run: bash check.sh

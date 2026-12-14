@@ -1,0 +1,83 @@
+{
+  "adversarial_4000_totals": {
+    "M1_naive_f64_cholesky": {
+      "breakdowns": 86,
+      "chirality_breaks": 751,
+      "fn_miss": 438,
+      "fp_alert": 137,
+      "tier1": 0,
+      "tier2": 0,
+      "tier3": 0,
+      "total": 4000,
+      "uncertified": 0,
+      "wrong": 628
+    },
+    "M2_f64_fma_adjugate": {
+      "breakdowns": 351,
+      "chirality_breaks": 305,
+      "fn_miss": 505,
+      "fp_alert": 132,
+      "tier1": 0,
+      "tier2": 0,
+      "tier3": 0,
+      "total": 4000,
+      "uncertified": 0,
+      "wrong": 696
+    },
+    "M3_dyadic_congruence_f64": {
+      "breakdowns": 393,
+      "chirality_breaks": 281,
+      "fn_miss": 538,
+      "fp_alert": 164,
+      "tier1": 0,
+      "tier2": 0,
+      "tier3": 0,
+      "total": 4000,
+      "uncertified": 0,
+      "wrong": 797
+    },
+    "M4_dyadic_equivariant_dekker": {
+      "breakdowns": 0,
+      "chirality_breaks": 0,
+      "fn_miss": 287,
+      "fp_alert": 0,
+      "tier1": 0,
+      "tier2": 4000,
+      "tier3": 0,
+      "total": 4000,
+      "uncertified": 0,
+      "wrong": 287
+    },
+    "M5_adaptive_wilkinson_exact_guard": {
+      "breakdowns": 0,
+      "chirality_breaks": 0,
+      "fn_miss": 0,
+      "fp_alert": 0,
+      "tier1": 21,
+      "tier2": 3013,
+      "tier3": 966,
+      "total": 4000,
+      "uncertified": 0,
+      "wrong": 0
+    }
+  },
+  "c11_verdict_sha256": "e87d0c8b15ca8667a626a47ad859043d1d549b67400e2233bb113862feb79049",
+  "canonical_report_sha256": "09b6ffcf338363c9b3b599c80b3d7f9de0c1043c2b42ea7b35253f7729a333fc",
+  "cross_oracle_matches": 5000,
+  "input_sha256": "e3520adb2e498c2242fd937a23b8fe1551c320b5106859c912e433fdd27ece23",
+  "null_1000_m5": {
+    "breakdowns": 0,
+    "chirality_breaks": 0,
+    "fn_miss": 0,
+    "fp_alert": 0,
+    "tier1": 1000,
+    "tier2": 0,
+    "tier3": 0,
+    "total": 1000,
+    "uncertified": 0,
+    "wrong": 0
+  },
+  "py_3d_s3_permutation_exact_checks": 600,
+  "py_fraction_truth_sha256": "6ddc6c5a7c97b1a2047afa3f699e9de05a6c218ddd9e0461cb5d5e95b56e8702",
+  "seed": 2026121401
+}

@@ -1,0 +1,135 @@
+{
+  "all_killed": true,
+  "kill_rate": 1.0,
+  "killed": 18,
+  "mutants": [
+    {
+      "file": "exact_bigint.h",
+      "kill_reason": "RUNTIME_GATE_OR_ORACLE_FAIL",
+      "killed": true,
+      "lang": "c11",
+      "mutant_id": "C01_mahalanobis_strict_ineq"
+    },
+    {
+      "file": "exact_bigint.h",
+      "kill_reason": "RUNTIME_GATE_OR_ORACLE_FAIL",
+      "killed": true,
+      "lang": "c11",
+      "mutant_id": "C02_dyadic_shift_zeroed"
+    },
+    {
+      "file": "exact_bigint.h",
+      "kill_reason": "RUNTIME_GATE_OR_ORACLE_FAIL",
+      "killed": true,
+      "lang": "c11",
+      "mutant_id": "C03_bareiss3_b11_sign_flip"
+    },
+    {
+      "file": "exact_bigint.h",
+      "kill_reason": "RUNTIME_GATE_OR_ORACLE_FAIL",
+      "killed": true,
+      "lang": "c11",
+      "mutant_id": "C04_sturm_root_threshold"
+    },
+    {
+      "file": "orbital_guard.h",
+      "kill_reason": "RUNTIME_GATE_OR_ORACLE_FAIL",
+      "killed": true,
+      "lang": "c11",
+      "mutant_id": "C05_dekker_det2x2_sign_flip"
+    },
+    {
+      "file": "orbital_guard.h",
+      "kill_reason": "RUNTIME_GATE_OR_ORACLE_FAIL",
+      "killed": true,
+      "lang": "c11",
+      "mutant_id": "C06_tier1_wilkinson_tube_disabled"
+    },
+    {
+      "file": "orbital_guard.h",
+      "kill_reason": "RUNTIME_GATE_OR_ORACLE_FAIL",
+      "killed": true,
+      "lang": "c11",
+      "mutant_id": "C07_tier2_wilkinson_tube_bypass"
+    },
+    {
+      "file": "orbital_guard.h",
+      "kill_reason": "RUNTIME_GATE_OR_ORACLE_FAIL",
+      "killed": true,
+      "lang": "c11",
+      "mutant_id": "C08_s3_sort_symmetry_broken"
+    },
+    {
+      "file": "orbital_guard.h",
+      "kill_reason": "RUNTIME_GATE_OR_ORACLE_FAIL",
+      "killed": true,
+      "lang": "c11",
+      "mutant_id": "C09_3d_dual_mabs_guard_disabled"
+    },
+    {
+      "file": "exact_oracle.py",
+      "kill_reason": "RUNTIME_GATE_OR_ORACLE_FAIL",
+      "killed": true,
+      "lang": "python",
+      "mutant_id": "P01_py_mahalanobis_strict_ineq"
+    },
+    {
+      "file": "exact_oracle.py",
+      "kill_reason": "RUNTIME_GATE_OR_ORACLE_FAIL",
+      "killed": true,
+      "lang": "python",
+      "mutant_id": "P02_py_mahalanobis_cross_term"
+    },
+    {
+      "file": "exact_oracle.py",
+      "kill_reason": "RUNTIME_GATE_OR_ORACLE_FAIL",
+      "killed": true,
+      "lang": "python",
+      "mutant_id": "P03_py_sturm_root_threshold"
+    },
+    {
+      "file": "exact_oracle.py",
+      "kill_reason": "RUNTIME_GATE_OR_ORACLE_FAIL",
+      "killed": true,
+      "lang": "python",
+      "mutant_id": "P04_py_sturm_rem_sign_flip"
+    },
+    {
+      "file": "exact_oracle.py",
+      "kill_reason": "RUNTIME_GATE_OR_ORACLE_FAIL",
+      "killed": true,
+      "lang": "python",
+      "mutant_id": "P05_py_dyadic_shift_zeroed"
+    },
+    {
+      "file": "exact_oracle.py",
+      "kill_reason": "RUNTIME_GATE_OR_ORACLE_FAIL",
+      "killed": true,
+      "lang": "python",
+      "mutant_id": "P06_py_m5_tier1_guard_disabled"
+    },
+    {
+      "file": "exact_oracle.py",
+      "kill_reason": "RUNTIME_GATE_OR_ORACLE_FAIL",
+      "killed": true,
+      "lang": "python",
+      "mutant_id": "P07_py_veltkamp_residual_dropped"
+    },
+    {
+      "file": "exact_oracle.py",
+      "kill_reason": "RUNTIME_GATE_OR_ORACLE_FAIL",
+      "killed": true,
+      "lang": "python",
+      "mutant_id": "P08_py_mcnemar_nullified"
+    },
+    {
+      "file": "run_study.py",
+      "kill_reason": "RUNTIME_GATE_OR_ORACLE_FAIL",
+      "killed": true,
+      "lang": "python",
+      "mutant_id": "P09_py_kg3_overhead_gate_tripped"
+    }
+  ],
+  "survived": 0,
+  "total_mutants": 18
+}

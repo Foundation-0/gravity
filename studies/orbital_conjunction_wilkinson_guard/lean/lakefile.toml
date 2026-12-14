@@ -1,0 +1,8 @@
+name = "orbital_conjunction_certs"
+defaultTargets = ["OrbitalConjunctionCerts", "VerifyAxioms"]
+
+[[lean_lib]]
+name = "OrbitalConjunctionCerts"
+
+[[lean_lib]]
+name = "VerifyAxioms"

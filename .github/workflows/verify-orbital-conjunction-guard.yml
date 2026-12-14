@@ -1,0 +1,98 @@
+name: Orbital conjunction Wilkinson-tube guard verification
+
+on:
+  pull_request:
+    paths:
+      - 'studies/orbital_conjunction_wilkinson_guard/**'
+      - '.github/workflows/verify-orbital-conjunction-guard.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'studies/orbital_conjunction_wilkinson_guard/**'
+      - '.github/workflows/verify-orbital-conjunction-guard.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-c11-python-r4-mutations:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ['3.12', '3.13', '3.14']
+    env:
+      CUDA_VISIBLE_DEVICES: ''
+      PYTHONDONTWRITEBYTECODE: '1'
+      WEIGHTS: '0'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Run full C11 + Python 5-way R4 parity, kill gates, and 18-mutant suite
+        working-directory: studies/orbital_conjunction_wilkinson_guard
+        run: bash check.sh
+
+  verify-lean-4360:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      CUDA_VISIBLE_DEVICES: ''
+      WEIGHTS: '0'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Install pinned SHA-256-verified Lean 4.36.0 toolchain
+        run: |
+          set -euo pipefail
+          if ! command -v zstd >/dev/null 2>&1; then
+            sudo apt-get update
+            sudo apt-get install -y zstd
+          fi
+          LEAN_URL="https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux.tar.zst"
+          EXPECTED_TAR_SHA="2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb"
+          EXPECTED_BIN_SHA="db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00"
+          mkdir -p "$RUNNER_TEMP/lean4360"
+          curl -fsSL "$LEAN_URL" -o "$RUNNER_TEMP/lean-4.36.0-linux.tar.zst"
+          echo "${EXPECTED_TAR_SHA}  $RUNNER_TEMP/lean-4.36.0-linux.tar.zst" | sha256sum -c -
+          tar --zstd -xf "$RUNNER_TEMP/lean-4.36.0-linux.tar.zst" -C "$RUNNER_TEMP/lean4360"
+          LEAN_ROOT="$RUNNER_TEMP/lean4360/lean-4.36.0-linux"
+          echo "${EXPECTED_BIN_SHA}  $LEAN_ROOT/bin/lean" | sha256sum -c -
+          echo "$LEAN_ROOT/bin" >> "$GITHUB_PATH"
+          "$LEAN_ROOT/bin/lean" --version
+      - name: Build Lean 4.36.0 certificates, audit axioms, and run leanchecker --fresh
+        working-directory: studies/orbital_conjunction_wilkinson_guard/lean
+        run: |
+          set -euo pipefail
+          LEAN_NUM_THREADS=1 lake build
+          LEAN_PATH=".lake/build/lib/lean" leanchecker --fresh OrbitalConjunctionCerts
+          LEAN_PATH=".lake/build/lib/lean" leanchecker --fresh VerifyAxioms
+          lake env lean VerifyAxioms.lean > "$RUNNER_TEMP/axioms_out.txt"
+          cat "$RUNNER_TEMP/axioms_out.txt"
+          python3 -I -B - "$RUNNER_TEMP/axioms_out.txt" "OrbitalConjunctionCerts.lean" <<'PY'
+          import pathlib, re, sys
+          ax_text = pathlib.Path(sys.argv[1]).read_text(encoding="utf-8")
+          main_text = pathlib.Path(sys.argv[2]).read_text(encoding="utf-8")
+          thms = re.findall(r"(?m)^theorem\s+([A-Za-z0-9_]+)\b", main_text)
+          if len(thms) != 28:
+              raise SystemExit(f"Expected 28 public theorems, found {len(thms)}")
+          allowed = {"propext"}
+          checked = 0
+          for thm in thms:
+              fq = f"OrbitalConjunctionCerts.{thm}"
+              m_none = re.search(rf"'{re.escape(fq)}' does not depend on any axioms", ax_text)
+              m_some = re.search(rf"'{re.escape(fq)}' depends on axioms: \[([^\]]*)\]", ax_text)
+              if m_none:
+                  used = set()
+              elif m_some:
+                  used = {x.strip() for x in m_some.group(1).split(",") if x.strip()}
+              else:
+                  raise SystemExit(f"Missing axiom print for {fq}")
+              extra = used - allowed
+              if extra:
+                  raise SystemExit(f"Disallowed axioms for {fq}: {sorted(extra)}")
+              checked += 1
+          print(f"Verified {checked}/28 public theorems: axioms subseteq {{propext}}, leanchecker --fresh RC=0.")
+          PY

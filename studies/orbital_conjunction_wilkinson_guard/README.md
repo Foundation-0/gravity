@@ -145,6 +145,9 @@ The underlying conjunction formulations, ellipsoid separation criteria, error-fr
 
 The contribution here is strictly engineering and formal synthesis: composing dyadic graded diagonal congruence, $S_2$/$S_3$-equivariant Dekker arithmetic, and certified Wilkinson-tube exact escalation into a single division-free C11/Python conjunction screener backed by pure-`Init` Lean 4.36.0 theorems and adversarial verification.
 
-### Physical Scope Boundary
+### Formal and Physical Scope Boundary
 
-Exact linear-algebraic collision screening eliminates *numerical* false negatives, false alerts, Cholesky breakdowns, and frame-permutation breaks for the supplied covariance matrices, miss vectors, and thresholds. It does **not** validate physical orbit-determination covariance realism, non-Gaussian orbital state propagation, curvilinear encounter geometry, or atmospheric drag and solar-flux modelling errors; those remain upstream physical assumptions outside the algebraic predicate.
+Two scope boundaries keep the guarantees exact:
+
+- **Algebraic vs floating-point verification:** The Lean `4.36.0` development formally certifies the integer-level algebraic identities, dyadic congruence invariances, $S_2$/$S_3$ and orthogonal symmetries, Rimon–Boyd primal–dual separation, and the abstract 3-tier Wilkinson-tube sign-certification logic (`axioms ⊆ {propext}`). The hand-derived IEEE-754 Tier-1 and Tier-2 error-envelope constants in `src/orbital_guard.h` ($2^{-47}$, $2^{-92}$, $2^{-42}$, $2^{-88}$) are not formalised in IEEE-754 floating-point semantics; they are conservative engineering bounds validated empirically through `5,000 / 5,000` cross-oracle parity, `600 / 600` $S_3$ permutation checks, and the `18 / 18` mutation suite.
+- **Numerical vs physical orbit realism:** Exact linear-algebraic collision screening eliminates *numerical* false negatives, false alerts, Cholesky breakdowns, and frame-permutation artefacts for the supplied covariance matrices, miss vectors, and thresholds. It does **not** validate physical orbit-determination covariance realism, non-Gaussian orbital state propagation, curvilinear encounter geometry, or atmospheric drag and solar-flux modelling errors; those remain upstream physical assumptions outside the algebraic predicate.

@@ -91,15 +91,17 @@ def dot(a,b):
     return sum(x*y for x,y in zip(a,b,strict=True))
 
 
-def distance(u, a, v, s=(1.,1.)):
-    """Min distance over sqrt(s) * v to sum(a V²) <= u in the max norm.
+def distance_bounds(u, a, v, s=(1.,1.)):
+    """Lower and upper bounds on the minimum distance over sqrt(s) * v to
+    sum(a V²) <= u in the max norm. The lower endpoint is known infeasible and
+    the upper endpoint feasible, so the true distance lies between them.
     Piecewise quadratic minimization in lambda=sqrt(s) is exact up to roundoff.
     Also handles a negative ceiling. Every contrast has a negative term.
     """
     lo, hi = map(math.sqrt,s)
     at_zero = dot(a,[x*x for x in v])
     if min(s[0]*at_zero,s[1]*at_zero) <= u:
-        return 0.
+        return 0., 0.
 
     def feasible(t):
         def value(lam):
@@ -131,7 +133,12 @@ def distance(u, a, v, s=(1.,1.)):
             high = mid
         else:
             low = mid
-    return low
+    return low, high
+
+
+def distance(u, a, v, s=(1.,1.)):
+    """Lower endpoint of distance_bounds, kept for callers that only need it."""
+    return distance_bounds(u, a, v, s)[0]
 
 
 def evaluate(code, r, rings, s, details=False):

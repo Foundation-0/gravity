@@ -33,11 +33,11 @@ hypotheses. A more precise rotation curve alone cannot guarantee an answer.
 | Maximum halo-model contrast | 33.973 | 133.088 |
 | Minimum Wave 3 contrast at d = 0.94 | 42.520 | 273.225 |
 | Minimum Wave 3 contrast at d = 1 | 42.072 | 272.503 |
-| Guaranteed separation m in km/s | 0.5190 | 3.2540 |
-| Sufficient 90% power, zero bias, σ below | 0.1039 km/s | 0.6932 km/s |
-| Maximum tolerable bias even at zero noise | <0.2595 km/s | <1.6270 km/s |
+| Guaranteed separation m in km/s (rounded down) | ≥ 0.5190 | ≥ 3.2539 |
+| Sufficient 90% power, zero bias, σ below (rounded down) | < 0.1039 km/s | < 0.6931 km/s |
+| Maximum tolerable bias even at zero noise (rounded down) | <0.2595 km/s | <1.6269 km/s |
 
-The contrast is $T=\sum c_j V_j^2/R_j$ in (km/s)²/kpc. The table bounds
+These thresholds are rounded outward, but the table is descriptive: any rejection decision must be recomputed from the full-precision parameters in `scores.json` and `diagnostics.json` (for example with `decide.py`), never from the printed digits. The contrast is $T=\sum c_j V_j^2/R_j$ in (km/s)²/kpc. The table bounds
 apply to noise-free speeds in the catalogue convention. The velocity gap
 is a lower bound on how far apart the vectors must be in at least one ring.
 Use full coefficients from [the design](design.json).
@@ -109,9 +109,9 @@ cannot demonstrate the needed accuracy.
   wider map errors and ±5° inclination, a distance interval centered on
   12.50 Mpc must have fractional half-width below about 11.20% to guarantee
   noiseless separation for both branches. Even ±10% then yields only
-  0.103 km/s margin and needs σ below 0.022 km/s at zero bias for the
+  0.103 km/s margin and needs σ below 0.0218 km/s at zero bias for the
   conservative 90% guarantee. Improving the map and inclination to the
-  narrow box raises that margin to 3.254 km/s. A cored halo can evade
+  narrow box raises that margin to at least 3.2539 km/s. A cored halo can evade
   this pair test.
 * Before looking at new outcomes, validate the effective force intervals,
   angular assignment, distance and common geometry using independent
@@ -137,7 +137,7 @@ specified systematics, intrinsic scatter or selection on new outcomes.
 
 | Hypothetical qualified instrument performance | Reject halo above M | Reject laws below M | Guaranteed power both ways |
 |---|---:|---:|---:|
-| NGC 1003, δ = 0.05, σ = 0.08 km/s | 0.2792 | 0.2398 | ≥94.69% |
+| NGC 1003, δ = 0.05, σ = 0.08 km/s | 0.2793 | 0.2397 | ≥94.69% |
 | UGC 731, δ = 0.50, σ = 0.45 km/s | 1.7305 | 1.5235 | ≥95.41% |
 
 These are precision targets. [Seeded synthetic controls](diagnostics.json)

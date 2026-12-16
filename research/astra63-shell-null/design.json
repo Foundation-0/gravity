@@ -1,0 +1,10062 @@
+{
+  "eligible": 102,
+  "standard": [
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        66
+      ],
+      "m": 3.25398094,
+      "model": "cusp",
+      "name": "UGC00731",
+      "passing": [
+        0,
+        0,
+        0,
+        48
+      ],
+      "r": [
+        2.73,
+        8.19
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        276
+      ],
+      "m": 2.09813928,
+      "model": "cusp",
+      "name": "NGC3109",
+      "passing": [
+        0,
+        0,
+        0,
+        51
+      ],
+      "r": [
+        0.52,
+        2.32
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        67
+      ],
+      "m": 1.94362729,
+      "model": "cusp",
+      "name": "DDO064",
+      "passing": [
+        0,
+        0,
+        0,
+        36
+      ],
+      "r": [
+        0.3,
+        2.08
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        81
+      ],
+      "m": 1.80077731,
+      "model": "cusp",
+      "name": "KK98-251",
+      "passing": [
+        0,
+        0,
+        0,
+        44
+      ],
+      "r": [
+        0.41,
+        2.06
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        45
+      ],
+      "m": 1.32447846,
+      "model": "cusp",
+      "name": "UGC05764",
+      "passing": [
+        0,
+        0,
+        0,
+        12
+      ],
+      "r": [
+        0.36,
+        2.54
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        28
+      ],
+      "m": 1.18241546,
+      "model": "cusp",
+      "name": "UGCA442",
+      "passing": [
+        0,
+        0,
+        0,
+        5
+      ],
+      "r": [
+        0.42,
+        2.11
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        21
+      ],
+      "m": 0.95111147,
+      "model": "cusp",
+      "name": "UGC07577",
+      "passing": [
+        0,
+        0,
+        0,
+        10
+      ],
+      "r": [
+        0.38,
+        1.32
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        561
+      ],
+      "m": 0.88732561,
+      "model": "cusp",
+      "name": "IC2574",
+      "passing": [
+        0,
+        0,
+        0,
+        90
+      ],
+      "r": [
+        0.85,
+        10.23
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        171
+      ],
+      "m": 0.75371272,
+      "model": "cusp",
+      "name": "F583-1",
+      "passing": [
+        0,
+        0,
+        0,
+        21
+      ],
+      "r": [
+        3.1,
+        10.29
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        630
+      ],
+      "m": 0.52796772,
+      "model": "cusp",
+      "name": "NGC1003",
+      "passing": [
+        0,
+        0,
+        0,
+        2
+      ],
+      "r": [
+        26.08,
+        30.24
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 3,
+      "counts": [
+        630,
+        630,
+        7140,
+        0
+      ],
+      "m": 0.51900105,
+      "model": "monotone",
+      "name": "NGC1003",
+      "passing": [
+        0,
+        0,
+        18,
+        0
+      ],
+      "r": [
+        18.65,
+        26.08,
+        30.24
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        28
+      ],
+      "m": 0.19079693,
+      "model": "cusp",
+      "name": "UGC05918",
+      "passing": [
+        0,
+        0,
+        0,
+        3
+      ],
+      "r": [
+        1.67,
+        2.79
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 1,
+      "counts": [
+        6,
+        6,
+        4,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "D512-2",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.96,
+        1.92
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        6
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "D512-2",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.96,
+        1.92
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 1,
+      "counts": [
+        15,
+        15,
+        20,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "D564-8",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.51,
+        1.02
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        15
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "D564-8",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.51,
+        1.02
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 1,
+      "counts": [
+        120,
+        120,
+        560,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "D631-7",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.45,
+        0.9
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        120
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "D631-7",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.45,
+        0.9
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 1,
+      "counts": [
+        67,
+        67,
+        175,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "DDO064",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.3,
+        0.69
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 1,
+      "counts": [
+        66,
+        66,
+        220,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "DDO154",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.49,
+        0.99
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        66
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "DDO154",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.49,
+        0.99
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 1,
+      "counts": [
+        460,
+        460,
+        4355,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "DDO161",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.6,
+        0.85
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        460
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "DDO161",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.6,
+        0.85
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 1,
+      "counts": [
+        45,
+        45,
+        120,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "DDO168",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.41,
+        0.82
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        45
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "DDO168",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.41,
+        0.82
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 1,
+      "counts": [
+        28,
+        28,
+        56,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "DDO170",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        1.87,
+        3.36
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        28
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "DDO170",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        1.87,
+        3.36
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 1,
+      "counts": [
+        91,
+        91,
+        364,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "ESO116-G012",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.83,
+        1.38
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        91
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "ESO116-G012",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.83,
+        1.38
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 1,
+      "counts": [
+        10,
+        10,
+        4,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "F565-V2",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        2.51,
+        5.03
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        10
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "F565-V2",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        2.51,
+        5.03
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 1,
+      "counts": [
+        62,
+        62,
+        108,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "F568-3",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        2.78,
+        5.39
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        62
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "F568-3",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        2.78,
+        5.39
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 1,
+      "counts": [
+        44,
+        44,
+        61,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "F568-V1",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        2.74,
+        5.09
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        44
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "F568-V1",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        2.74,
+        5.09
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 1,
+      "counts": [
+        33,
+        33,
+        24,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "F574-1",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        3.29,
+        6.11
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        33
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "F574-1",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        3.29,
+        6.11
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 1,
+      "counts": [
+        171,
+        171,
+        697,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "F583-1",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        1.22,
+        2.31
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 1,
+      "counts": [
+        19,
+        19,
+        11,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "F583-4",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        1.94,
+        3.92
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        19
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "F583-4",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        1.94,
+        3.92
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 1,
+      "counts": [
+        561,
+        561,
+        5984,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "IC2574",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.85,
+        1.14
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 1,
+      "counts": [
+        81,
+        81,
+        253,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "KK98-251",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.41,
+        0.74
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 1,
+      "counts": [
+        333,
+        333,
+        2212,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "NGC0024",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.32,
+        0.64
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        333
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "NGC0024",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.32,
+        0.64
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 1,
+      "counts": [
+        325,
+        325,
+        2600,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "NGC0247",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        1.08,
+        1.61
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        325
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "NGC0247",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        1.08,
+        1.61
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 1,
+      "counts": [
+        378,
+        378,
+        3276,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "NGC0289",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        1.5,
+        2.52
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        378
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "NGC0289",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        1.5,
+        2.52
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 1,
+      "counts": [
+        300,
+        300,
+        2300,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "NGC0300",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.91,
+        1.36
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        300
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "NGC0300",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.91,
+        1.36
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 1,
+      "counts": [
+        229,
+        229,
+        1500,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "NGC1090",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        1.6,
+        3.7
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        229
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "NGC1090",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        1.6,
+        3.7
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 1,
+      "counts": [
+        2414,
+        2414,
+        52427,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "NGC2403",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.36,
+        0.66
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        2414
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "NGC2403",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.36,
+        0.66
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 1,
+      "counts": [
+        561,
+        561,
+        5984,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "NGC2903",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.32,
+        0.64
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        561
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "NGC2903",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.32,
+        0.64
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 1,
+      "counts": [
+        435,
+        435,
+        4060,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "NGC2915",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.34,
+        0.67
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        435
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "NGC2915",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.34,
+        0.67
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 1,
+      "counts": [
+        168,
+        168,
+        669,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "NGC2955",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        3.06,
+        6.12
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        168
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "NGC2955",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        3.06,
+        6.12
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 1,
+      "counts": [
+        217,
+        217,
+        933,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "NGC2976",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.31,
+        0.59
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        217
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "NGC2976",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.31,
+        0.59
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 1,
+      "counts": [
+        44,
+        44,
+        112,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "NGC2998",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        2.64,
+        7.59
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        44
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "NGC2998",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        2.64,
+        7.59
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 1,
+      "counts": [
+        276,
+        276,
+        2024,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "NGC3109",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.52,
+        0.77
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 1,
+      "counts": [
+        841,
+        841,
+        10699,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "NGC3198",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.64,
+        1.28
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        841
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "NGC3198",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.64,
+        1.28
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 1,
+      "counts": [
+        786,
+        786,
+        9367,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "NGC3521",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.51,
+        0.86
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        786
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "NGC3521",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.51,
+        0.86
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 1,
+      "counts": [
+        66,
+        66,
+        220,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "NGC3726",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        3.5,
+        5.24
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        66
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "NGC3726",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        3.5,
+        5.24
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 1,
+      "counts": [
+        180,
+        180,
+        969,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "NGC3741",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.47,
+        0.93
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        180
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "NGC3741",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.47,
+        0.93
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 1,
+      "counts": [
+        66,
+        66,
+        220,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "NGC3769",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        1.74,
+        3.5
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        66
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "NGC3769",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        1.74,
+        3.5
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 1,
+      "counts": [
+        45,
+        45,
+        120,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "NGC3893",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        1.74,
+        3.5
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        45
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "NGC3893",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        1.74,
+        3.5
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 1,
+      "counts": [
+        21,
+        21,
+        35,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "NGC3949",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        1.74,
+        2.61
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        21
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "NGC3949",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        1.74,
+        2.61
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 1,
+      "counts": [
+        28,
+        28,
+        56,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "NGC3953",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        3.5,
+        5.24
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        28
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "NGC3953",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        3.5,
+        5.24
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 1,
+      "counts": [
+        36,
+        36,
+        84,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "NGC3992",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        9.19,
+        13.79
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        36
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "NGC3992",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        9.19,
+        13.79
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 1,
+      "counts": [
+        21,
+        21,
+        35,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "NGC4051",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        1.74,
+        3.5
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        21
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "NGC4051",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        1.74,
+        3.5
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 1,
+      "counts": [
+        10,
+        10,
+        10,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "NGC4068",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.64,
+        1.06
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        10
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "NGC4068",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.64,
+        1.06
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 1,
+      "counts": [
+        66,
+        66,
+        220,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "NGC4088",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        1.74,
+        3.5
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        66
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "NGC4088",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        1.74,
+        3.5
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 1,
+      "counts": [
+        276,
+        276,
+        2024,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "NGC4100",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        2.61,
+        3.5
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        276
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "NGC4100",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        2.61,
+        3.5
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 1,
+      "counts": [
+        21,
+        21,
+        35,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "NGC4138",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        2.61,
+        5.24
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        21
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "NGC4138",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        2.61,
+        5.24
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 1,
+      "counts": [
+        496,
+        496,
+        4960,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "NGC4559",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.67,
+        1.32
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        496
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "NGC4559",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.67,
+        1.32
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 1,
+      "counts": [
+        130,
+        130,
+        594,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "NGC5005",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.98,
+        1.97
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        130
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "NGC5005",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.98,
+        1.97
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 1,
+      "counts": [
+        231,
+        231,
+        1540,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "NGC5033",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.76,
+        2.28
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        231
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "NGC5033",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.76,
+        2.28
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 1,
+      "counts": [
+        378,
+        378,
+        3276,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "NGC5055",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.72,
+        1.43
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        378
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "NGC5055",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.72,
+        1.43
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 1,
+      "counts": [
+        171,
+        171,
+        969,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "NGC5371",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        1.45,
+        2.88
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        171
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "NGC5371",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        1.45,
+        2.88
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 1,
+      "counts": [
+        224,
+        224,
+        1406,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "NGC5585",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.43,
+        0.77
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        224
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "NGC5585",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.43,
+        0.77
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 1,
+      "counts": [
+        500,
+        500,
+        4615,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "NGC5985",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        3.54,
+        4.97
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        500
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "NGC5985",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        3.54,
+        4.97
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 1,
+      "counts": [
+        886,
+        886,
+        11660,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "NGC6015",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.67,
+        1.32
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        886
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "NGC6015",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.67,
+        1.32
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 1,
+      "counts": [
+        146,
+        146,
+        491,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "NGC6195",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        4.34,
+        8.32
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        146
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "NGC6195",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        4.34,
+        8.32
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 1,
+      "counts": [
+        465,
+        465,
+        4495,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "NGC6503",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.76,
+        1.52
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        465
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "NGC6503",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.76,
+        1.52
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 1,
+      "counts": [
+        105,
+        105,
+        455,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "NGC6674",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        2.5,
+        7.49
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        105
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "NGC6674",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        2.5,
+        7.49
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 1,
+      "counts": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "NGC6789",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.3,
+        0.71
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "NGC6789",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.3,
+        0.71
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 1,
+      "counts": [
+        630,
+        630,
+        7140,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "NGC7331",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        2.67,
+        3.21
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        630
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "NGC7331",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        2.67,
+        3.21
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 1,
+      "counts": [
+        702,
+        702,
+        7292,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "NGC7793",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.32,
+        0.6
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        702
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "NGC7793",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.32,
+        0.6
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 1,
+      "counts": [
+        210,
+        210,
+        1330,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "UGC00128",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        3.75,
+        6.25
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        210
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "UGC00128",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        3.75,
+        6.25
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 1,
+      "counts": [
+        32,
+        32,
+        59,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "UGC00191",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.62,
+        1.12
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        32
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "UGC00191",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.62,
+        1.12
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 1,
+      "counts": [
+        66,
+        66,
+        220,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "UGC00731",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.91,
+        1.81
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 1,
+      "counts": [
+        10,
+        10,
+        10,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "UGC00891",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        1.48,
+        2.97
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        10
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "UGC00891",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        1.48,
+        2.97
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 1,
+      "counts": [
+        28,
+        28,
+        56,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "UGC02259",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        1.02,
+        2.04
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        28
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "UGC02259",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        1.02,
+        2.04
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 1,
+      "counts": [
+        153,
+        153,
+        816,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "UGC02885",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        3.41,
+        6.82
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        153
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "UGC02885",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        3.41,
+        6.82
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 1,
+      "counts": [
+        561,
+        561,
+        4315,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "UGC02916",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        2.21,
+        4.44
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        561
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "UGC02916",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        2.21,
+        4.44
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 1,
+      "counts": [
+        5733,
+        5733,
+        189004,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "UGC02953",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.51,
+        1.03
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        5733
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "UGC02953",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.51,
+        1.03
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 1,
+      "counts": [
+        807,
+        807,
+        8205,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "UGC03205",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        1.65,
+        3.32
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        807
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "UGC03205",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        1.65,
+        3.32
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 1,
+      "counts": [
+        341,
+        341,
+        2469,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "UGC03546",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.95,
+        1.9
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        341
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "UGC03546",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.95,
+        1.9
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 1,
+      "counts": [
+        750,
+        750,
+        7675,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "UGC03580",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.69,
+        1.37
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        750
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "UGC03580",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.69,
+        1.37
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 1,
+      "counts": [
+        28,
+        28,
+        56,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "UGC04325",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.7,
+        1.4
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        28
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "UGC04325",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.7,
+        1.4
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 1,
+      "counts": [
+        10,
+        10,
+        4,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "UGC04483",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.4,
+        0.73
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        10
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "UGC04483",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.4,
+        0.73
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 1,
+      "counts": [
+        36,
+        36,
+        84,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "UGC04499",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.91,
+        1.82
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        36
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "UGC04499",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.91,
+        1.82
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 1,
+      "counts": [
+        43,
+        43,
+        104,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "UGC05005",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        2.34,
+        3.91
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        43
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "UGC05005",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        2.34,
+        3.91
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 1,
+      "counts": [
+        15,
+        15,
+        20,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "UGC05414",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.68,
+        1.37
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        15
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "UGC05414",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.68,
+        1.37
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 1,
+      "counts": [
+        66,
+        66,
+        220,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "UGC05716",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        1.03,
+        2.07
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        66
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "UGC05716",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        1.03,
+        2.07
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 1,
+      "counts": [
+        200,
+        200,
+        1149,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "UGC05721",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.45,
+        0.81
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        200
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "UGC05721",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.45,
+        0.81
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 1,
+      "counts": [
+        29,
+        29,
+        42,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "UGC05750",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        2.52,
+        4.82
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        29
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "UGC05750",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        2.52,
+        4.82
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 1,
+      "counts": [
+        45,
+        45,
+        120,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "UGC05764",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.36,
+        0.73
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 1,
+      "counts": [
+        28,
+        28,
+        56,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "UGC05918",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.56,
+        1.11
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 1,
+      "counts": [
+        36,
+        36,
+        84,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "UGC06399",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.87,
+        1.74
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        36
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "UGC06399",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.87,
+        1.74
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 1,
+      "counts": [
+        136,
+        136,
+        680,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "UGC06446",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.58,
+        1.16
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        136
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "UGC06446",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.58,
+        1.16
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 1,
+      "counts": [
+        718,
+        718,
+        7254,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "UGC06786",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        1.3,
+        3.72
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        718
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "UGC06786",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        1.3,
+        3.72
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 1,
+      "counts": [
+        2016,
+        2016,
+        38055,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "UGC06787",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.71,
+        1.42
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        2016
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "UGC06787",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.71,
+        1.42
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 1,
+      "counts": [
+        28,
+        28,
+        56,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "UGC06818",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.87,
+        1.74
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        28
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "UGC06818",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.87,
+        1.74
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 1,
+      "counts": [
+        55,
+        55,
+        165,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "UGC06917",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        1.74,
+        2.61
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        55
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "UGC06917",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        1.74,
+        2.61
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 1,
+      "counts": [
+        15,
+        15,
+        20,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "UGC06923",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.93,
+        1.94
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        15
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "UGC06923",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.93,
+        1.94
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 1,
+      "counts": [
+        136,
+        136,
+        680,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "UGC06983",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        1.74,
+        2.61
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        136
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "UGC06983",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        1.74,
+        2.61
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 1,
+      "counts": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "UGC07232",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.41,
+        0.82
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "UGC07232",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.41,
+        0.82
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 1,
+      "counts": [
+        45,
+        45,
+        120,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "UGC07323",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.58,
+        1.17
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        45
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "UGC07323",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.58,
+        1.17
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 1,
+      "counts": [
+        45,
+        45,
+        120,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "UGC07399",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.61,
+        1.22
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        45
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "UGC07399",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.61,
+        1.22
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 1,
+      "counts": [
+        465,
+        465,
+        4495,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "UGC07524",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.35,
+        0.69
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        465
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "UGC07524",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.35,
+        0.69
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 1,
+      "counts": [
+        21,
+        21,
+        35,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "UGC07559",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.36,
+        0.72
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        21
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "UGC07559",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.36,
+        0.72
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 1,
+      "counts": [
+        21,
+        21,
+        20,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "UGC07577",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.38,
+        0.75
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 1,
+      "counts": [
+        21,
+        21,
+        35,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "UGC07690",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.59,
+        1.18
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        21
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "UGC07690",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.59,
+        1.18
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 1,
+      "counts": [
+        21,
+        21,
+        35,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "UGC07866",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.33,
+        0.66
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        21
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "UGC07866",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.33,
+        0.66
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 1,
+      "counts": [
+        435,
+        435,
+        4060,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "UGC08490",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.34,
+        0.68
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        435
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "UGC08490",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.34,
+        0.68
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 1,
+      "counts": [
+        528,
+        528,
+        4193,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "UGC08699",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        1.31,
+        2.6
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        528
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "UGC08699",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        1.31,
+        2.6
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 1,
+      "counts": [
+        183,
+        183,
+        857,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "UGC09037",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        3.65,
+        7.29
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        183
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "UGC09037",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        3.65,
+        7.29
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 1,
+      "counts": [
+        1831,
+        1831,
+        32974,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "UGC09133",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        1.89,
+        3.79
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        1831
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "UGC09133",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        1.89,
+        3.79
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 1,
+      "counts": [
+        25,
+        25,
+        40,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "UGC11820",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.61,
+        5.26
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        25
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "UGC11820",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.61,
+        5.26
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 1,
+      "counts": [
+        105,
+        105,
+        455,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "UGC12632",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.71,
+        1.42
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        105
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "UGC12632",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.71,
+        1.42
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 1,
+      "counts": [
+        28,
+        28,
+        56,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "UGCA442",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.42,
+        1.26
+      ],
+      "split": "engineering"
+    }
+  ],
+  "standard_summary": [
+    {
+      "galaxies": 56,
+      "model": "monotone",
+      "passes": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "positive": 0,
+      "split": "engineering",
+      "tests": [
+        18663,
+        18663,
+        328788,
+        0
+      ]
+    },
+    {
+      "galaxies": 46,
+      "model": "monotone",
+      "passes": [
+        0,
+        0,
+        18,
+        0
+      ],
+      "positive": 1,
+      "split": "replay",
+      "tests": [
+        13160,
+        13160,
+        152955,
+        0
+      ]
+    },
+    {
+      "galaxies": 56,
+      "model": "cusp",
+      "passes": [
+        0,
+        0,
+        0,
+        240
+      ],
+      "positive": 8,
+      "split": "engineering",
+      "tests": [
+        0,
+        0,
+        0,
+        18663
+      ]
+    },
+    {
+      "galaxies": 46,
+      "model": "cusp",
+      "passes": [
+        0,
+        0,
+        0,
+        82
+      ],
+      "positive": 3,
+      "split": "replay",
+      "tests": [
+        0,
+        0,
+        0,
+        13160
+      ]
+    }
+  ],
+  "stress": [
+    {
+      "code": 1,
+      "counts": [
+        6,
+        6,
+        4,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "D512-2",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.96,
+        1.92
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        6
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "D512-2",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.96,
+        1.92
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 1,
+      "counts": [
+        15,
+        15,
+        20,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "D564-8",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.51,
+        1.02
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        15
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "D564-8",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.51,
+        1.02
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 1,
+      "counts": [
+        120,
+        120,
+        560,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "D631-7",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.45,
+        0.9
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        120
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "D631-7",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.45,
+        0.9
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 1,
+      "counts": [
+        67,
+        67,
+        175,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "DDO064",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.3,
+        0.69
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        67
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "DDO064",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.3,
+        0.69
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 1,
+      "counts": [
+        66,
+        66,
+        220,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "DDO154",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.49,
+        0.99
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        66
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "DDO154",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.49,
+        0.99
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 1,
+      "counts": [
+        460,
+        460,
+        4355,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "DDO161",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.6,
+        0.85
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        460
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "DDO161",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.6,
+        0.85
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 1,
+      "counts": [
+        45,
+        45,
+        120,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "DDO168",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.41,
+        0.82
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        45
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "DDO168",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.41,
+        0.82
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 1,
+      "counts": [
+        28,
+        28,
+        56,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "DDO170",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        1.87,
+        3.36
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        28
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "DDO170",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        1.87,
+        3.36
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 1,
+      "counts": [
+        91,
+        91,
+        364,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "ESO116-G012",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.83,
+        1.38
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        91
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "ESO116-G012",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.83,
+        1.38
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 1,
+      "counts": [
+        10,
+        10,
+        4,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "F565-V2",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        2.51,
+        5.03
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        10
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "F565-V2",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        2.51,
+        5.03
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 1,
+      "counts": [
+        62,
+        62,
+        108,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "F568-3",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        2.78,
+        5.39
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        62
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "F568-3",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        2.78,
+        5.39
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 1,
+      "counts": [
+        44,
+        44,
+        61,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "F568-V1",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        2.74,
+        5.09
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        44
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "F568-V1",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        2.74,
+        5.09
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 1,
+      "counts": [
+        33,
+        33,
+        24,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "F574-1",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        3.29,
+        6.11
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        33
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "F574-1",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        3.29,
+        6.11
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 1,
+      "counts": [
+        171,
+        171,
+        697,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "F583-1",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        1.22,
+        2.31
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        171
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "F583-1",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        1.22,
+        2.31
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 1,
+      "counts": [
+        19,
+        19,
+        11,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "F583-4",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        1.94,
+        3.92
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        19
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "F583-4",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        1.94,
+        3.92
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 1,
+      "counts": [
+        561,
+        561,
+        5984,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "IC2574",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.85,
+        1.14
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        561
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "IC2574",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.85,
+        1.14
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 1,
+      "counts": [
+        81,
+        81,
+        253,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "KK98-251",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.41,
+        0.74
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        81
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "KK98-251",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.41,
+        0.74
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 1,
+      "counts": [
+        333,
+        333,
+        2212,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "NGC0024",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.32,
+        0.64
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        333
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "NGC0024",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.32,
+        0.64
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 1,
+      "counts": [
+        325,
+        325,
+        2600,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "NGC0247",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        1.08,
+        1.61
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        325
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "NGC0247",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        1.08,
+        1.61
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 1,
+      "counts": [
+        378,
+        378,
+        3276,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "NGC0289",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        1.5,
+        2.52
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        378
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "NGC0289",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        1.5,
+        2.52
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 1,
+      "counts": [
+        300,
+        300,
+        2300,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "NGC0300",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.91,
+        1.36
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        300
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "NGC0300",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.91,
+        1.36
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 1,
+      "counts": [
+        630,
+        630,
+        7140,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "NGC1003",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        1.25,
+        2.08
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        630
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "NGC1003",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        1.25,
+        2.08
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 1,
+      "counts": [
+        229,
+        229,
+        1500,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "NGC1090",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        1.6,
+        3.7
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        229
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "NGC1090",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        1.6,
+        3.7
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 1,
+      "counts": [
+        2414,
+        2414,
+        52427,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "NGC2403",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.36,
+        0.66
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        2414
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "NGC2403",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.36,
+        0.66
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 1,
+      "counts": [
+        561,
+        561,
+        5984,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "NGC2903",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.32,
+        0.64
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        561
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "NGC2903",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.32,
+        0.64
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 1,
+      "counts": [
+        435,
+        435,
+        4060,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "NGC2915",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.34,
+        0.67
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        435
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "NGC2915",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.34,
+        0.67
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 1,
+      "counts": [
+        168,
+        168,
+        669,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "NGC2955",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        3.06,
+        6.12
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        168
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "NGC2955",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        3.06,
+        6.12
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 1,
+      "counts": [
+        217,
+        217,
+        933,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "NGC2976",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.31,
+        0.59
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        217
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "NGC2976",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.31,
+        0.59
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 1,
+      "counts": [
+        44,
+        44,
+        112,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "NGC2998",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        2.64,
+        7.59
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        44
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "NGC2998",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        2.64,
+        7.59
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 1,
+      "counts": [
+        276,
+        276,
+        2024,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "NGC3109",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.52,
+        0.77
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        276
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "NGC3109",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.52,
+        0.77
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 1,
+      "counts": [
+        841,
+        841,
+        10699,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "NGC3198",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.64,
+        1.28
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        841
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "NGC3198",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.64,
+        1.28
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 1,
+      "counts": [
+        786,
+        786,
+        9367,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "NGC3521",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.51,
+        0.86
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        786
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "NGC3521",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.51,
+        0.86
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 1,
+      "counts": [
+        66,
+        66,
+        220,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "NGC3726",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        3.5,
+        5.24
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        66
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "NGC3726",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        3.5,
+        5.24
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 1,
+      "counts": [
+        180,
+        180,
+        969,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "NGC3741",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.47,
+        0.93
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        180
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "NGC3741",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.47,
+        0.93
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 1,
+      "counts": [
+        66,
+        66,
+        220,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "NGC3769",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        1.74,
+        3.5
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        66
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "NGC3769",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        1.74,
+        3.5
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 1,
+      "counts": [
+        45,
+        45,
+        120,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "NGC3893",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        1.74,
+        3.5
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        45
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "NGC3893",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        1.74,
+        3.5
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 1,
+      "counts": [
+        21,
+        21,
+        35,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "NGC3949",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        1.74,
+        2.61
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        21
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "NGC3949",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        1.74,
+        2.61
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 1,
+      "counts": [
+        28,
+        28,
+        56,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "NGC3953",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        3.5,
+        5.24
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        28
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "NGC3953",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        3.5,
+        5.24
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 1,
+      "counts": [
+        36,
+        36,
+        84,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "NGC3992",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        9.19,
+        13.79
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        36
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "NGC3992",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        9.19,
+        13.79
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 1,
+      "counts": [
+        21,
+        21,
+        35,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "NGC4051",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        1.74,
+        3.5
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        21
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "NGC4051",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        1.74,
+        3.5
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 1,
+      "counts": [
+        10,
+        10,
+        10,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "NGC4068",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.64,
+        1.06
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        10
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "NGC4068",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.64,
+        1.06
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 1,
+      "counts": [
+        66,
+        66,
+        220,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "NGC4088",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        1.74,
+        3.5
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        66
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "NGC4088",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        1.74,
+        3.5
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 1,
+      "counts": [
+        276,
+        276,
+        2024,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "NGC4100",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        2.61,
+        3.5
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        276
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "NGC4100",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        2.61,
+        3.5
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 1,
+      "counts": [
+        21,
+        21,
+        35,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "NGC4138",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        2.61,
+        5.24
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        21
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "NGC4138",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        2.61,
+        5.24
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 1,
+      "counts": [
+        496,
+        496,
+        4960,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "NGC4559",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.67,
+        1.32
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        496
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "NGC4559",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.67,
+        1.32
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 1,
+      "counts": [
+        130,
+        130,
+        594,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "NGC5005",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.98,
+        1.97
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        130
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "NGC5005",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.98,
+        1.97
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 1,
+      "counts": [
+        231,
+        231,
+        1540,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "NGC5033",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.76,
+        2.28
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        231
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "NGC5033",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.76,
+        2.28
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 1,
+      "counts": [
+        378,
+        378,
+        3276,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "NGC5055",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.72,
+        1.43
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        378
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "NGC5055",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.72,
+        1.43
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 1,
+      "counts": [
+        171,
+        171,
+        969,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "NGC5371",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        1.45,
+        2.88
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        171
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "NGC5371",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        1.45,
+        2.88
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 1,
+      "counts": [
+        224,
+        224,
+        1406,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "NGC5585",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.43,
+        0.77
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        224
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "NGC5585",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.43,
+        0.77
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 1,
+      "counts": [
+        500,
+        500,
+        4615,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "NGC5985",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        3.54,
+        4.97
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        500
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "NGC5985",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        3.54,
+        4.97
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 1,
+      "counts": [
+        886,
+        886,
+        11660,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "NGC6015",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.67,
+        1.32
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        886
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "NGC6015",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.67,
+        1.32
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 1,
+      "counts": [
+        146,
+        146,
+        491,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "NGC6195",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        4.34,
+        8.32
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        146
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "NGC6195",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        4.34,
+        8.32
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 1,
+      "counts": [
+        465,
+        465,
+        4495,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "NGC6503",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.76,
+        1.52
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        465
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "NGC6503",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.76,
+        1.52
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 1,
+      "counts": [
+        105,
+        105,
+        455,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "NGC6674",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        2.5,
+        7.49
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        105
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "NGC6674",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        2.5,
+        7.49
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 1,
+      "counts": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "NGC6789",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.3,
+        0.71
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "NGC6789",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.3,
+        0.71
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 1,
+      "counts": [
+        630,
+        630,
+        7140,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "NGC7331",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        2.67,
+        3.21
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        630
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "NGC7331",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        2.67,
+        3.21
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 1,
+      "counts": [
+        702,
+        702,
+        7292,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "NGC7793",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.32,
+        0.6
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        702
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "NGC7793",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.32,
+        0.6
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 1,
+      "counts": [
+        210,
+        210,
+        1330,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "UGC00128",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        3.75,
+        6.25
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        210
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "UGC00128",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        3.75,
+        6.25
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 1,
+      "counts": [
+        32,
+        32,
+        59,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "UGC00191",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.62,
+        1.12
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        32
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "UGC00191",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.62,
+        1.12
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 1,
+      "counts": [
+        66,
+        66,
+        220,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "UGC00731",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.91,
+        1.81
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        66
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "UGC00731",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.91,
+        1.81
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 1,
+      "counts": [
+        10,
+        10,
+        10,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "UGC00891",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        1.48,
+        2.97
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        10
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "UGC00891",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        1.48,
+        2.97
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 1,
+      "counts": [
+        28,
+        28,
+        56,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "UGC02259",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        1.02,
+        2.04
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        28
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "UGC02259",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        1.02,
+        2.04
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 1,
+      "counts": [
+        153,
+        153,
+        816,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "UGC02885",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        3.41,
+        6.82
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        153
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "UGC02885",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        3.41,
+        6.82
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 1,
+      "counts": [
+        561,
+        561,
+        4315,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "UGC02916",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        2.21,
+        4.44
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        561
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "UGC02916",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        2.21,
+        4.44
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 1,
+      "counts": [
+        5733,
+        5733,
+        189004,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "UGC02953",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.51,
+        1.03
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        5733
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "UGC02953",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.51,
+        1.03
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 1,
+      "counts": [
+        807,
+        807,
+        8205,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "UGC03205",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        1.65,
+        3.32
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        807
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "UGC03205",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        1.65,
+        3.32
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 1,
+      "counts": [
+        341,
+        341,
+        2469,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "UGC03546",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.95,
+        1.9
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        341
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "UGC03546",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.95,
+        1.9
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 1,
+      "counts": [
+        750,
+        750,
+        7675,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "UGC03580",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.69,
+        1.37
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        750
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "UGC03580",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.69,
+        1.37
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 1,
+      "counts": [
+        28,
+        28,
+        56,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "UGC04325",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.7,
+        1.4
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        28
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "UGC04325",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.7,
+        1.4
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 1,
+      "counts": [
+        10,
+        10,
+        4,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "UGC04483",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.4,
+        0.73
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        10
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "UGC04483",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.4,
+        0.73
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 1,
+      "counts": [
+        36,
+        36,
+        84,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "UGC04499",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.91,
+        1.82
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        36
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "UGC04499",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.91,
+        1.82
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 1,
+      "counts": [
+        43,
+        43,
+        104,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "UGC05005",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        2.34,
+        3.91
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        43
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "UGC05005",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        2.34,
+        3.91
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 1,
+      "counts": [
+        15,
+        15,
+        20,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "UGC05414",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.68,
+        1.37
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        15
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "UGC05414",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.68,
+        1.37
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 1,
+      "counts": [
+        66,
+        66,
+        220,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "UGC05716",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        1.03,
+        2.07
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        66
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "UGC05716",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        1.03,
+        2.07
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 1,
+      "counts": [
+        200,
+        200,
+        1149,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "UGC05721",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.45,
+        0.81
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        200
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "UGC05721",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.45,
+        0.81
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 1,
+      "counts": [
+        29,
+        29,
+        42,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "UGC05750",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        2.52,
+        4.82
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        29
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "UGC05750",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        2.52,
+        4.82
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 1,
+      "counts": [
+        45,
+        45,
+        120,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "UGC05764",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.36,
+        0.73
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        45
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "UGC05764",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.36,
+        0.73
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 1,
+      "counts": [
+        28,
+        28,
+        56,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "UGC05918",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.56,
+        1.11
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        28
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "UGC05918",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.56,
+        1.11
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 1,
+      "counts": [
+        36,
+        36,
+        84,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "UGC06399",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.87,
+        1.74
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        36
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "UGC06399",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.87,
+        1.74
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 1,
+      "counts": [
+        136,
+        136,
+        680,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "UGC06446",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.58,
+        1.16
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        136
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "UGC06446",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.58,
+        1.16
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 1,
+      "counts": [
+        718,
+        718,
+        7254,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "UGC06786",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        1.3,
+        3.72
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        718
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "UGC06786",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        1.3,
+        3.72
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 1,
+      "counts": [
+        2016,
+        2016,
+        38055,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "UGC06787",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.71,
+        1.42
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        2016
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "UGC06787",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.71,
+        1.42
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 1,
+      "counts": [
+        28,
+        28,
+        56,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "UGC06818",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.87,
+        1.74
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        28
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "UGC06818",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.87,
+        1.74
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 1,
+      "counts": [
+        55,
+        55,
+        165,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "UGC06917",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        1.74,
+        2.61
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        55
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "UGC06917",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        1.74,
+        2.61
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 1,
+      "counts": [
+        15,
+        15,
+        20,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "UGC06923",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.93,
+        1.94
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        15
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "UGC06923",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.93,
+        1.94
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 1,
+      "counts": [
+        136,
+        136,
+        680,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "UGC06983",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        1.74,
+        2.61
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        136
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "UGC06983",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        1.74,
+        2.61
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 1,
+      "counts": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "UGC07232",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.41,
+        0.82
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "UGC07232",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.41,
+        0.82
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 1,
+      "counts": [
+        45,
+        45,
+        120,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "UGC07323",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.58,
+        1.17
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        45
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "UGC07323",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.58,
+        1.17
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 1,
+      "counts": [
+        45,
+        45,
+        120,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "UGC07399",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.61,
+        1.22
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        45
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "UGC07399",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.61,
+        1.22
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 1,
+      "counts": [
+        465,
+        465,
+        4495,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "UGC07524",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.35,
+        0.69
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        465
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "UGC07524",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.35,
+        0.69
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 1,
+      "counts": [
+        21,
+        21,
+        35,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "UGC07559",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.36,
+        0.72
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        21
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "UGC07559",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.36,
+        0.72
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 1,
+      "counts": [
+        21,
+        21,
+        20,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "UGC07577",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.38,
+        0.75
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        21
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "UGC07577",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.38,
+        0.75
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 1,
+      "counts": [
+        21,
+        21,
+        35,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "UGC07690",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.59,
+        1.18
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        21
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "UGC07690",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.59,
+        1.18
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 1,
+      "counts": [
+        21,
+        21,
+        35,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "UGC07866",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.33,
+        0.66
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        21
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "UGC07866",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.33,
+        0.66
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 1,
+      "counts": [
+        435,
+        435,
+        4060,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "UGC08490",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.34,
+        0.68
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        435
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "UGC08490",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.34,
+        0.68
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 1,
+      "counts": [
+        528,
+        528,
+        4193,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "UGC08699",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        1.31,
+        2.6
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        528
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "UGC08699",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        1.31,
+        2.6
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 1,
+      "counts": [
+        183,
+        183,
+        857,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "UGC09037",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        3.65,
+        7.29
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        183
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "UGC09037",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        3.65,
+        7.29
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 1,
+      "counts": [
+        1831,
+        1831,
+        32974,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "UGC09133",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        1.89,
+        3.79
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        1831
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "UGC09133",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        1.89,
+        3.79
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 1,
+      "counts": [
+        25,
+        25,
+        40,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "UGC11820",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.61,
+        5.26
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        25
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "UGC11820",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.61,
+        5.26
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 1,
+      "counts": [
+        105,
+        105,
+        455,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "UGC12632",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.71,
+        1.42
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        105
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "UGC12632",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.71,
+        1.42
+      ],
+      "split": "replay"
+    },
+    {
+      "code": 1,
+      "counts": [
+        28,
+        28,
+        56,
+        0
+      ],
+      "m": 0.0,
+      "model": "monotone",
+      "name": "UGCA442",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.42,
+        1.26
+      ],
+      "split": "engineering"
+    },
+    {
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        28
+      ],
+      "m": 0.0,
+      "model": "cusp",
+      "name": "UGCA442",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.42,
+        1.26
+      ],
+      "split": "engineering"
+    }
+  ],
+  "stress_summary": [
+    {
+      "galaxies": 56,
+      "model": "monotone",
+      "passes": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "positive": 0,
+      "split": "engineering",
+      "tests": [
+        18663,
+        18663,
+        328788,
+        0
+      ]
+    },
+    {
+      "galaxies": 46,
+      "model": "monotone",
+      "passes": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "positive": 0,
+      "split": "replay",
+      "tests": [
+        13160,
+        13160,
+        152955,
+        0
+      ]
+    },
+    {
+      "galaxies": 56,
+      "model": "cusp",
+      "passes": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "positive": 0,
+      "split": "engineering",
+      "tests": [
+        0,
+        0,
+        0,
+        18663
+      ]
+    },
+    {
+      "galaxies": 46,
+      "model": "cusp",
+      "passes": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "positive": 0,
+      "split": "replay",
+      "tests": [
+        0,
+        0,
+        0,
+        13160
+      ]
+    }
+  ],
+  "targets": [
+    {
+      "D": 8.79,
+      "Q": 2,
+      "arcsec": [
+        11.96758262,
+        23.93516523
+      ],
+      "code": 1,
+      "counts": [
+        15,
+        15,
+        20,
+        0
+      ],
+      "inc": 63.0,
+      "m": 0.0,
+      "model": "monotone",
+      "name": "D564-8",
+      "passing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "r": [
+        0.51,
+        1.02
+      ],
+      "split": "engineering",
+      "standard": {
+        "U": -36.08636084,
+        "b_bounds": [
+          [
+            58.11995098,
+            68.41220588
+          ],
+          [
+            59.54556373,
+            69.6832598
+          ]
+        ],
+        "branches": [
+          {
+            "branch": [
+              0.94,
+              1.253
+            ],
+            "corner_speeds_s1": [
+              15.54698933,
+              23.10718514
+            ],
+            "lower_T": -468.30974347,
+            "m": 0.0
+          },
+          {
+            "branch": [
+              1.0,
+              1.179
+            ],
+            "corner_speeds_s1": [
+              15.80014744,
+              23.45046517
+            ],
+            "lower_T": -481.93027006,
+            "m": 0.0
+          }
+        ],
+        "c": [
+          0.25,
+          -1.0
+        ],
+        "margin": 0.0,
+        "s": [
+          0.85024092,
+          1.15635516
+        ]
+      },
+      "stress": {
+        "U": -15.8938499,
+        "b_bounds": [
+          [
+            43.86204902,
+            82.67010784
+          ],
+          [
+            45.73161275,
+            83.49721078
+          ]
+        ],
+        "branches": [
+          {
+            "branch": [
+              0.94,
+              1.253
+            ],
+            "corner_speeds_s1": [
+              14.40018817,
+              24.28708106
+            ],
+            "lower_T": -670.98044351,
+            "m": 0.0
+          },
+          {
+            "branch": [
+              1.0,
+              1.179
+            ],
+            "corner_speeds_s1": [
+              14.66682082,
+              24.6135987
+            ],
+            "lower_T": -687.66847395,
+            "m": 0.0
+          }
+        ],
+        "c": [
+          0.25,
+          -1.0
+        ],
+        "margin": 0.0,
+        "s": [
+          0.63412845,
+          1.40771035
+        ]
+      }
+    },
+    {
+      "D": 11.4,
+      "Q": 1,
+      "arcsec": [
+        337.44198566,
+        471.8759778,
+        547.14453868
+      ],
+      "code": 3,
+      "counts": [
+        630,
+        630,
+        7140,
+        0
+      ],
+      "inc": 67.0,
+      "m": 0.51900105,
+      "model": "monotone",
+      "name": "NGC1003",
+      "passing": [
+        0,
+        0,
+        18,
+        0
+      ],
+      "r": [
+        18.65,
+        26.08,
+        30.24
+      ],
+      "split": "replay",
+      "standard": {
+        "U": 33.97276367,
+        "b_bounds": [
+          [
+            90.44695737,
+            104.57831877
+          ],
+          [
+            42.97817485,
+            49.81046012
+          ],
+          [
+            58.66677844,
+            66.55061243
+          ]
+        ],
+        "branches": [
+          {
+            "branch": [
+              0.94,
+              1.253
+            ],
+            "corner_speeds_s1": [
+              106.17313441,
+              106.596784,
+              120.02272701
+            ],
+            "lower_T": 42.52019556,
+            "m": 0.55666149
+          },
+          {
+            "branch": [
+              1.0,
+              1.179
+            ],
+            "corner_speeds_s1": [
+              107.53467396,
+              108.46272299,
+              121.96823591
+            ],
+            "lower_T": 42.07170831,
+            "m": 0.51900105
+          }
+        ],
+        "c": [
+          0.23953356,
+          -1.0,
+          0.71470566
+        ],
+        "margin": 0.51900105,
+        "s": [
+          0.85804629,
+          1.14633658
+        ]
+      },
+      "stress": {
+        "U": 69.23333278,
+        "b_bounds": [
+          [
+            71.93549839,
+            123.08977775
+          ],
+          [
+            33.95303604,
+            58.83559893
+          ],
+          [
+            49.15997999,
+            76.05741088
+          ]
+        ],
+        "branches": [
+          {
+            "branch": [
+              0.94,
+              1.253
+            ],
+            "corner_speeds_s1": [
+              99.67403016,
+              111.54945914,
+              114.37414119
+            ],
+            "lower_T": -55.99024704,
+            "m": 0.0
+          },
+          {
+            "branch": [
+              1.0,
+              1.179
+            ],
+            "corner_speeds_s1": [
+              101.12995138,
+              113.35509123,
+              116.38815407
+            ],
+            "lower_T": -57.14473058,
+            "m": 0.0
+          }
+        ],
+        "c": [
+          0.23953356,
+          -1.0,
+          0.71470566
+        ],
+        "margin": 0.0,
+        "s": [
+          0.64404428,
+          1.38772636
+        ]
+      }
+    },
+    {
+      "D": 12.5,
+      "Q": 1,
+      "arcsec": [
+        45.04823368,
+        135.14470105
+      ],
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        66
+      ],
+      "inc": 57.0,
+      "m": 3.25398094,
+      "model": "cusp",
+      "name": "UGC00731",
+      "passing": [
+        0,
+        0,
+        0,
+        48
+      ],
+      "r": [
+        2.73,
+        8.19
+      ],
+      "split": "engineering",
+      "standard": {
+        "U": 133.08756602,
+        "b_bounds": [
+          [
+            46.05508974,
+            53.81970879
+          ],
+          [
+            143.0637735,
+            159.52124481
+          ]
+        ],
+        "branches": [
+          {
+            "branch": [
+              0.94,
+              1.253
+            ],
+            "corner_speeds_s1": [
+              35.22331478,
+              79.96249137
+            ],
+            "lower_T": 273.22480233,
+            "m": 3.31342338
+          },
+          {
+            "branch": [
+              1.0,
+              1.179
+            ],
+            "corner_speeds_s1": [
+              35.81827407,
+              80.70778235
+            ],
+            "lower_T": 272.50343819,
+            "m": 3.25398094
+          }
+        ],
+        "c": [
+          -1.0,
+          1.0
+        ],
+        "margin": 3.25398094,
+        "s": [
+          0.83748106,
+          1.17292743
+        ]
+      },
+      "stress": {
+        "U": 204.29976715,
+        "b_bounds": [
+          [
+            35.51959158,
+            64.35520696
+          ],
+          [
+            125.27808181,
+            177.30693651
+          ]
+        ],
+        "branches": [
+          {
+            "branch": [
+              0.94,
+              1.253
+            ],
+            "corner_speeds_s1": [
+              36.98727084,
+              77.03754406
+            ],
+            "lower_T": 138.1309874,
+            "m": 0.0
+          },
+          {
+            "branch": [
+              1.0,
+              1.179
+            ],
+            "corner_speeds_s1": [
+              37.55985124,
+              77.83290291
+            ],
+            "lower_T": 137.76313157,
+            "m": 0.0
+          }
+        ],
+        "c": [
+          -1.0,
+          1.0
+        ],
+        "margin": 0.0,
+        "s": [
+          0.61798726,
+          1.44088859
+        ]
+      }
+    },
+    {
+      "D": 6.8,
+      "Q": 1,
+      "arcsec": [
+        9.09991792,
+        63.09276426
+      ],
+      "code": 4,
+      "counts": [
+        0,
+        0,
+        0,
+        67
+      ],
+      "inc": 60.0,
+      "m": 1.94362729,
+      "model": "cusp",
+      "name": "DDO064",
+      "passing": [
+        0,
+        0,
+        0,
+        36
+      ],
+      "r": [
+        0.3,
+        2.08
+      ],
+      "split": "replay",
+      "standard": {
+        "U": 293.96770298,
+        "b_bounds": [
+          [
+            38.7154,
+            53.98826667
+          ],
+          [
+            255.09981731,
+            291.18345192
+          ]
+        ],
+        "branches": [
+          {
+            "branch": [
+              0.94,
+              1.253
+            ],
+            "corner_speeds_s1": [
+              11.68637594,
+              47.5163924
+            ],
+            "lower_T": 531.95447026,
+            "m": 1.99578374
+          },
+          {
+            "branch": [
+              1.0,
+              1.179
+            ],
+            "corner_speeds_s1": [
+              11.88348202,
+              47.75752866
+            ],
+            "lower_T": 528.20634638,
+            "m": 1.94362729
+          }
+        ],
+        "c": [
+          -1.0,
+          1.0
+        ],
+        "margin": 1.94362729,
+        "s": [
+          0.84404199,
+          1.16437585
+        ]
+      },
+      "stress": {
+        "U": 454.50353523,
+        "b_bounds": [
+          [
+            16.80651667,
+            75.89715
+          ],
+          [
+            210.24671154,
+            336.03655769
+          ]
+        ],
+        "branches": [
+          {
+            "branch": [
+              0.94,
+              1.253
+            ],
+            "corner_speeds_s1": [
+              12.82945316,
+              44.94777991
+            ],
+            "lower_T": 264.69552911,
+            "m": 0.0
+          },
+          {
+            "branch": [
+              1.0,
+              1.179
+            ],
+            "corner_speeds_s1": [
+              13.01147349,
+              45.23852108
+            ],
+            "lower_T": 262.77136332,
+            "m": 0.0
+          }
+        ],
+        "c": [
+          -1.0,
+          1.0
+        ],
+        "margin": 0.0,
+        "s": [
+          0.62627607,
+          1.42374926
+        ]
+      }
+    }
+  ]
+}

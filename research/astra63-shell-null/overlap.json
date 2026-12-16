@@ -1,0 +1,324 @@
+[
+  {
+    "branch": [
+      0.94,
+      1.253
+    ],
+    "design": {
+      "geometry_min": 0.74851165,
+      "intersects_closure": false,
+      "q_max": 0.59804545,
+      "q_min": 0.14915537
+    },
+    "name": "NGC1003",
+    "r": [
+      18.65,
+      26.08,
+      30.24
+    ],
+    "stress": {
+      "geometry_min": 0.46410034,
+      "intersects_closure": true,
+      "q_max": null,
+      "q_min": 0.10025513
+    },
+    "stress_witness": {
+      "H": [
+        479.93883235,
+        407.44685222,
+        395.93347727
+      ],
+      "V_halo": [
+        102.03778556,
+        109.90691139,
+        116.4529881
+      ],
+      "V_wave": [
+        102.03778556,
+        109.90691139,
+        116.4529881
+      ],
+      "bH": [
+        78.32978331,
+        55.72527857,
+        52.52215885
+      ],
+      "bW": [
+        78.32978331,
+        55.72527857,
+        52.52215885
+      ],
+      "nfw": null,
+      "rH": [
+        18.65,
+        26.08,
+        30.24
+      ],
+      "sH": 1.0,
+      "sW": 1.0,
+      "slopes": [
+        25.73398565,
+        9.79377909,
+        8.56655177
+      ]
+    },
+    "threshold_D_narrow_map_i3": 0.20940154,
+    "threshold_D_wide_map_i5": 0.0,
+    "threshold_all": 0.07312701,
+    "threshold_law_fraction": 0.01081666,
+    "threshold_map_only": 0.0854353,
+    "wide_geometry_only": {
+      "geometry_min": 0.46410034,
+      "intersects_closure": true,
+      "q_max": 0.59804545,
+      "q_min": 0.14915537
+    },
+    "wide_map_only": {
+      "geometry_min": 0.74851165,
+      "intersects_closure": true,
+      "q_max": null,
+      "q_min": 0.10025513
+    }
+  },
+  {
+    "branch": [
+      1.0,
+      1.179
+    ],
+    "design": {
+      "geometry_min": 0.74851165,
+      "intersects_closure": false,
+      "q_max": 0.60442065,
+      "q_min": 0.14731869
+    },
+    "name": "NGC1003",
+    "r": [
+      18.65,
+      26.08,
+      30.24
+    ],
+    "stress": {
+      "geometry_min": 0.46410034,
+      "intersects_closure": true,
+      "q_max": null,
+      "q_min": 0.09819059
+    },
+    "stress_witness": {
+      "H": [
+        495.61354888,
+        422.96669143,
+        411.38749081
+      ],
+      "V_halo": [
+        103.46034576,
+        111.73310422,
+        118.44250844
+      ],
+      "V_wave": [
+        103.46034576,
+        111.73310422,
+        118.44250844
+      ],
+      "bH": [
+        78.32978331,
+        55.72527857,
+        52.52215885
+      ],
+      "bW": [
+        78.32978331,
+        55.72527857,
+        52.52215885
+      ],
+      "nfw": null,
+      "rH": [
+        18.65,
+        26.08,
+        30.24
+      ],
+      "sH": 1.0,
+      "sW": 1.0,
+      "slopes": [
+        26.57445302,
+        10.24739819,
+        8.92723381
+      ]
+    },
+    "threshold_D_narrow_map_i3": 0.20432661,
+    "threshold_D_wide_map_i5": 0.0,
+    "threshold_all": 0.06917271,
+    "threshold_law_fraction": 0.00992315,
+    "threshold_map_only": 0.08074409,
+    "wide_geometry_only": {
+      "geometry_min": 0.46410034,
+      "intersects_closure": true,
+      "q_max": 0.60442065,
+      "q_min": 0.14731869
+    },
+    "wide_map_only": {
+      "geometry_min": 0.74851165,
+      "intersects_closure": true,
+      "q_max": null,
+      "q_min": 0.09819059
+    }
+  },
+  {
+    "branch": [
+      0.94,
+      1.253
+    ],
+    "design": {
+      "geometry_min": 0.71400927,
+      "intersects_closure": false,
+      "q_max": 0.3477933,
+      "q_min": 0.17490254
+    },
+    "name": "UGC00731",
+    "r": [
+      2.73,
+      8.19
+    ],
+    "stress": {
+      "geometry_min": 0.42889316,
+      "intersects_closure": true,
+      "q_max": 0.63434552,
+      "q_min": 0.14213532
+    },
+    "stress_witness": {
+      "H": [
+        179.40744465,
+        133.48524059
+      ],
+      "V_halo": [
+        29.0764947,
+        60.56088192
+      ],
+      "V_wave": [
+        29.0764947,
+        60.56088192
+      ],
+      "bH": [
+        35.51959158,
+        177.30693651
+      ],
+      "bW": [
+        64.35520696,
+        125.27808181
+      ],
+      "nfw": {
+        "A": 426.81258973,
+        "H": [
+          179.40744465,
+          133.48524059
+        ],
+        "rs_kpc": 25.67899213
+      },
+      "rH": [
+        3.549,
+        10.647
+      ],
+      "sH": 1.44088859,
+      "sW": 0.61798726,
+      "slopes": [
+        50.55154823,
+        11.07527278
+      ]
+    },
+    "threshold_D_narrow_map_i3": 0.43006722,
+    "threshold_D_wide_map_i5": 0.11333757,
+    "threshold_all": 0.66131454,
+    "threshold_law_fraction": 0.13547266,
+    "threshold_map_only": null,
+    "wide_geometry_only": {
+      "geometry_min": 0.42889316,
+      "intersects_closure": false,
+      "q_max": 0.3477933,
+      "q_min": 0.17490254
+    },
+    "wide_map_only": {
+      "geometry_min": 0.71400927,
+      "intersects_closure": false,
+      "q_max": 0.63434552,
+      "q_min": 0.14213532
+    }
+  },
+  {
+    "branch": [
+      1.0,
+      1.179
+    ],
+    "design": {
+      "geometry_min": 0.71400927,
+      "intersects_closure": false,
+      "q_max": 0.34871397,
+      "q_min": 0.17216055
+    },
+    "name": "UGC00731",
+    "r": [
+      2.73,
+      8.19
+    ],
+    "stress": {
+      "geometry_min": 0.42889316,
+      "intersects_closure": true,
+      "q_max": 0.63603935,
+      "q_min": 0.13996617
+    },
+    "stress_witness": {
+      "H": [
+        186.1132947,
+        139.93579273
+      ],
+      "V_halo": [
+        29.52661256,
+        61.18613074
+      ],
+      "V_wave": [
+        29.52661256,
+        61.18613074
+      ],
+      "bH": [
+        35.51959158,
+        177.30693651
+      ],
+      "bW": [
+        64.35520696,
+        125.27808181
+      ],
+      "nfw": {
+        "A": 439.60723671,
+        "H": [
+          186.1132947,
+          139.93579273
+        ],
+        "rs_kpc": 26.85080345
+      },
+      "rH": [
+        3.549,
+        10.647
+      ],
+      "sH": 1.44088859,
+      "sW": 0.61798726,
+      "slopes": [
+        52.44105233,
+        11.63175802
+      ]
+    },
+    "threshold_D_narrow_map_i3": 0.42898925,
+    "threshold_D_wide_map_i5": 0.11202117,
+    "threshold_all": 0.6589317,
+    "threshold_law_fraction": 0.13156874,
+    "threshold_map_only": null,
+    "wide_geometry_only": {
+      "geometry_min": 0.42889316,
+      "intersects_closure": false,
+      "q_max": 0.34871397,
+      "q_min": 0.17216055
+    },
+    "wide_map_only": {
+      "geometry_min": 0.71400927,
+      "intersects_closure": false,
+      "q_max": 0.63603935,
+      "q_min": 0.13996617
+    }
+  }
+]

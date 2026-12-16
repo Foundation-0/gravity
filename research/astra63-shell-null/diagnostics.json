@@ -1,0 +1,224 @@
+[
+  {
+    "injection": {
+      "H_false_power": 0.99125,
+      "H_size": 0.00185,
+      "W_false_power": 0.9908,
+      "W_size": 0.00205,
+      "cut_H_above": 0.27922082,
+      "cut_W_below": 0.23978023,
+      "delta": 0.05,
+      "draws": 20000,
+      "power_floor": 0.94696004,
+      "seed": 630035,
+      "sigma": 0.08,
+      "truth_H": [
+        86.65964676,
+        107.6957859,
+        127.17342007
+      ],
+      "truth_W": [
+        99.61021595,
+        100.46987508,
+        112.98013813
+      ]
+    },
+    "name": "NGC1003",
+    "sensitivity": [
+      {
+        "dd": 0.05,
+        "di": 3,
+        "m": 0.74724429,
+        "sigma90_zero_bias": 0.14964922,
+        "wide": false
+      },
+      {
+        "dd": 0.05,
+        "di": 5,
+        "m": 0.61201836,
+        "sigma90_zero_bias": 0.12256778,
+        "wide": false
+      },
+      {
+        "dd": 0.1,
+        "di": 3,
+        "m": 0.51900105,
+        "sigma90_zero_bias": 0.10393938,
+        "wide": false
+      },
+      {
+        "dd": 0.1,
+        "di": 5,
+        "m": 0.37847677,
+        "sigma90_zero_bias": 0.07579684,
+        "wide": false
+      },
+      {
+        "dd": 0.3,
+        "di": 3,
+        "m": 0.0,
+        "sigma90_zero_bias": null,
+        "wide": false
+      },
+      {
+        "dd": 0.3,
+        "di": 5,
+        "m": 0.0,
+        "sigma90_zero_bias": null,
+        "wide": false
+      },
+      {
+        "dd": 0.05,
+        "di": 3,
+        "m": 0.0,
+        "sigma90_zero_bias": null,
+        "wide": true
+      },
+      {
+        "dd": 0.05,
+        "di": 5,
+        "m": 0.0,
+        "sigma90_zero_bias": null,
+        "wide": true
+      },
+      {
+        "dd": 0.1,
+        "di": 3,
+        "m": 0.0,
+        "sigma90_zero_bias": null,
+        "wide": true
+      },
+      {
+        "dd": 0.1,
+        "di": 5,
+        "m": 0.0,
+        "sigma90_zero_bias": null,
+        "wide": true
+      },
+      {
+        "dd": 0.3,
+        "di": 3,
+        "m": 0.0,
+        "sigma90_zero_bias": null,
+        "wide": true
+      },
+      {
+        "dd": 0.3,
+        "di": 5,
+        "m": 0.0,
+        "sigma90_zero_bias": null,
+        "wide": true
+      }
+    ]
+  },
+  {
+    "injection": {
+      "H_false_power": 0.98745,
+      "H_size": 0.0034,
+      "W_false_power": 0.98715,
+      "W_size": 0.0031,
+      "cut_H_above": 1.73046595,
+      "cut_W_below": 1.52351499,
+      "delta": 0.5,
+      "draws": 20000,
+      "power_floor": 0.95412544,
+      "seed": 630034,
+      "sigma": 0.45,
+      "truth_H": [
+        37.7929806,
+        73.31381391
+      ],
+      "truth_W": [
+        32.77873221,
+        73.8589129
+      ]
+    },
+    "name": "UGC00731",
+    "sensitivity": [
+      {
+        "dd": 0.05,
+        "di": 3,
+        "m": 3.64249545,
+        "sigma90_zero_bias": 0.77593465,
+        "wide": false
+      },
+      {
+        "dd": 0.05,
+        "di": 5,
+        "m": 3.28449144,
+        "sigma90_zero_bias": 0.69967163,
+        "wide": false
+      },
+      {
+        "dd": 0.1,
+        "di": 3,
+        "m": 3.25398094,
+        "sigma90_zero_bias": 0.69317219,
+        "wide": false
+      },
+      {
+        "dd": 0.1,
+        "di": 5,
+        "m": 2.88498651,
+        "sigma90_zero_bias": 0.61456796,
+        "wide": false
+      },
+      {
+        "dd": 0.3,
+        "di": 3,
+        "m": 1.4599372,
+        "sigma90_zero_bias": 0.31099994,
+        "wide": false
+      },
+      {
+        "dd": 0.3,
+        "di": 5,
+        "m": 1.03346591,
+        "sigma90_zero_bias": 0.22015182,
+        "wide": false
+      },
+      {
+        "dd": 0.05,
+        "di": 3,
+        "m": 0.87176299,
+        "sigma90_zero_bias": 0.18570541,
+        "wide": true
+      },
+      {
+        "dd": 0.05,
+        "di": 5,
+        "m": 0.5137395,
+        "sigma90_zero_bias": 0.10943824,
+        "wide": true
+      },
+      {
+        "dd": 0.1,
+        "di": 3,
+        "m": 0.47753676,
+        "sigma90_zero_bias": 0.10172623,
+        "wide": true
+      },
+      {
+        "dd": 0.1,
+        "di": 5,
+        "m": 0.1025428,
+        "sigma90_zero_bias": 0.02184396,
+        "wide": true
+      },
+      {
+        "dd": 0.3,
+        "di": 3,
+        "m": 0.0,
+        "sigma90_zero_bias": null,
+        "wide": true
+      },
+      {
+        "dd": 0.3,
+        "di": 5,
+        "m": 0.0,
+        "sigma90_zero_bias": null,
+        "wide": true
+      }
+    ]
+  }
+]

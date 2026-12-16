@@ -65,6 +65,10 @@ give the inertia of the real symmetric operator, counting multiplicity.
 | $1-r=0$ | $m-1$ | 1 | 0 |
 | $1-r<0$ | $m-1$ | 0 | 1 |
 
+The table is exact for the form signs. Reading the counts as eigenvalues of
+the real symmetric operator uses the spectral theorem, a standard result
+outside the Lean development.
+
 Lean proves the form statements for arbitrary finite lists.
 `Medium` tracks $P,A$ and `Direction` accumulates $T_D,L$ from
 $e_i=x_i^2\ge0$, $l_i=u_i x_i$ with $l_i^2=a_i e_i$.

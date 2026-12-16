@@ -10,7 +10,7 @@ mkdir "$tmp/lean"
 cp lean/{lean-toolchain,lakefile.toml,SymplecticJeansCert.lean} "$tmp/lean/"
 (
     cd "$tmp/lean"
-    exec 9>/tmp/aletheia_lean_build.lock
+    exec 9>"$tmp/lean_build.lock"
     flock 9
     measure() {
         python3 -I -B - "$@" <<'PY'
@@ -39,8 +39,7 @@ if cmd[0] == "lake":
 PY
     }
     measure lake build
-    export LEAN_PATH="$PWD/.lake/build/lib/lean"
-    measure "$HOME/.local/bin/leanchecker" --fresh SymplecticJeansCert
+    measure lake env leanchecker --fresh SymplecticJeansCert
 )
 
 verifier=python/verify_symplectic_jeans.py

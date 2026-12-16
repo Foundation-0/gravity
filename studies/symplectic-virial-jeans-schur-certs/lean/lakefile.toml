@@ -1,0 +1,6 @@
+name = "symplecticJeansCert"
+version = "1.0.0"
+defaultTargets = ["SymplecticJeansCert"]
+
+[[lean_lib]]
+name = "SymplecticJeansCert"

@@ -26,6 +26,14 @@ Opposite signs are forced whenever `b > 0`; only the pure scalar case `y = u = 0
 
 The quadratic `R + a R^2 + b Ric^2` pole structure is classical, due to Barnes, Rivers and Stelle (1977, 1978). The Bianconi three-block vacuum instability and the nonnegative-weight sign obstruction were published by Pereira (2026) and confirmed by Gohar (2026). Bianconi's original paper leaves the stability question open. No priority claim is made here; the scripts are independent exact-arithmetic confirmations.
 
+## Pure-Init Lean 4.36.0 formalization
+
+The compiled package `EntropicMadelung` in Foundation-0/continuum#103 (`studies/entropic-madelung-equilibrium/analysis/lean4/`) formalizes the algebraic side of this study using only `Init`.
+
+Three modules are relevant here: `AuxiliaryAction.lean` (19 theorems, 13 `[]`) covers the repaired auxiliary action identity, the `Tr X` residual, and the Culver and rotation facts; `QuadraticInstability.lean` (13 theorems) proves the opposite-sign pole product, the Stelle and Pereira mass formula and the pure scalar dichotomy.
+
+`RotatingHorizon.lean` (23 theorems) proves the odd-order inner root obstruction. The package is self-verified and awaiting independent cross-family audit.
+
 ## Verification
 
 Both scripts pass R4 3/3 (`-I -B`, `-I -O -B`, `-I -B -W error`) with byte-identical stdout, using SymPy 1.14.0 and NumPy 2.5.5 with `CUDA_VISIBLE_DEVICES` empty. `verify_gravity_obstructions.py` reports `76/76` checks passed; `verify_flat_space_instability.py` checks four momenta, 100 basis pairs each, ranks `5 + 1`, four gauge directions and the general weight formula. `sha256sum -c SHA256SUMS` passes.

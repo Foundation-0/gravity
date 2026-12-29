@@ -12,7 +12,9 @@ with `M_{mu nu} = N_{mu nu} + (m^2 c^2/hbar^2) rho g_{mu nu}` and `N_{mu nu} = r
 
 **Theorem 1.1.** Both variants have stationary equation `H^-1 = I + X`. On shell the repaired action gives `-Tr ln(I+X)`, while the printed one gives `Tr X - Tr ln(I+X)`. No invertible local field redefinition fixing the flat vacuum absorbs `Tr X`.
 
-The extra `Tr X` is twice the relative entropy of the Gaussian with covariance `Y = I + X` to the standard one, so it is nonnegative and vanishes exactly at `X = 0`. A divergence differentiable at `0` has no linear term, so an action with a nonnegative minimum cannot have Einstein-Hilbert as its leading term. The repair agrees with equation (50) of Bianconi's Gravity from Entropy after eliminating `Theta = G^-1`.
+The printed value `Tr X - Tr ln(I + X) = Tr Y - 4 - ln det Y`, not `Tr X` alone, is twice the Gaussian relative entropy of covariance `Y = I + X` to the standard one. That full on-shell value is nonnegative and vanishes exactly at `X = 0`; `Tr X` by itself can be negative. Foundation-0/continuum#104 flagged this imprecise sentence.
+
+A divergence differentiable at `0` has no linear term, so an action with a nonnegative minimum cannot have Einstein-Hilbert as its leading term. The repair agrees with equation (50) of Bianconi's Gravity from Entropy after eliminating `Theta = G^-1`.
 
 The cosmological constant term is a separate defect. Varying a local `Lambda` in `-2 beta Lambda sqrt(-g)` forces `sqrt(-g) = 0`. Two prescriptions work: the auxiliary-volume form `(6 beta Lambda/omega)(omega - sqrt|g|)` with `omega` a constrained quantity, or the covariant addition `2 beta integral Lambda(partial_mu tau^mu - sqrt(-g))`. In both, `Lambda` multiplies only the volume and cannot cancel `Tr X`.
 
@@ -54,7 +56,15 @@ The ring singularity and the region `g_phiphi < 0` near it remain (`g_phiphi = -
 
 Every vacuum Einstein spacetime solves the 4x4 model with `H = I`, so the model contains every vacuum inner-horizon instability unchanged. In the three-block theory Kerr is not an exact solution, because the two-form block contains the Riemann tensor.
 
-On a Kerr background the curvature operator on 2-forms has eigenvalues `2z, -z, -z` and conjugates with `z = M/(r - i a cos theta)^3`, which are not real off the equator, so the positivity requirement already fails there.
+Two normalizations of the curvature operator on 2-forms appear across these studies, so the Kerr eigenvalues must carry a label.
+
+In the pair-sum normalization over unordered pairs `i < j`, the eigenvalues are `2z, -z, -z` and conjugates with `z = M/(r - i a cos theta)^3`; the corresponding quadratic action gives `m_2^2 = -5/(2 beta)` and `m_0^2 = 10/(17 beta)`.
+
+In the full double-sum normalization `V |-> R_{mn}^{rs} V_{rs}` used for the quadratic flat-space verification in section 5, the eigenvalues are `4z, -2z, -2z` and conjugates, and the same quadratic action gives Pereira's `m_2^2 = -6/(5 beta)` and `m_0^2 = 3/(5 beta)`.
+
+The eigenvalues are not real off the equator in either normalization, but that does not place Kerr outside the minimal real-analytic Lorentzian logarithm domain.
+
+As clarified in Foundation-0/continuum#104 section 3, that minimal domain only excludes eigenvalues on `(-infty, 0]`, which Kerr satisfies away from measure-zero surfaces such as the equatorial ring where the eigenvalue winds once. The stricter Hermitian positivity requirement used by Gravity from Entropy fails whenever complex conjugate eigenvalues appear off the equator.
 
 ## 5. General 4D nonnegative-weight no-go theorem
 
